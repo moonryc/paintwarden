@@ -1,6 +1,6 @@
 # Support bundles and bug reports
 
-Settings → Help / About offers an opt-in preview before saving diagnostics. Saving or reporting does not upload the bundle. Bounded crash reports are automatically sent to your connected Paintwarden server (not a third-party service); it scrubs their private local details before storage. Only fail-closed event categories enter support exports. Review the saved file before attaching it to a public issue. The repository must be public (or you must have access) to open its issue form.
+Settings → Help / About offers an opt-in preview before saving diagnostics. Saving or reporting does not upload the bundle. Bounded crash reports are automatically sent to your connected Paintwarden server (not a third-party service); it scrubs their private local details before storage. Only fail-closed event categories enter support exports. Review the saved file before attaching it to a public issue. The website guide links to GitHub Issues; a GitHub account and access to the repository are needed to submit an issue.
 
 ## Included
 
@@ -18,7 +18,9 @@ Raw desktop startup/server logs remain on the user's device, with existing bound
 
 ## Report a bug
 
-Settings, the app crash screen, and desktop startup recovery offer the GitHub bug-report form. The URL contains **only** the issue template and validated app version, OS family, mode and language. No log text, server address, error message, vault data or credentials are sent in the URL. Desktop constructs the URL in the main process, verifies an exact HTTPS GitHub path/query allowlist, and opens it with `shell.openExternal`; the renderer cannot supply an arbitrary URL. The browser uses `window.open` with `noopener,noreferrer`.
+Settings, the app crash screen, and desktop startup recovery open the Paintwarden bug-reporting guide at `https://paintwarden.com/report-a-bug/?lang=CODE`. The URL contains **only** the validated selected language (one of the 13 supported languages; unsupported values fall back to English). App/server versions, OS, connection mode, logs, server addresses, error messages, vault data and credentials are not sent. Desktop constructs the URL in the main process, verifies an exact HTTPS website path/query allowlist, and opens the external browser with `shell.openExternal`; the renderer cannot supply an arbitrary URL. The browser opens a new tab synchronously with `noopener,noreferrer`, without fetching diagnostics first.
+
+The guide explains what to include and links to GitHub Issues. Opening it does not submit a report or attach anything; sharing details, screenshots or a reviewed support bundle is a separate action. **Save support bundle** remains available in the report dialog. Desktop also offers **Open logs folder** there when supported; opening that local folder does not upload anything, and its raw logs are private recovery material, not safe public attachments.
 
 ## Local crash recorder
 

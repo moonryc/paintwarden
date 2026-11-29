@@ -101,7 +101,8 @@ export function PageIntro({
   return (
     <Box
       component="section"
-      sx={{ position: "relative", overflow: "clip", pt: { xs: 7, md: 11 }, pb: { xs: 5, md: 7 } }}
+      // No clip here: the glow fades out on its own, and <main> clips it at the viewport edge.
+      sx={{ position: "relative", pt: { xs: 7, md: 11 }, pb: { xs: 5, md: 7 } }}
     >
       <Glow />
       <Box sx={{ position: "relative", maxWidth: 760 }}>
@@ -194,14 +195,17 @@ export function Surface({
   children,
   sx,
   component = "div",
+  "aria-labelledby": labelledBy,
 }: {
   children: ReactNode;
   sx?: SxProps<Theme>;
   component?: "div" | "section" | "article" | "li";
+  "aria-labelledby"?: string;
 }) {
   return (
     <Box
       component={component}
+      aria-labelledby={labelledBy}
       sx={[
         {
           border: "1px solid var(--line)",

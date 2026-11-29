@@ -723,7 +723,7 @@ app
     });
     ipcMain.handle("support:report", async (event, language) => {
       allowRenderer(event);
-      return openBugReport(diagnostics(language), (url) => shell.openExternal(url));
+      return openBugReport({ language }, (url) => shell.openExternal(url));
     });
 
     ipcMain.handle("startup:get", (event) => {

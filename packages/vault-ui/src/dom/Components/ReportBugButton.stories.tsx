@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
+import { desktopBridge } from "../storybook/decorators";
 import { waitForDialogEntered } from "../storybook/dialog";
 
 import { ReportBugButton } from "./ReportBugButton";
@@ -26,9 +27,12 @@ export const Default: Story = {
     // Opening the modal must not launch the browser or create a report.
     await expect(args.report).not.toHaveBeenCalled();
     await expect(
-      dialog.getByText("Opens a GitHub issue in your browser with safe app details."),
+      dialog.getByText(
+        "Opens the Paintwarden bug-reporting guide in your browser. Nothing is attached automatically.",
+      ),
     ).toBeVisible();
     await expect(dialog.getByRole("button", { name: "Save support bundle" })).toBeVisible();
+    await expect(dialog.queryByRole("button", { name: "Open logs folder" })).not.toBeInTheDocument();
     await userEvent.click(dialog.getByRole("button", { name: "Report a bug" }));
     await expect(args.report).toHaveBeenCalledWith("en");
     await userEvent.keyboard("{Escape}");
@@ -90,9 +94,43 @@ export const Retry: Story = {
 export const NoInlineHint: Story = {
   args: { showHint: false },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).queryByText(/Opens a GitHub issue/)).not.toBeInTheDocument();
+    await expect(
+      within(canvasElement).queryByText(/Opens the Paintwarden bug-reporting guide/),
+    ).not.toBeInTheDocument();
     const dialog = await openReport(canvasElement);
-    await expect(dialog.getByText(/Opens a GitHub issue/)).toBeVisible();
+    await expect(dialog.getByText(/Opens the Paintwarden bug-reporting guide/)).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(within(document.body).queryByRole("dialog")).not.toBeInTheDocument());
+  },
+};
+
+const openLogsFolder = fn(async () => "");
+export const DesktopLogs: Story = {
+  decorators: [
+    desktopBridge(
+      { status: "disabled", currentVersion: "1.0.0", version: null, progress: null, error: null },
+      { openLogsFolder },
+    ),
+  ],
+  play: async ({ canvasElement, args }) => {
+    openLogsFolder.mockResolvedValueOnce("PRIVATE path could not be opened");
+    openLogsFolder.mockRejectedValueOnce(new Error("PRIVATE failure"));
+    const dialog = await openReport(canvasElement);
+    await expect(dialog.getByRole("button", { name: "Save support bundle" })).toBeVisible();
+    const openLogs = dialog.getByRole("button", { name: "Open logs folder" });
+    await expect(openLogsFolder).not.toHaveBeenCalled();
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await userEvent.click(openLogs);
+      await expect(await dialog.findByRole("alert")).toHaveTextContent(
+        "Could not complete this support action. Please try again.",
+      );
+      await expect(openLogs).toBeEnabled();
+      await expect(dialog.queryByText(/PRIVATE/)).not.toBeInTheDocument();
+    }
+    await userEvent.click(openLogs);
+    await expect(openLogsFolder).toHaveBeenCalledTimes(3);
+    await waitFor(() => expect(dialog.queryByRole("alert")).not.toBeInTheDocument());
+    await expect(args.report).not.toHaveBeenCalled();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(within(document.body).queryByRole("dialog")).not.toBeInTheDocument());
   },

@@ -35,15 +35,11 @@ export const Failed: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("heading", { name: "Your vault could not start" })).toBeVisible();
     const reportRow = canvas.getByRole("button", { name: /^Report a bug/ });
-    await userEvent.click(reportRow);
-    const reportElement = await within(document.body).findByRole("dialog", { name: "Report a bug" });
-    await waitForDialogEntered(reportElement);
     await expect(openBugReport).not.toHaveBeenCalled();
-    await userEvent.click(within(reportElement).getByRole("button", { name: "Report a bug" }));
+    // The row opens the website guide directly; there is no intermediate dialog.
+    await userEvent.click(reportRow);
     await expect(openBugReport).toHaveBeenCalledWith("en");
-    await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(reportElement).not.toBeInTheDocument());
-    await expect(reportRow).toHaveFocus();
+    await expect(within(document.body).queryByRole("dialog")).not.toBeInTheDocument();
     const supportRow = canvas.getByRole("button", { name: /^Save support bundle/ });
     await userEvent.click(supportRow);
     const preview = await within(document.body).findByRole("dialog", { name: "Review support bundle" });

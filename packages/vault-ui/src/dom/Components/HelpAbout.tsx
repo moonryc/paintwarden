@@ -3,7 +3,9 @@ import BugReportOutlined from "@mui/icons-material/BugReportOutlined";
 import ChevronRight from "@mui/icons-material/ChevronRight";
 import CopyrightOutlined from "@mui/icons-material/CopyrightOutlined";
 import DownloadOutlined from "@mui/icons-material/DownloadOutlined";
+import FolderOpenOutlined from "@mui/icons-material/FolderOpenOutlined";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import OpenInNew from "@mui/icons-material/OpenInNew";
 import PrivacyTipOutlined from "@mui/icons-material/PrivacyTipOutlined";
 import SourceOutlined from "@mui/icons-material/SourceOutlined";
 import {
@@ -40,12 +42,15 @@ type Props = SupportProps & {
   report?: typeof reportBug;
   embedded?: boolean;
 };
-type Section = "about" | "report" | "bundle" | "privacy" | "license" | "notices" | "trademarks";
+type Section = "about" | "bundle" | "privacy" | "license" | "notices" | "trademarks";
+type Entry = Section | "report" | "logs";
 
+// "report" opens the website guide and "logs" the desktop logs folder directly; the others open a dialog.
 const entries = [
   ["about", "supportAboutTitle", "supportAboutDescription", InfoOutlined],
   ["report", "reportBug", "supportReportDescription", BugReportOutlined],
   ["bundle", "supportSave", "supportBundleDescription", DownloadOutlined],
+  ["logs", null, "supportLogsDescription", FolderOpenOutlined],
   ["privacy", "supportPrivacyTitle", "supportPrivacyDescription", PrivacyTipOutlined],
   ["license", "licenseLabel", "licenseRead", ArticleOutlined],
   ["notices", "noticesTitle", "noticesRead", SourceOutlined],
@@ -54,10 +59,28 @@ const entries = [
 
 // Also used by startup/crash recovery: no vault or application provider is required.
 export function HelpAbout({ embedded = false, ...props }: Props) {
-  const { t } = useTranslation("components");
+  const { t, i18n } = useTranslation("components");
   const headingId = useId();
   const [section, setSection] = useState<Section | null>(null);
+  const [actionFailed, setActionFailed] = useState(false);
   const close = () => setSection(null);
+  const openLogsFolder = window.paintwardenDesktop?.openLogsFolder?.bind(window.paintwardenDesktop);
+  const report = props.report ?? reportBug;
+  async function run(action: () => Promise<unknown>) {
+    setActionFailed(false);
+    try {
+      // Electron shell.openPath resolves to an error message, or an empty string on success.
+      if (await action()) setActionFailed(true);
+    } catch {
+      setActionFailed(true);
+    }
+  }
+  function open(key: Entry) {
+    if (key === "report") void run(() => report(i18n.resolvedLanguage ?? i18n.language));
+    else if (key === "logs") {
+      if (openLogsFolder) void run(openLogsFolder);
+    } else setSection(key);
+  }
   return (
     <Box component="section" aria-labelledby={headingId} sx={{ minWidth: 0 }}>
       <Typography
@@ -75,34 +98,47 @@ export function HelpAbout({ embedded = false, ...props }: Props) {
       </Typography>
       <Box component={embedded ? "div" : Card} sx={{ overflow: "hidden" }}>
         <List disablePadding>
-          {entries.map(([key, title, description, Icon]) => (
-            <ListItem key={key} disablePadding>
-              <ListItemButton
-                aria-haspopup="dialog"
-                onClick={() => setSection(key)}
-                divider={key !== "trademarks"}
-                sx={{ px: { xs: 2, md: 2.5 }, py: 1.25, gap: 1 }}
-              >
-                <ListItemIcon sx={{ minWidth: 32 }}>
-                  <Icon fontSize="small" />
-                </ListItemIcon>
-                <ListItemText
-                  primary={t(title)}
-                  secondary={t(description)}
-                  slotProps={{
-                    primary: { id: `${headingId}-${key}`, sx: { fontWeight: 600, color: "text.primary" } },
-                    secondary: { noWrap: true },
-                  }}
-                  sx={{ minWidth: 0 }}
-                />
-                <ChevronRight fontSize="small" color="action" />
-              </ListItemButton>
-            </ListItem>
-          ))}
+          {entries.map(([key, title, description, Icon]) => {
+            // Recovery screens embed this list next to their own logs button.
+            if (key === "logs" && (embedded || !openLogsFolder)) return null;
+            const external = key === "report" || key === "logs";
+            return (
+              <ListItem key={key} disablePadding>
+                <ListItemButton
+                  aria-haspopup={external ? undefined : "dialog"}
+                  onClick={() => open(key)}
+                  divider={key !== "trademarks"}
+                  sx={{ px: { xs: 2, md: 2.5 }, py: 1.25, gap: 1 }}
+                >
+                  <ListItemIcon sx={{ minWidth: 32 }}>
+                    <Icon fontSize="small" />
+                  </ListItemIcon>
+                  <ListItemText
+                    primary={title ? t(title) : i18n.t("shell:openLogsFolder")}
+                    secondary={description && t(description)}
+                    slotProps={{
+                      primary: { id: `${headingId}-${key}`, sx: { fontWeight: 600, color: "text.primary" } },
+                      secondary: { noWrap: true },
+                    }}
+                    sx={{ minWidth: 0 }}
+                  />
+                  {external ? (
+                    <OpenInNew fontSize="small" color="action" />
+                  ) : (
+                    <ChevronRight fontSize="small" color="action" />
+                  )}
+                </ListItemButton>
+              </ListItem>
+            );
+          })}
         </List>
       </Box>
+      {actionFailed && (
+        <Alert severity="error" sx={{ mt: 1 }}>
+          {t("supportFailure")}
+        </Alert>
+      )}
       {section === "about" && <AboutModal loadSummary={props.loadSummary} onClose={close} />}
-      {section === "report" && <ReportBugModal {...props} onClose={close} />}
       {section === "bundle" && <SupportBundleModal {...props} onClose={close} />}
       {section === "privacy" && (
         <Modal title={t("supportPrivacyTitle")} subtitle={t("supportPrivacyDescription")} onClose={close}>
@@ -251,6 +287,21 @@ export function ReportBugModal({
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [preview, setPreview] = useState(false);
+  const [openingLogs, setOpeningLogs] = useState(false);
+  const logsBridge = window.paintwardenDesktop;
+  async function openLogs() {
+    if (!logsBridge?.openLogsFolder) return;
+    setOpeningLogs(true);
+    setFailed(false);
+    try {
+      // Electron shell.openPath returns an empty string on success, an error otherwise.
+      if (await logsBridge.openLogsFolder()) setFailed(true);
+    } catch {
+      setFailed(true);
+    } finally {
+      setOpeningLogs(false);
+    }
+  }
   async function openReport() {
     setBusy(true);
     setFailed(false);
@@ -273,6 +324,11 @@ export function ReportBugModal({
           <Button variant="outlined" onClick={() => setPreview(true)}>
             {t("supportSave")}
           </Button>
+          {logsBridge?.openLogsFolder && (
+            <Button variant="outlined" loading={openingLogs} onClick={() => void openLogs()}>
+              {i18n.t("shell:openLogsFolder")}
+            </Button>
+          )}
         </Box>
         {failed && <Alert severity="error">{t("supportFailure")}</Alert>}
       </Stack>

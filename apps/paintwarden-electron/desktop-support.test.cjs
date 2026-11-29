@@ -82,7 +82,7 @@ test("ZIP includes only known rotating logs and allowlisted summary; no files/va
   assert.equal(json.serverVersion, "1.0.0");
 });
 
-test("summary and issue URL reject untrusted fields, tokens, paths, versions, locale strings", async () => {
+test("summary rejects untrusted fields, tokens, paths, versions, locale strings", () => {
   const safe = supportSummary({
     version: "person@example.com",
     os: "/Users/PRIVATE",
@@ -101,24 +101,96 @@ test("summary and issue URL reject untrusted fields, tokens, paths, versions, lo
     migrationState: "idle",
     recentErrors: [],
   });
+});
+
+test("bug-report navigation sends only a validated language for all supported locales", async () => {
+  const languages = [
+    "en",
+    "es",
+    "fr",
+    "de",
+    "it",
+    "pt-BR",
+    "nl",
+    "pl",
+    "ru",
+    "ja",
+    "ko",
+    "zh-Hans",
+    "zh-Hant",
+  ];
+  for (const language of [...languages, "PRIVATE", "en&token=PRIVATE", "EN", "", null, undefined]) {
+    const input = {
+      ...summary,
+      language,
+      version: "PRIVATE",
+      os: "PRIVATE",
+      mode: "PRIVATE",
+      notes: "PRIVATE",
+      recentErrors: ["PRIVATE"],
+      crashEntries: [{ stack: "PRIVATE" }],
+    };
+    const url = `https://paintwarden.com/report-a-bug/?lang=${languages.includes(language) ? language : "en"}`;
+    assert.equal(buildBugReportUrl(input), url);
+    assert.ok(allowedBugReportUrl(url));
+    const calls = [];
+    assert.equal(await openBugReport(input, async (...args) => calls.push(args)), true);
+    assert.deepEqual(calls, [[url]]);
+    assert.ok(!url.includes("PRIVATE"));
+  }
+});
+
+test("bug-report allowlist rejects malicious, noncanonical, extra and diagnostic URLs", () => {
   const url = buildBugReportUrl(summary);
-  assert.ok(allowedBugReportUrl(url));
-  assert.equal(new URL(url).searchParams.get("os"), "macOS");
-  let opened;
-  await openBugReport(summary, async (value) => {
-    opened = value;
-  });
-  assert.equal(opened, url);
   for (const bad of [
     url + "&logs=PRIVATE",
+    url + "&version=1.0.0",
+    url + "&os=macOS&mode=remote&language=ja",
+    url + "&template=bug_report.yml",
+    url + "&lang=en",
+    url + "&lang=ja",
+    url + "&",
     url + "#PRIVATE",
-    url.replace("github.com", "evil.invalid"),
+    url + "#",
+    url.replace("paintwarden.com", "evil.invalid"),
+    url.replace("paintwarden.com", "paintwarden.com.evil.invalid"),
+    url.replace("paintwarden.com", "paintwarden.com@evil.invalid"),
+    url.replace("paintwarden.com", "user:password@paintwarden.com"),
+    url.replace("paintwarden.com", "PAINTWARDEN.com"),
+    url.replace("paintwarden.com", "paintwarden.com:443"),
+    url.replace("paintwarden.com", "paintwarden.com:444"),
     url.replace("https:", "http:"),
-    url.replace("/issues/new", "/issues/new/"),
-    url + "&mode=remote",
-    url.replace("version=1.0.0", "version=PRIVATE"),
+    url.replace("https:", "javascript:"),
+    url.replace("https:", "file:"),
+    url.replace("https:", ""),
+    url.replace("/report-a-bug/", "/report-a-bug"),
+    url.replace("/report-a-bug/", "/report-a-bug/extra/"),
+    url.replace("/report-a-bug/", "/other/../report-a-bug/"),
+    url.replace("lang=ja", "lang=PRIVATE"),
+    url.replace("lang=ja", "lang=JA"),
+    url.replace("lang=ja", "lang="),
+    url.replace("lang=ja", "language=ja"),
+    url.replace("lang=ja", "%6cang=ja"),
+    url.replace("lang=ja", "lang=%6aa"),
+    url.replace("lang=ja", ""),
+    "https://github.com/moonryc/paintwarden/issues/new?template=bug_report.yml",
+    " " + url,
+    url + "\n",
+    null,
+    undefined,
+    {},
+    new URL(url),
   ])
-    assert.equal(allowedBugReportUrl(bad), false, bad);
+    assert.equal(allowedBugReportUrl(bad), false, String(bad));
+});
+
+test("bug-report external browser errors propagate to the caller", async () => {
+  await assert.rejects(
+    openBugReport(summary, async () => {
+      throw new Error("Cannot open");
+    }),
+    /Cannot open/,
+  );
 });
 
 test("structured desktop events retain only safe crash diagnostics", () => {

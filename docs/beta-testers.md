@@ -178,9 +178,11 @@ Do not use `git pull` as a versioned beta upgrade or run **`docker compose down 
 
 ## 6. Tell us what happened (safely)
 
-- **Ordinary bug:** use **Settings → Help & About → Report a bug**, or
-  [GitHub Issues](https://github.com/moonryc/paintwarden/issues/new?template=bug_report.yml).
-  Include exact app/server version, OS, local/remote mode, language, steps,
+- **Ordinary bug:** use **Settings → Help & About → Report a bug** to open the
+  [bug-reporting guide](https://paintwarden.com/report-a-bug/?lang=en), which links
+  to GitHub Issues. Only your selected language is included in the guide URL;
+  no diagnostics or attachments are sent automatically. Include exact app/server
+  version, OS, local/remote mode, language, steps,
   expected result and actual result. Say whether it repeats. Screenshots help,
   but crop/redact names, private photos, addresses and secrets. Reports are public.
 - **Diagnostics are optional:** **Save support bundle** previews a summary and

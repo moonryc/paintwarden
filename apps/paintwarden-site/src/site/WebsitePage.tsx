@@ -26,9 +26,10 @@ import { FaqPage } from "./pages/FaqPage";
 import { HomePage } from "./pages/HomePage";
 import { LicensesPage } from "./pages/LicensesPage";
 import { PhonePage } from "./pages/PhonePage";
+import { ReportBugPage } from "./pages/ReportBugPage";
 import { theme } from "./theme";
 
-export type Page = "home" | "docs" | "faq" | "download" | "licenses" | "phone";
+export type Page = "home" | "docs" | "faq" | "download" | "licenses" | "phone" | "report";
 
 const nav = (): { label: string; href: string; page: Page }[] => [
   { label: t("website.overview"), href: "/", page: "home" },
@@ -36,6 +37,7 @@ const nav = (): { label: string; href: string; page: Page }[] => [
   { label: t("website.phonePrivacy"), href: "/phone/", page: "phone" },
   { label: t("website.faq"), href: "/faq/", page: "faq" },
   { label: t("website.download"), href: "/download/", page: "download" },
+  { label: t("website.reportBug"), href: "/report-a-bug/", page: "report" },
 ];
 
 const focusRing = {
@@ -394,10 +396,11 @@ export default function WebsitePage({ page, notices = "" }: { page: Page; notice
           {t("website.skipToContent")}
         </Box>
         <Header page={page} language={language} setLanguage={setLanguage} />
-        <Box component="main" id="main">
+        <Box component="main" id="main" sx={{ overflow: "clip" }}>
           {page === "home" && <HomePage />}
           {page === "docs" && <DocsPage />}
           {page === "phone" && <PhonePage />}
+          {page === "report" && <ReportBugPage />}
           {page === "faq" && <FaqPage />}
           {page === "download" && <DownloadPage />}
           {page === "licenses" && <LicensesPage notices={notices} />}

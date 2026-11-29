@@ -3,7 +3,7 @@ const path = require("node:path");
 const { zipSync, strToU8 } = require("fflate");
 const { phases, redactLog, redactCrashLog } = require("./desktop-log-redaction.cjs");
 
-const issueUrl = "https://github.com/moonryc/paintwarden/issues/new";
+const bugReportUrl = "https://paintwarden.com/report-a-bug/";
 const version = (value) =>
   /^\d{1,4}\.\d{1,4}\.\d{1,4}(?:-(?:alpha|beta|rc)\.\d{1,4})?$/.test(value) ? value : "unknown";
 const language = (value) =>
@@ -71,24 +71,21 @@ async function createSupportBundle(directory, input, { crashDirectory } = {}) {
   return zipSync(files, { level: 6 });
 }
 function buildBugReportUrl(input) {
-  const summary = supportSummary(input);
-  const url = new URL(issueUrl);
-  url.searchParams.set("template", "bug_report.yml");
-  for (const key of ["version", "os", "mode", "language"]) url.searchParams.set(key, summary[key]);
+  // Do not build/read diagnostics for a browser navigation.
+  const url = new URL(bugReportUrl);
+  url.searchParams.set("lang", language(input.language));
   return url.href;
 }
 function allowedBugReportUrl(value) {
+  if (typeof value !== "string") return false;
   try {
     const url = new URL(value);
-    if (url.origin + url.pathname !== issueUrl || url.username || url.password || url.hash) return false;
+    if (url.origin + url.pathname !== bugReportUrl || url.username || url.password || url.hash) return false;
     const keys = [...url.searchParams.keys()];
-    if (
-      keys.length !== 5 ||
-      new Set(keys).size !== 5 ||
-      url.searchParams.get("template") !== "bug_report.yml"
-    )
-      return false;
-    return buildBugReportUrl(Object.fromEntries(url.searchParams)) === url.href;
+    if (keys.length !== 1 || keys[0] !== "lang") return false;
+    // Exact canonical match rejects unknown languages, extra/duplicate fields,
+    // encoded aliases, fragments, credentials and normalized lookalike URLs.
+    return buildBugReportUrl({ language: url.searchParams.get("lang") }) === value;
   } catch {
     return false;
   }

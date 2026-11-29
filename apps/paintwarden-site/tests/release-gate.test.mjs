@@ -58,13 +58,31 @@ test("built default site hides private links and setup; opt-in restores them", {
   const temporary = mkdtempSync(join(tmpdir(), "paintwarden-release-gate-"));
   try {
     const hidden = build(join(temporary, "private"));
-    for (const page of ["", "download", "docs", "faq", "licenses", "phone"]) {
+    for (const page of ["", "download", "docs", "faq", "licenses", "phone", "report-a-bug"]) {
       assert.ok(!/demo[- ]plugin|demo ZIP|starter plugin/i.test(hidden(page)), `${page}: demo promotion`);
       const links = hrefs(hidden(page));
       assert.ok(!links.some((href) => href.startsWith(repository)), `${page}: private link`);
       assert.ok(links.includes("/licenses/"), `${page}: local notices`);
       assert.ok(links.includes("/LICENSE"), `${page}: local license`);
     }
+    const report = hidden("report-a-bug");
+    assert.ok(hrefs(hidden("")).includes("/report-a-bug/"));
+    for (const text of [
+      "Before you report",
+      "Tell us what happened",
+      "Include useful logs",
+      "Keep your vault private",
+      "Security problem?",
+      "Save support bundle",
+      "electron/logs",
+      "docker compose logs --tail=200 paintwarden",
+      "/data/crash.log",
+      "Details",
+      "redacted crash categories",
+      "Public issue reporting opens with the public release",
+    ])
+      assert.ok(report.includes(text), `bug guide missing ${text}`);
+    assert.ok(hrefs(report).includes("/privacy.md"));
     const homepage = hidden("");
     assert.ok(homepage.includes("Use Paintwarden on your phone"));
     assert.ok(homepage.includes("The Paintwarden app doesn’t collect your data."));
@@ -113,9 +131,18 @@ test("built default site hides private links and setup; opt-in restores them", {
     assert.ok(hrefs(download).includes("/docs/"));
 
     const publicSite = build(join(temporary, "public"), "true");
-    for (const page of ["", "download", "docs", "faq", "licenses"]) {
+    for (const page of ["", "download", "docs", "faq", "licenses", "report-a-bug"]) {
       assert.ok(!/demo[- ]plugin|demo ZIP|starter plugin/i.test(publicSite(page)), `${page}: demo promotion`);
     }
+    const publicReport = publicSite("report-a-bug");
+    for (const href of [
+      `${repository}/issues`,
+      `${repository}/issues/new?template=bug_report.yml`,
+      `${repository}/security/advisories/new`,
+      `${repository}/blob/main/SECURITY.md`,
+    ])
+      assert.ok(hrefs(publicReport).includes(href), `bug guide missing public link ${href}`);
+    assert.ok(!publicReport.includes("Public issue reporting opens with the public release"));
     const publicDownload = publicSite("download");
     assert.ok(!publicDownload.includes(notice));
     assert.ok(publicDownload.includes("git clone"));

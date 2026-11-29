@@ -4,37 +4,79 @@ import { createRequire } from "node:module";
 import { buildBugReportUrl } from "./support.ts";
 const require = createRequire(import.meta.url);
 const desktop = require("../../../../../apps/paintwarden-electron/desktop-support.cjs");
-test("issue URL includes only template and safe prefillable diagnostic fields; desktop parity", () => {
-  for (const language of ["en", "de", "ja", "zh-Hant", "private@example.invalid"]) {
+const languages = ["en", "es", "fr", "de", "it", "pt-BR", "nl", "pl", "ru", "ja", "ko", "zh-Hans", "zh-Hant"];
+test("bug-report URL carries only supported language, with desktop parity for every locale", () => {
+  for (const language of [
+    ...languages,
+    "private@example.invalid",
+    "en&token=PRIVATE",
+    "EN",
+    "",
+    null,
+    undefined,
+  ]) {
     const input = {
-      version: "1.0.0",
-      os: "macOS",
-      mode: "remote",
       language,
+      get version() {
+        throw new Error("Must not read diagnostics");
+      },
+      get os() {
+        throw new Error("Must not read platform");
+      },
+      get mode() {
+        throw new Error("Must not read connection");
+      },
+      serverVersion: "PRIVATE",
+      migrationState: "PRIVATE",
+      crashEntries: [{ message: "PRIVATE", stack: "PRIVATE" }],
       recentErrors: ["PRIVATE"],
       notes: "PRIVATE",
       token: "PRIVATE",
     };
     const url = buildBugReportUrl(input);
+    const expectedLanguage = languages.includes(language) ? language : "en";
+    assert.equal(url, `https://paintwarden.com/report-a-bug/?lang=${expectedLanguage}`);
     assert.equal(url, desktop.buildBugReportUrl(input));
-    assert.equal(
-      new URL(url).origin + new URL(url).pathname,
-      "https://github.com/moonryc/paintwarden/issues/new",
-    );
-    assert.deepEqual(
-      [...new URL(url).searchParams.keys()],
-      ["template", "version", "os", "mode", "language"],
-    );
+    assert.ok(desktop.allowedBugReportUrl(url));
+    assert.deepEqual([...new URL(url).searchParams.keys()], ["lang"]);
     assert.ok(!url.includes("PRIVATE"));
   }
-  const url = buildBugReportUrl({
-    version: "PRIVATE",
-    os: "/Users/PRIVATE",
-    mode: "local",
-    language: "PRIVATE",
+});
+
+test("browser report opens synchronously with no diagnostics, fetch or environment reads", async (t) => {
+  const { reportBug } = await import("./support.ts");
+  const previous = globalThis.window;
+  const navigatorDescriptor = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  t.after(() => {
+    if (previous === undefined) delete globalThis.window;
+    else globalThis.window = previous;
+    if (navigatorDescriptor) Object.defineProperty(globalThis, "navigator", navigatorDescriptor);
+    else delete globalThis.navigator;
   });
-  assert.equal(new URL(url).searchParams.get("version"), "unknown");
-  assert.ok(!url.includes("PRIVATE"));
+  const opened = [];
+  globalThis.window = {
+    get location() {
+      throw new Error("Must not read server address");
+    },
+    open: (...args) => opened.push(args),
+  };
+  Object.defineProperty(globalThis, "navigator", {
+    configurable: true,
+    get() {
+      throw new Error("Must not read platform");
+    },
+  });
+  t.mock.method(globalThis, "fetch", () => {
+    throw new Error("Must not fetch diagnostics");
+  });
+  for (const language of [...languages, "PRIVATE"]) {
+    const count = opened.length;
+    const result = reportBug(language);
+    assert.equal(opened.length, count + 1, "window.open must run before any await");
+    assert.deepEqual(opened.at(-1), [buildBugReportUrl({ language }), "_blank", "noopener,noreferrer"]);
+    await result;
+  }
+  assert.equal(globalThis.fetch.mock.callCount(), 0);
 });
 
 test("browser summary/download never reads vault, secrets, addresses or raw errors; report uses noopener", async (t) => {
@@ -118,11 +160,11 @@ test("desktop support actions delegate only a validated language, never renderer
     },
   };
   await getSupportSummary("PRIVATE");
-  await reportBug("ja");
+  for (const language of [...languages, "https://evil.invalid/?token=PRIVATE"]) await reportBug(language);
   assert.equal(await saveSupportBundle("PRIVATE"), false);
   assert.deepEqual(calls, [
     ["summary", "en"],
-    ["report", "ja"],
+    ...[...languages, "en"].map((language) => ["report", language]),
     ["save", "en"],
   ]);
 });

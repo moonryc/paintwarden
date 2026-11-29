@@ -49,11 +49,13 @@ or an account hosted by us. For browser and private remote access, see
   browser/desktop. Uploaded local photos are served by your selected vault
   server. Do not use private or token-bearing image URLs in shared content.
 - **Links you open:** project, help, license, source, donation and bug-report
-  links can open your browser to third-party services. **Report a bug** opens
-  GitHub with the app version, OS family, local/remote mode and language in the
-  URL. It does not attach your vault or support bundle. Submitting an issue or
-  attachment is your separate action and is public unless you use private
-  vulnerability reporting.
+  links can open your browser to external websites and third-party services.
+  **Report a bug** opens `https://paintwarden.com/report-a-bug/?lang=CODE` with
+  only your validated selected language in the URL (English for unsupported
+  values). It sends no app/server versions, OS, connection mode, diagnostics,
+  server address, vault data or credentials, and attaches nothing. The website
+  guide links to GitHub Issues. Submitting an issue or attachment is your
+  separate action and is public unless you use private vulnerability reporting.
 
 The receiving services/server operators can see connection metadata such as
 IP address, request time and requested resource, and apply their own policies.

@@ -3,10 +3,15 @@ import { createInstance } from "i18next";
 import resourcesToBackend from "i18next-resources-to-backend";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
-import { languages, resolveLanguage } from "../../../../packages/paint-i18n/languages";
+import { pseudoResource } from "../../../../packages/paint-i18n/pseudo";
+import { languages as shippedLanguages, resolveLanguage } from "../../../../packages/paint-i18n/languages";
 import english from "../../../../packages/paint-i18n/locales/en/site.json";
 
-export { languages };
+export const languages = [...shippedLanguages, { code: "en-XA", name: "［Pseudo］" }];
+// Explicit report links take precedence over a previous site language.
+export function resolveSiteLanguage(input: string | null | undefined): string {
+  return input === "en-XA" ? input : resolveLanguage(input || undefined);
+}
 export type SiteKey = keyof typeof english;
 const storageKey = "paintwarden-language";
 const resources = import.meta.glob<{ default: Record<string, string> }>(
@@ -18,6 +23,7 @@ export const siteI18n = createInstance();
 void siteI18n
   .use(
     resourcesToBackend(async (language: string) => {
+      if (language === "en-XA") return pseudoResource(english);
       const loader = resources[`../../../../packages/paint-i18n/locales/${language}/site.json`];
       if (!loader) return english;
       return (await loader()).default;
@@ -58,10 +64,21 @@ export function useSiteLanguage() {
     } catch {
       /* Storage may be disabled. */
     }
-    const code = resolveLanguage(saved || navigator.language);
+    const requested = new URLSearchParams(window.location.search).get("lang");
+    const code = resolveSiteLanguage(requested || saved || navigator.language);
     void siteI18n
       .loadLanguages(code)
-      .then(() => siteI18n.changeLanguage(siteI18n.hasResourceBundle(code, "site") ? code : "en"))
+      .then(async () => {
+        const selected = siteI18n.hasResourceBundle(code, "site") ? code : "en";
+        await siteI18n.changeLanguage(selected);
+        if (requested) {
+          try {
+            localStorage.setItem(storageKey, selected);
+          } catch {
+            /* Storage may be disabled. */
+          }
+        }
+      })
       .catch(() => {
         // Keep the bundled English fallback if the selected catalog cannot load.
         return siteI18n.changeLanguage("en");
@@ -104,11 +121,14 @@ export function useSiteLanguage() {
   return {
     language,
     setLanguage: async (input: string) => {
-      const code = resolveLanguage(input);
+      const code = resolveSiteLanguage(input);
       await siteI18n.loadLanguages(code);
       // Keep the current translated page when a newly selected catalog is offline.
       if (!siteI18n.hasResourceBundle(code, "site")) return;
       await siteI18n.changeLanguage(code);
+      const url = new URL(window.location.href);
+      url.searchParams.set("lang", code);
+      window.history.replaceState(null, "", url);
       try {
         localStorage.setItem(storageKey, code);
       } catch {

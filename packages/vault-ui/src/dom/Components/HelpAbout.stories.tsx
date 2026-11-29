@@ -2,6 +2,7 @@ import { createTheme, ThemeProvider } from "@mui/material/styles";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 
+import { desktopBridge } from "../storybook/decorators";
 import { waitForDialogEntered } from "../storybook/dialog";
 import { theme } from "../theme";
 import type { SupportSummary } from "../utils/support";
@@ -309,30 +310,42 @@ export const PolicyLinks: Story = {
 
 export const Report: Story = {
   play: async ({ canvasElement, args }) => {
-    const report = within(await openDialog(canvasElement, "Report a bug"));
+    const row = within(canvasElement).getByRole("button", { name: rowName("Report a bug") });
+    // The row opens the website guide directly; there is no intermediate dialog.
+    await expect(row).not.toHaveAttribute("aria-haspopup");
     await expect(args.report).not.toHaveBeenCalled();
-    await expect(
-      report.getByText("Opens a GitHub issue in your browser with safe app details."),
-    ).toBeVisible();
-    await userEvent.click(report.getByRole("button", { name: "Report a bug" }));
+    await userEvent.click(row);
     await expect(args.report).toHaveBeenCalledWith("en");
-    await userEvent.click(report.getByRole("button", { name: "Save support bundle" }));
-    const previewElement = await within(document.body).findByRole("dialog", {
-      name: "Review support bundle",
-    });
-    await waitForDialogEntered(previewElement);
-    const preview = within(previewElement);
-    await expect(await preview.findByText(/"migrationState": "ready"/)).toBeVisible();
-    await expect(args.saveBundle).not.toHaveBeenCalled();
-    await userEvent.keyboard("{Escape}");
-    await waitFor(() =>
-      expect(
-        within(document.body).queryByRole("dialog", { name: "Review support bundle" }),
-      ).not.toBeInTheDocument(),
-    );
-    await expect(await within(document.body).findByRole("dialog", { name: "Report a bug" })).toBeVisible();
-    await expect(report.getByRole("button", { name: "Save support bundle" })).toHaveFocus();
-    await dismissDialog();
-    await expect(within(canvasElement).getByRole("button", { name: rowName("Report a bug") })).toHaveFocus();
+    await expect(within(document.body).queryByRole("dialog")).not.toBeInTheDocument();
+    await expect(within(canvasElement).queryByRole("alert")).not.toBeInTheDocument();
+  },
+};
+
+export const ReportFailure: Story = {
+  args: { report: fn(async () => Promise.reject(new Error("Private failure detail"))) },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: rowName("Report a bug") }));
+    await expect(
+      await canvas.findByText("Could not complete this support action. Please try again."),
+    ).toBeVisible();
+    await expect(canvas.queryByText(/Private failure detail/)).not.toBeInTheDocument();
+  },
+};
+
+const openLogsFolder = fn(async () => "");
+export const DesktopLogs: Story = {
+  decorators: [
+    desktopBridge(
+      { status: "disabled", currentVersion: "1.0.0", version: null, progress: null, error: null },
+      { openLogsFolder },
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const row = within(canvasElement).getByRole("button", { name: rowName("Open logs folder") });
+    await expect(row).not.toHaveAttribute("aria-haspopup");
+    await userEvent.click(row);
+    await expect(openLogsFolder).toHaveBeenCalledTimes(1);
+    await expect(within(canvasElement).queryByRole("alert")).not.toBeInTheDocument();
   },
 };

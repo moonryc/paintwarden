@@ -22,7 +22,7 @@ export type SupportSummary = {
   crashEntries?: CrashSummaryEntry[];
 };
 
-const issueUrl = "https://github.com/moonryc/paintwarden/issues/new";
+const bugReportUrl = "https://paintwarden.com/report-a-bug/";
 const safeVersion = (value: unknown): string =>
   typeof value === "string" && /^\d{1,4}\.\d{1,4}\.\d{1,4}(?:-(?:alpha|beta|rc)\.\d{1,4})?$/.test(value)
     ? value
@@ -34,13 +34,10 @@ const safeLanguage = (language: string): string =>
     ? language
     : "en";
 
-export function buildBugReportUrl(summary: SupportSummary): string {
-  const url = new URL(issueUrl);
-  url.searchParams.set("template", "bug_report.yml");
-  url.searchParams.set("version", safeVersion(summary.version));
-  url.searchParams.set("os", ["macOS", "Windows", "Linux"].includes(summary.os) ? summary.os : "Other");
-  url.searchParams.set("mode", summary.mode === "remote" ? "remote" : "local");
-  url.searchParams.set("language", safeLanguage(summary.language));
+// Reporting is separate from support exports: only the selected language leaves the app.
+export function buildBugReportUrl(summary: Pick<SupportSummary, "language">): string {
+  const url = new URL(bugReportUrl);
+  url.searchParams.set("lang", safeLanguage(summary.language));
   return url.href;
 }
 
@@ -139,20 +136,7 @@ export async function reportBug(language: string): Promise<void> {
     return;
   }
   // No await before window.open: retain the user's activation for popup protection.
-  const platform = navigator.platform;
-  const summary: SupportSummary = {
-    version: metadata.version,
-    os: /Mac/i.test(platform)
-      ? "macOS"
-      : /Win/i.test(platform)
-        ? "Windows"
-        : /Linux/i.test(platform)
-          ? "Linux"
-          : "Other",
-    mode: ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname) ? "local" : "remote",
-    language: safeLanguage(language),
-  };
-  window.open(buildBugReportUrl(summary), "_blank", "noopener,noreferrer");
+  window.open(buildBugReportUrl({ language }), "_blank", "noopener,noreferrer");
 }
 
 export async function saveSupportBundle(language: string): Promise<boolean> {
