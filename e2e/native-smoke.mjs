@@ -11,6 +11,8 @@ import { parseArgs } from "node:util";
 const { values } = parseArgs({
   options: {
     executable: { type: "string" },
+    profile: { type: "string" },
+    lifecycle: { type: "string", default: "full" },
     artifacts: { type: "string" },
     help: { type: "boolean" },
     "ui-quick3": { type: "boolean" },
@@ -22,7 +24,7 @@ const { values } = parseArgs({
 });
 if (values.help) {
   console.log(
-    "Usage: node e2e/native-smoke.mjs [--executable <packaged binary>] [--artifacts <directory>] [--sticky-toolbar] [--plugin-zip <synthetic ZIP>] [--plugin-width 1440|390]",
+    "Usage: node e2e/native-smoke.mjs [--executable <packaged binary>] [--artifacts <directory>] [--profile <throwaway directory>] [--lifecycle full|seed|upgrade] [--sticky-toolbar] [--plugin-zip <synthetic ZIP>] [--plugin-width 1440|390]",
   );
   process.exit(0);
 }
@@ -158,6 +160,7 @@ async function quit() {
 }
 
 try {
+  assert.ok(["seed", "upgrade", "full"].includes(values.lifecycle), "Unknown lifecycle mode");
   const executable = await executablePath();
   const resources =
     process.platform === "darwin"
@@ -165,7 +168,11 @@ try {
       : path.join(path.dirname(executable), "resources");
   results.binary = await identity(executable);
   results.bundle = await identity(path.join(resources, "app.asar"));
-  results.profile = await mkdtemp(path.join(tmpdir(), "paintwarden-native-smoke-"));
+  results.profile = values.profile
+    ? path.resolve(values.profile)
+    : await mkdtemp(path.join(tmpdir(), "paintwarden-native-smoke-"));
+  await mkdir(results.profile, { recursive: true });
+  results.lifecycle = values.lifecycle;
 
   // Do not inherit a developer's database, host binding, server port or Electron
   // run-as-node/inspector options. This fixture must never reach a personal vault.
@@ -239,155 +246,221 @@ try {
   page.on("crash", () => results.rendererErrors.push("Renderer crashed"));
   await application.context().tracing.start({ screenshots: true, snapshots: true, sources: false });
   tracing = true;
-  await page.getByRole("heading", { name: "Connect to Paintwarden", exact: true }).waitFor();
-  const local = page.getByRole("button", { name: "Use this computer", exact: true });
-  await local.waitFor();
-  await page.getByRole("button", { name: "Connect to server", exact: true }).waitFor();
-  await page.screenshot({ path: path.join(evidence, "01-first-run.png"), timeout: 10000 });
-  record("First-run connection chooser renders in the native window");
+  if (values.lifecycle === "upgrade") {
+    // TODO(desktop-session-persistence): main.cjs local proxy stores pv_session in
+    // memory, so a process restart may require login. Do NOT waive data persistence.
+    await page.getByRole("heading", { name: /^(Sign in to Paintwarden|Workbench)$/ }).waitFor();
+    const state = await authStatus();
+    assert.equal(state.setupRequired, false, "Upgrade must preserve the owner");
+    if (!state.authenticated) {
+      await page.getByRole("textbox", { name: "Username", exact: true }).fill("native-smoke-owner");
+      await page.locator('input[autocomplete="current-password"]').fill("Synthetic-native-smoke-2026!");
+      await page.getByRole("button", { name: "Sign in", exact: true }).click();
+      results.knownIssues = [
+        "desktop-session-persistence: local proxy pv_session is in memory; signed in again",
+      ];
+    }
+    await page.getByRole("heading", { name: "Workbench", exact: true, level: 1 }).waitFor();
+    const miniatures = await page.evaluate(async () => {
+      const response = await fetch("/api/graphql", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          query: '{miniatures(search: "Windows upgrade sentinel"){miniatures{nodes{id title}}}}',
+        }),
+      });
+      if (!response.ok) throw new Error(`Miniatures HTTP ${response.status}`);
+      const result = await response.json();
+      if (result.errors) throw new Error(JSON.stringify(result.errors));
+      return result.data;
+    });
+    assert.ok(
+      JSON.stringify(miniatures).includes("Windows upgrade sentinel"),
+      "Upgrade preserves previous install data",
+    );
+    await page.screenshot({ path: path.join(evidence, "upgrade-preserved.png") });
+    record("New installer launches with previous owner and miniature data intact");
+  } else {
+    await page.getByRole("heading", { name: "Connect to Paintwarden", exact: true }).waitFor();
+    const local = page.getByRole("button", { name: "Use this computer", exact: true });
+    await local.waitFor();
+    await page.getByRole("button", { name: "Connect to server", exact: true }).waitFor();
+    await page.screenshot({ path: path.join(evidence, "01-first-run.png"), timeout: 10000 });
+    record("First-run connection chooser renders in the native window");
 
-  await local.click();
-  await page.waitForFunction(
-    async () => {
-      const state = await window.paintwardenDesktop.getStartupState();
-      if (state.phase === "failed") throw new Error("Bundled local server startup failed");
-      return state.phase === "ready";
-    },
-    null,
-    { timeout: 60000, polling: 250 },
-  );
-  await page.getByRole("heading", { name: "Set up Paintwarden", exact: true }).waitFor();
-  const before = await authStatus();
-  assert.equal(before.setupRequired, true);
-  assert.equal(before.setupCodeRequired, false, "Isolated local server must not need a remote setup code");
-  assert.equal(before.username, null);
-  await page.screenshot({ path: path.join(evidence, "02-owner-setup.png"), timeout: 10000 });
-  record("Bundled local server reaches ready and serves first-owner signup");
+    await local.click();
+    await page.waitForFunction(
+      async () => {
+        const state = await window.paintwardenDesktop.getStartupState();
+        if (state.phase === "failed") throw new Error("Bundled local server startup failed");
+        return state.phase === "ready";
+      },
+      null,
+      { timeout: 60000, polling: 250 },
+    );
+    await page.getByRole("heading", { name: "Set up Paintwarden", exact: true }).waitFor();
+    const before = await authStatus();
+    assert.equal(before.setupRequired, true);
+    assert.equal(before.setupCodeRequired, false, "Isolated local server must not need a remote setup code");
+    assert.equal(before.username, null);
+    await page.screenshot({ path: path.join(evidence, "02-owner-setup.png"), timeout: 10000 });
+    record("Bundled local server reaches ready and serves first-owner signup");
 
-  // Synthetic, throwaway fixture only; never read credentials from the host.
-  await page.getByRole("textbox", { name: "Username", exact: true }).fill("native-smoke-owner");
-  await page.locator('input[autocomplete="new-password"]').fill("Synthetic-native-smoke-2026!");
-  await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await page.getByRole("heading", { name: "Workbench", exact: true, level: 1 }).waitFor();
-  await page.getByRole("main").waitFor();
-  const after = await authStatus();
-  assert.equal(after.setupRequired, false);
-  assert.equal(after.username, "native-smoke-owner");
-  await page.screenshot({ path: path.join(evidence, "03-main-app.png"), timeout: 10000 });
-  assert.deepEqual(results.rendererErrors, [], "No renderer exceptions or crashes allowed");
-  assert.equal(results.unexpectedExit, undefined, "No premature app exit allowed");
-  record("Owner created through UI; persisted owner and main Workbench loaded without renderer errors");
+    // Synthetic, throwaway fixture only; never read credentials from the host.
+    await page.getByRole("textbox", { name: "Username", exact: true }).fill("native-smoke-owner");
+    await page.locator('input[autocomplete="new-password"]').fill("Synthetic-native-smoke-2026!");
+    await page.getByRole("button", { name: "Create account", exact: true }).click();
+    await page.getByRole("heading", { name: "Workbench", exact: true, level: 1 }).waitFor();
+    await page.getByRole("main").waitFor();
+    const after = await authStatus();
+    assert.equal(after.setupRequired, false);
+    assert.equal(after.username, "native-smoke-owner");
+    await page.screenshot({ path: path.join(evidence, "03-main-app.png"), timeout: 10000 });
+    assert.deepEqual(results.rendererErrors, [], "No renderer exceptions or crashes allowed");
+    assert.equal(results.unexpectedExit, undefined, "No premature app exit allowed");
+    record("Owner created through UI; persisted owner and main Workbench loaded without renderer errors");
+  }
 
-  const { runTitleBarFlow } = await import("./native-titlebar-flow.mjs");
-  results.titleBar = await runTitleBarFlow(application, page, evidence);
-  record(
-    "Seam-free sidebar/content native chrome pixels, retained controls/title metadata, scrollbar clearance, focus/fullscreen IPC and no overflow at desktop/phone widths",
-  );
-
-  const { runStickyToolbarFlow } = await import("./sticky-toolbar-flow.mjs");
-  results.stickyToolbar = await runStickyToolbarFlow({
-    page,
-    artifacts: evidence,
-    resize: (width) =>
-      application.evaluate(
-        ({ BrowserWindow }, width) => BrowserWindow.getAllWindows()[0].setSize(width, 1000),
-        width,
+  if (values.lifecycle === "seed") {
+    assert.equal(
+      await page.evaluate(
+        async () =>
+          (
+            await fetch("/api/miniatures", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ title: "Windows upgrade sentinel" }),
+            })
+          ).status,
       ),
-  });
-  assert.equal(
-    await application.evaluate(({ BrowserWindow }) =>
-      BrowserWindow.getAllWindows().every((window) => !window.isVisible()),
-    ),
-    true,
-    "Sticky toolbar regression must not reveal native windows",
-  );
-  record(
-    "All sticky toolbars clear the header; labels, overflow, zero scroll CLS and anchored popups pass at desktop/tablet/phone widths",
-  );
+      201,
+    );
+    record("Previous installer created durable owner and miniature fixture");
+  }
 
-  if (values["folder-edit"]) {
-    const { runFolderEditFlow } = await import("./folder-edit-flow.mjs");
-    results.folderEdit = await runFolderEditFlow({
+  if (values.lifecycle === "full") {
+    const { runTitleBarFlow } = await import("./native-titlebar-flow.mjs");
+    results.titleBar = await runTitleBarFlow(application, page, evidence);
+    record(
+      "Seam-free sidebar/content native chrome pixels, retained controls/title metadata, scrollbar clearance, focus/fullscreen IPC and no overflow at desktop/phone widths",
+    );
+
+    const { runStickyToolbarFlow } = await import("./sticky-toolbar-flow.mjs");
+    results.stickyToolbar = await runStickyToolbarFlow({
       page,
       artifacts: evidence,
-      resize: async (width) => {
-        await application.evaluate(
+      resize: (width) =>
+        application.evaluate(
           ({ BrowserWindow }, width) => BrowserWindow.getAllWindows()[0].setSize(width, 1000),
           width,
-        );
-        await page.setViewportSize({ width, height: 1000 });
-      },
+        ),
     });
-    record("Separate add and atomic bulk delete for miniatures/templates, desktop and phone");
-  }
-
-  if (values["ui-quick3"]) {
-    const { runQuick3Flow } = await import("./ui-quick3-flow.mjs");
-    results.uiQuick3 = await runQuick3Flow(application, page, evidence);
-  }
-
-  if (!values["sticky-toolbar"]) {
-    const { runBannerStressFlow } = await import("./banner-stress-flow.mjs");
-    results.bannerStress = await runBannerStressFlow(page);
-    await page.screenshot({
-      path: path.join(evidence, "04-heavy-session-no-global-error.png"),
-      timeout: 10000,
-    });
+    assert.equal(
+      await application.evaluate(({ BrowserWindow }) =>
+        BrowserWindow.getAllWindows().every((window) => !window.isVisible()),
+      ),
+      true,
+      "Sticky toolbar regression must not reveal native windows",
+    );
     record(
-      "Rapid Model typing, fast navigation and focus storms do not trigger a global request error or throttle authenticated use",
+      "All sticky toolbars clear the header; labels, overflow, zero scroll CLS and anchored popups pass at desktop/tablet/phone widths",
     );
 
-    const { runPhoneAccessFlow } = await import("./phone-access-flow.mjs");
-    await runPhoneAccessFlow({ application, page, artifacts: evidence, record });
-  }
-
-  if (values["plugin-zip"]) {
-    const { runPluginInstallFlow } = await import("./plugin-install-flow.mjs");
-    const { default: Database } = await import("better-sqlite3");
-    const width = Number(values["plugin-width"]);
-    assert.ok([1440, 390].includes(width));
-    results.plugin = { checks: [] };
-    async function inspectPlugin(cancelled) {
-      const database = new Database(path.join(results.profile, "paintwarden.sqlite"), { readonly: true });
-      try {
-        assert.equal(
-          database.prepare("SELECT count(*) AS n FROM catalog_source_items").get().n,
-          cancelled ? 0 : 3800,
-        );
-        assert.equal(
-          database.prepare("SELECT count(*) AS n FROM catalog_sources").get().n,
-          cancelled ? 0 : 1,
-        );
-      } finally {
-        database.close();
-      }
-      const images = await readdir(path.join(results.profile, "images")).catch((error) => {
-        if (error.code === "ENOENT") return [];
-        throw error;
+    if (values["folder-edit"]) {
+      const { runFolderEditFlow } = await import("./folder-edit-flow.mjs");
+      results.folderEdit = await runFolderEditFlow({
+        page,
+        artifacts: evidence,
+        resize: async (width) => {
+          await application.evaluate(
+            ({ BrowserWindow }, width) => BrowserWindow.getAllWindows()[0].setSize(width, 1000),
+            width,
+          );
+          await page.setViewportSize({ width, height: 1000 });
+        },
       });
-      assert.equal(
-        images.filter((name) => !name.includes(".thumb-v1-") && !name.startsWith(".")).length,
-        cancelled ? 0 : 800,
-      );
-      assert.deepEqual(await readdir(path.join(results.profile, ".plugin-staging")), []);
-      results.plugin[cancelled ? "cancelledDisk" : "completedDisk"] = {
-        sourceItems: cancelled ? 0 : 3800,
-        finalImages: cancelled ? 0 : 800,
-        totalImageFiles: images.length,
-      };
+      record("Separate add and atomic bulk delete for miniatures/templates, desktop and phone");
     }
-    await runPluginInstallFlow({
+
+    if (values["ui-quick3"]) {
+      const { runQuick3Flow } = await import("./ui-quick3-flow.mjs");
+      results.uiQuick3 = await runQuick3Flow(application, page, evidence);
+    }
+
+    if (!values["sticky-toolbar"]) {
+      const { runBannerStressFlow } = await import("./banner-stress-flow.mjs");
+      results.bannerStress = await runBannerStressFlow(page);
+      await page.screenshot({
+        path: path.join(evidence, "04-heavy-session-no-global-error.png"),
+        timeout: 10000,
+      });
+      record(
+        "Rapid Model typing, fast navigation and focus storms do not trigger a global request error or throttle authenticated use",
+      );
+
+      const { runPhoneAccessFlow } = await import("./phone-access-flow.mjs");
+      await runPhoneAccessFlow({ application, page, artifacts: evidence, record });
+    }
+
+    if (values["plugin-zip"]) {
+      const { runPluginInstallFlow } = await import("./plugin-install-flow.mjs");
+      const { default: Database } = await import("better-sqlite3");
+      const width = Number(values["plugin-width"]);
+      assert.ok([1440, 390].includes(width));
+      results.plugin = { checks: [] };
+      async function inspectPlugin(cancelled) {
+        const database = new Database(path.join(results.profile, "paintwarden.sqlite"), { readonly: true });
+        try {
+          assert.equal(
+            database.prepare("SELECT count(*) AS n FROM catalog_source_items").get().n,
+            cancelled ? 0 : 3800,
+          );
+          assert.equal(
+            database.prepare("SELECT count(*) AS n FROM catalog_sources").get().n,
+            cancelled ? 0 : 1,
+          );
+        } finally {
+          database.close();
+        }
+        const images = await readdir(path.join(results.profile, "images")).catch((error) => {
+          if (error.code === "ENOENT") return [];
+          throw error;
+        });
+        assert.equal(
+          images.filter((name) => !name.includes(".thumb-v1-") && !name.startsWith(".")).length,
+          cancelled ? 0 : 800,
+        );
+        assert.deepEqual(await readdir(path.join(results.profile, ".plugin-staging")), []);
+        results.plugin[cancelled ? "cancelledDisk" : "completedDisk"] = {
+          sourceItems: cancelled ? 0 : 3800,
+          finalImages: cancelled ? 0 : 800,
+          totalImageFiles: images.length,
+        };
+      }
+      await runPluginInstallFlow({
+        page,
+        width,
+        artifacts: evidence,
+        zipPath: path.resolve(values["plugin-zip"]),
+        results: results.plugin,
+        verifyCancelled: () => inspectPlugin(true),
+        verifyComplete: () => inspectPlugin(false),
+      });
+      record(
+        "Packaged Mac plugin install: live progress, miniature edit, reload, cancel cleanup, atomic retry success",
+      );
+    }
+
+    const { runNativeLifecycleFlow } = await import("./native-lifecycle-flow.mjs");
+    results.lifecycleFlow = await runNativeLifecycleFlow({
+      application,
       page,
-      width,
-      artifacts: evidence,
-      zipPath: path.resolve(values["plugin-zip"]),
-      results: results.plugin,
-      verifyCancelled: () => inspectPlugin(true),
-      verifyComplete: () => inspectPlugin(false),
+      profile: results.profile,
+      evidence,
+      record,
+      executable,
+      env,
     });
-    record(
-      "Packaged Mac plugin install: live progress, miniature edit, reload, cancel cleanup, atomic retry success",
-    );
   }
 
   await application.context().tracing.stop({ path: path.join(evidence, "trace.zip") });

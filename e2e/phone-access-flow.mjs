@@ -163,6 +163,15 @@ export async function runPhoneAccessFlow({ application, page, artifacts, record 
     assert.equal(upload, 200);
     await phone.getByText(title, { exact: true }).click();
     const scan = phone.getByRole("button", { name: "Swatch Scan Beta", exact: true });
+    await expect(scan).toHaveCount(0);
+    await phone.getByRole("button", { name: "Close project", exact: true }).click();
+    await navigate(phone, "Settings");
+    const beta = phone.getByRole("switch", { name: "Beta features", exact: true });
+    await expect(beta).not.toBeChecked();
+    await beta.click();
+    await expect(beta).toBeChecked();
+    await navigate(phone, "Miniatures");
+    await phone.getByText(title, { exact: true }).click();
     await expect(scan).toBeEnabled();
     await scan.click();
     const dialog = phone.getByRole("dialog", { name: "Swatch Scan", exact: true });
@@ -193,6 +202,24 @@ export async function runPhoneAccessFlow({ application, page, artifacts, record 
     await assert.rejects(fetch(`${address}/api/auth/status`, { signal: AbortSignal.timeout(3000) }));
     await expect(page.getByRole("img", { name: /QR code/ })).toHaveCount(0);
     record("Disabling access immediately closes the LAN listener and removes the QR; desktop stays usable");
+    // Leave the shared fixture at its secure defaults for the subsequent lifecycle smoke.
+    const desktopBeta = page.getByRole("switch", { name: "Beta features", exact: true });
+    await expect(desktopBeta).toBeChecked();
+    await desktopBeta.click();
+    await expect(desktopBeta).not.toBeChecked();
+    assert.equal(
+      await page.evaluate(
+        async () =>
+          (
+            await fetch("/api/auth/settings", {
+              method: "POST",
+              headers: { "content-type": "application/json" },
+              body: JSON.stringify({ requireSignIn: true }),
+            })
+          ).status,
+      ),
+      200,
+    );
   } catch (error) {
     await phone.screenshot({ path: path.join(artifacts, "phone-failure.png") });
     console.error("Phone failure UI:", await phone.locator("body").innerText());

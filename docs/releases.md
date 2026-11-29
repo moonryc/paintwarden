@@ -155,7 +155,52 @@ photos/data and use isolated temporary vaults; they do not use personal paths,
 production ports or catalog downloads. `E2E_ARTIFACTS_DIR` changes the evidence
 output directory (native default under ignored `outputs/`; browser default in the OS temp directory). Profiles, backups, traces,
 logs and screenshots contain only fixture data and are retained for diagnosis.
-The launch smoke is intentionally not an exhaustive native interaction/signing test.
+The native harness runs the same packaged Playwright-Electron UI flows on macOS and
+Windows: owner signup without a setup code, core/phone flows, beta defaults and opt-in,
+Help & About, redacted support ZIP and crash entries, backup export and Replace restore
+into a second profile, then clean quit/relaunch and data verification. Native file-save
+pickers are stubbed to fixture destinations; the renderer/preload/IPC and ZIP writers
+are real. A synthetic Electron crash event exercises its recorder (not an OS crash).
+This is not signing certification or exhaustive native interaction testing.
+
+### Installed Windows lifecycle (CI and local)
+
+The Windows Quality job builds the real unsigned NSIS installer, silently installs
+per-user (`/S /currentuser`), and checks the executable under the user's Programs
+folder, its Start menu link target, and the HKCU uninstall/InstallLocation entries.
+It first installs the fixed pre-CI main candidate `9135f0b`, creates an owner and a
+miniature, then installs the current candidate over it. The installed `app.asar`
+must match the new build; the old owner/password and miniature must survive.
+The full shared UI smoke then runs against that **installed** executable with a
+fresh throwaway profile. Finally the silent uninstaller must remove the install
+folder, shortcut and registry entries while preserving the fixture vaults byte-for-byte.
+NSIS defaults to retaining user data (`deleteAppDataOnUninstall` is not enabled).
+
+To repeat with two separately built NSIS installers in a Windows desktop session:
+
+```powershell
+npm run build
+node scripts/package-desktop-server.mjs electron
+npm run dist --workspace paintwarden-electron -- --win nsis --x64 --publish never
+node scripts/windows-installed-smoke.mjs --previous-installer C:\fixtures\previous.exe --installer dist/electron/Paintwarden-1.0.0-beta.1-win-x64.exe
+```
+
+The harness refuses an existing Paintwarden installation/shortcut/registration;
+use a disposable Windows account or runner, not a daily-driver installation.
+`--current-app-asar` can override the default current-build identity input at
+`dist/electron/win-unpacked/resources/app.asar`. All profiles are synthetic and
+explicitly isolated. Screenshots, Playwright traces, bounded process logs, registry
+snapshots, ZIPs and a JSON/Markdown summary are uploaded on success or failure;
+the small lifecycle summary is also written to the Actions job summary. npm,
+Electron and electron-builder downloads are cached. The Windows job has a 25-minute
+budget, including building the previous candidate.
+
+**Known issue — `desktop-session-persistence`:** the local main-process proxy
+currently keeps `pv_session` in memory. A clean process restart may show sign-in
+again. The smoke annotates this limitation and signs in with the fixture account;
+it still requires successful clean quit, preserved owner/preferences, password
+acceptance and exact restored data after restart. Remove the workaround when the
+session proxy persists its cookie. No other persistence assertion is waived.
 
 ### Hidden packaged UI tests
 

@@ -5,6 +5,7 @@ on:
   pull_request:
   # The Release workflow runs these checks before it builds and uploads a release.
   workflow_call:
+  workflow_dispatch:
 
 jobs:
   shared:
@@ -63,6 +64,12 @@ jobs:
         with:
           xcode-version: latest-stable
       - run: xcrun actool --version
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+          key: desktop-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npm ci
       - run: npm run notices:check
       - run: npm run typecheck
@@ -89,19 +96,55 @@ jobs:
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: npm
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/AppData/Local/electron/Cache
+            ~/AppData/Local/electron-builder/Cache
+          key: desktop-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npm ci
       - run: npm run notices:check
       - run: npm run typecheck
+      # Fixed pre-CI candidate: build its real payload, not the current installer twice.
+      # A separate worktree avoids replacing node_modules/native modules under the new build.
+      - name: Build previous candidate installer for upgrade coverage
+        shell: pwsh
+        run: |
+          $previous = Join-Path $env:RUNNER_TEMP 'paintwarden-previous'
+          git worktree add --detach $previous 9135f0b480bb53bd4fd562d26814e0a155369f0a
+          if ($LASTEXITCODE -ne 0) { throw 'Previous checkout failed' }
+          Push-Location $previous
+          try {
+            npm ci
+            if ($LASTEXITCODE -ne 0) { throw 'Previous npm ci failed' }
+            npm run build
+            if ($LASTEXITCODE -ne 0) { throw 'Previous build failed' }
+            node scripts/package-desktop-server.mjs electron
+            if ($LASTEXITCODE -ne 0) { throw 'Previous server packaging failed' }
+            npm run dist --workspace paintwarden-electron -- --win nsis --x64 --publish never
+            if ($LASTEXITCODE -ne 0) { throw 'Previous installer packaging failed' }
+          } finally { Pop-Location }
+          $installer = @(Get-ChildItem "$previous/dist/electron/Paintwarden-*-win-x64.exe")
+          if ($installer.Count -ne 1) { throw 'Expected one previous NSIS installer' }
+          "PREVIOUS_INSTALLER=$($installer[0].FullName)" >> $env:GITHUB_ENV
       - run: npm run build
       - run: node scripts/package-desktop-server.mjs electron
-      - run: npm run dist --workspace paintwarden-electron -- --dir --publish never
+      - run: npm run dist --workspace paintwarden-electron -- --win nsis --x64 --publish never
       - name: Verify packaged Windows notices and dynamic libvips
         run: node scripts/check-notice-artifact.mjs --resources dist/electron/win-unpacked/resources
-      - run: npm run e2e:native
+      - name: Installed Windows UI, upgrade and uninstall smoke
+        shell: pwsh
+        run: |
+          $installer = @(Get-ChildItem 'dist/electron/Paintwarden-*-win-x64.exe')
+          if ($installer.Count -ne 1) { throw 'Expected one current NSIS installer' }
+          node scripts/windows-installed-smoke.mjs --installer $installer[0].FullName --previous-installer "$env:PREVIOUS_INSTALLER"
+          if ($LASTEXITCODE -ne 0) { throw 'Installed smoke failed' }
         env:
           E2E_ARTIFACTS_DIR: outputs/native-${{ runner.os }}
       - uses: actions/upload-artifact@v4

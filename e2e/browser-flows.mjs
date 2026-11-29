@@ -102,6 +102,22 @@ async function settings(page) {
   await page.getByRole("heading", { name: "Data & settings", exact: true, level: 1 }).waitFor();
 }
 
+async function enableBetaFeatures(page, results) {
+  const paintTools = page.getByRole("button", { name: /^Paint Tools\b/ });
+  await expect(paintTools).toHaveCount(0);
+  await settings(page);
+  const beta = page.getByRole("switch", { name: "Beta features", exact: true });
+  await expect(beta).not.toBeChecked();
+  await beta.click();
+  await expect(beta).toBeChecked();
+  await expect(beta).toBeEnabled();
+  await expect(paintTools).toBeVisible();
+  await workbench(page);
+  results.checks.push(
+    "PASS beta features default off; Settings opt-in reveals Paint tools before scan flows",
+  );
+}
+
 async function checkHelpAbout(page, artifacts) {
   const help = page.getByRole("region", { name: "Help & About", exact: true });
   const originalViewport = page.viewportSize();
@@ -490,6 +506,7 @@ export async function runNoRefetchLoadingFlows({ newPage, artifacts, results }) 
 export async function runSchemeRankingFlows({ newPage, artifacts, results }) {
   const first = await newPage();
   await authenticate(first, true);
+  await enableBetaFeatures(first, results);
   const noPhotoTitle = "Synthetic model without a photo";
   await createMiniature(first, noPhotoTitle);
   await expect(first.getByText(`Added ${noPhotoTitle}`, { exact: true })).toBeHidden();
@@ -602,6 +619,7 @@ export async function runSchemeRankingFlows({ newPage, artifacts, results }) {
 export async function runScanAggregateFlows({ newPage, artifacts, results }) {
   const page = await newPage();
   await authenticate(page, true);
+  await enableBetaFeatures(page, results);
   const title = "Synthetic aggregate scan model";
   const photo = await sharp({ create: { width: 1024, height: 768, channels: 3, background: "#427ea8" } })
     .composite([
