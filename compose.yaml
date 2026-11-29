@@ -9,6 +9,8 @@ services:
     environment:
       PORT: "3000"
       DATA_DIR: /data
+      # Default: the first visitor can create the owner. Set to 1 to require a log code.
+      PAINTWARDEN_REQUIRE_SETUP_CODE: "${PAINTWARDEN_REQUIRE_SETUP_CODE:-0}"
       PAINTWARDEN_TRUST_PROXY: "${PAINTWARDEN_TRUST_PROXY:-0}"
       PAINTWARDEN_ALLOWED_HOSTS: "${PAINTWARDEN_ALLOWED_HOSTS:-}"
     volumes:

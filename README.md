@@ -72,16 +72,27 @@ create an owner username and password (at least 12 characters). This also applie
 when upgrading an existing vault; existing paint and project data stays in place.
 Later starts reuse the same data automatically.
 
-Creating the owner also needs a one-time setup code, so nobody else on your
-network can claim a new vault first. The server prints it to its log, and a new
-code is printed on each start until the owner exists:
+By default, **the first visitor who completes setup becomes the owner**; no
+setup code is required. Anyone who can reach a fresh server could claim it first.
+Restrict access until you have created the owner, including after an upgrade
+that requires owner setup.
+
+For the previous setup-code protection, add this to `.env` before starting:
+
+```dotenv
+PAINTWARDEN_REQUIRE_SETUP_CODE=1
+```
+
+With this opt-in, a server listening on a non-loopback `HOST` requires the
+one-time code printed in its log. A new code is printed on each start until the
+owner exists:
 
 ```sh
 docker compose logs paintwarden
 ```
 
-The desktop app's local vault, and any server listening only on loopback
-(`HOST=127.0.0.1`), don't need a code.
+The desktop app's local vault, and servers listening only on loopback
+(`HOST=127.0.0.1` or `HOST=::1`), remain exempt even with the opt-in enabled.
 
 Useful commands:
 

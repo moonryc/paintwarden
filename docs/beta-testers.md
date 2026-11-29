@@ -76,10 +76,14 @@ characters**. This is an account on this vault, not a Paintwarden cloud account.
 Save the login securely. An existing server uses its existing owner's login;
 do not create another account expecting to see that owner's data.
 
-A new network server also needs the one-time setup code from its server log
-(`docker compose logs paintwarden` for Docker). The local desktop vault does
-not need a code. Keep sign-in required on a shared or reachable server. Turning
-it off lets anyone who can reach that server read the vault.
+By default, no setup code is required: the first visitor who completes setup
+becomes the owner. Restrict access to a new server until you claim it, or someone
+else could claim it first. To require the one-time code from the server log, set
+`PAINTWARDEN_REQUIRE_SETUP_CODE=1` before starting (`.env` for Docker Compose),
+then read `docker compose logs paintwarden`. This opt-in applies to non-loopback
+servers; the local desktop vault and loopback-only servers remain exempt.
+Keep sign-in required on a shared or reachable server. Turning it off lets anyone
+who can reach that server read the vault.
 
 ## 4. Add your catalog
 
@@ -143,7 +147,11 @@ docker compose up -d --build
 docker compose logs paintwarden
 ```
 
-Open `http://localhost:3000` and create the owner using the logged setup code.
+Open `http://localhost:3000` and create the owner with a username and a password
+of at least 12 characters. Restrict access until setup is complete: by default,
+the first visitor can claim the vault. If you enabled
+`PAINTWARDEN_REQUIRE_SETUP_CODE=1`, also enter the code from
+`docker compose logs paintwarden` (loopback-only servers are exempt).
 Compose publishes port 3000 on the host's interfaces, not only loopback: keep it
 on a trusted network, restrict access with a firewall, and do not port-forward
 it to the internet without appropriate HTTPS and authentication. The server

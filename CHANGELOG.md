@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/). Beta versions are pr
 
 ## [Unreleased]
 
+### Changed
+
+- First-owner setup no longer requires a setup code by default: the first visitor can create the owner with a username and password of at least 12 characters. Restrict access until setup is complete so someone else cannot claim the vault first. Set `PAINTWARDEN_REQUIRE_SETUP_CODE=1` to restore the log-code requirement for non-loopback servers; local-only servers remain exempt.
+
 ## [1.0.0-beta.1] - 2026-11-14
 
 ### Added

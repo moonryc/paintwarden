@@ -118,10 +118,12 @@ function beginAttempt(client: string) {
   return true;
 }
 
-// A server reachable from other machines needs a code from its log to create the owner, so
-// nobody else on the network can claim a new vault first. The code changes on every start.
+// By default, the first visitor creates the owner. Self-hosters can opt into a code from
+// the server log for network-reachable installs. The code changes on every start.
 const setupCode = randomBytes(10).toString("hex");
-const setupCodeNeeded = () => !/^(?:localhost|127(?:\.\d{1,3}){3}|::1)$/i.test(process.env.HOST || "0.0.0.0");
+const setupCodeNeeded = () =>
+  process.env.PAINTWARDEN_REQUIRE_SETUP_CODE === "1" &&
+  !/^(?:localhost|127(?:\.\d{1,3}){3}|::1)$/i.test(process.env.HOST || "0.0.0.0");
 function setupCodeMatches(value: unknown) {
   if (!setupCodeNeeded()) return true;
   if (typeof value !== "string") return false;

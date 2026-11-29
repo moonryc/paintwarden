@@ -230,26 +230,91 @@ export const StartupPaintsDeepLink: Story = {
   },
 };
 
-export const OwnerSetupLandmark: Story = {
+// The server flag alone controls setup-code UI and the setup POST body. A failed
+// submission deliberately keeps the form visible so both contracts can be checked.
+const ownerSetup = (setupCodeRequired: boolean): Story => ({
   decorators: [
     mockApi({
       "/api/auth/status": () =>
         Response.json({
           setupRequired: true,
-          setupCodeRequired: false,
+          setupCodeRequired,
           username: null,
           requireSignIn: false,
           authenticated: false,
         }),
     }),
   ],
-  play: async ({ canvasElement }) => {
-    const main = await within(canvasElement).findByRole("main");
-    await expect(
-      await within(main).findByRole("heading", { level: 1, name: "Set up Paintwarden" }),
-    ).toBeInTheDocument();
-    await expect(within(main).getByRole("button", { name: "Create account" })).toBeInTheDocument();
+  parameters: {
+    viewport: {
+      options: {
+        phone390: { name: "Phone 390", styles: { width: "390px", height: "844px" } },
+        desktop1440: { name: "Desktop 1440", styles: { width: "1440px", height: "1050px" } },
+      },
+    },
   },
+  globals: { viewport: { value: "desktop1440", isRotated: false } },
+  play: async ({ canvasElement, globals }) => {
+    const main = await within(canvasElement).findByRole("main");
+    const form = within(main);
+    await expect(
+      await form.findByRole("heading", { level: 1, name: "Set up Paintwarden" }),
+    ).toBeInTheDocument();
+    await expect(form.getByText(/Create the owner account for this server/)).toBeVisible();
+    const username = form.getByRole("textbox", { name: "Username" });
+    const password = form.getByLabelText(/^Password/);
+    await expect(username).toBeRequired();
+    await expect(password).toBeRequired();
+    await expect(password).toHaveAttribute("autocomplete", "new-password");
+    const code = form.queryByRole("textbox", { name: "Setup code" });
+    if (setupCodeRequired) {
+      await expect(code).toBeVisible();
+      await expect(code).toBeRequired();
+      await expect(form.getByText(/Printed in the server log/)).toBeVisible();
+      await userEvent.type(code!, "story-setup-code");
+    } else {
+      await expect(code).not.toBeInTheDocument();
+      await expect(main).not.toHaveTextContent(/setup code|server log|docker compose/i);
+      await expect(main.querySelectorAll("input")).toHaveLength(2);
+    }
+    await userEvent.type(username, "new-owner");
+    await userEvent.type(password, "owner-password-123");
+    const submit = fn((_body: unknown) => serverError());
+    const fetch = window.fetch.bind(window);
+    window.fetch = async (input, init) => {
+      const url = new URL(input instanceof Request ? input.url : String(input), window.location.origin);
+      if (url.pathname === "/api/auth/setup" && init?.method === "POST") {
+        return submit(JSON.parse(typeof init.body === "string" ? init.body : ""));
+      }
+      return fetch(input, init);
+    };
+    try {
+      await userEvent.click(form.getByRole("button", { name: "Create account" }));
+      await waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
+      await expect(submit).toHaveBeenCalledWith({
+        username: "new-owner",
+        password: "owner-password-123",
+        ...(setupCodeRequired ? { setupCode: "story-setup-code" } : {}),
+      });
+      await expect(await form.findByRole("alert")).toBeVisible();
+    } finally {
+      window.fetch = fetch;
+    }
+    const viewport = globals.viewport as { value: string };
+    await expect(window.innerWidth).toBe(viewport.value === "phone390" ? 390 : 1440);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+  },
+});
+
+export const OwnerSetupLandmark = ownerSetup(false);
+export const OwnerSetupWithCode = ownerSetup(true);
+export const OwnerSetupMobile: Story = {
+  ...ownerSetup(false),
+  globals: { viewport: { value: "phone390", isRotated: false } },
+};
+export const OwnerSetupWithCodeMobile: Story = {
+  ...ownerSetup(true),
+  globals: { viewport: { value: "phone390", isRotated: false } },
 };
 
 export const LoginLandmark: Story = {

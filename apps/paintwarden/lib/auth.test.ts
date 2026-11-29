@@ -13,6 +13,8 @@ test("setup, access control, sign-in, and password changes", async (t) => {
   const directory = mkdtempSync(path.join(tmpdir(), "paintwarden-auth-"));
   process.env.DATA_DIR = directory;
   process.env.DATABASE_PATH = path.join(directory, "vault.sqlite");
+  const previousSetupCodeSetting = process.env.PAINTWARDEN_REQUIRE_SETUP_CODE;
+  delete process.env.PAINTWARDEN_REQUIRE_SETUP_CODE;
   try {
     const {
       CLIENT_ADDRESS_HEADER,
@@ -52,14 +54,40 @@ test("setup, access control, sign-in, and password changes", async (t) => {
       401,
       "The network listener cannot claim a new desktop vault even when localhost setup needs no code",
     );
-    // A server only this machine can reach needs no setup code.
-    process.env.HOST = "127.0.0.1";
+    const owner = { username: "painter", password: "long safe password" };
+    const { getSqlite: setupSqlite } = await import("../db/index.ts");
+    const resetSetup = () => {
+      setupSqlite().prepare("DELETE FROM vault_sessions").run();
+      setupSqlite().prepare("DELETE FROM vault_account").run();
+    };
+    // Network-reachable servers need only username/password by default.
+    process.env.HOST = "0.0.0.0";
     assert.equal((await authStatus(new Request(url)).json()).setupCodeRequired, false);
     assert.equal(pendingSetupCode(), null);
-    // A server other machines can reach can't be claimed without the code from its log.
+    assert.equal(hostRefused(new Request("http://rebind.example/api/auth/setup"))?.status, 403);
+    assert.equal(
+      (await authAction(post("auth/setup", { ...owner, password: "too short" }), "auth/setup")).status,
+      400,
+    );
+    assert.equal((await authAction(post("auth/setup", owner), "auth/setup")).status, 200);
+    resetSetup();
+    // The opt-in follows the existing =1 convention, not arbitrary truthy strings.
+    process.env.PAINTWARDEN_REQUIRE_SETUP_CODE = "0";
+    assert.equal((await authStatus(new Request(url)).json()).setupCodeRequired, false);
+    process.env.PAINTWARDEN_REQUIRE_SETUP_CODE = "1";
+    // Loopback remains exempt even when protection is enabled.
+    for (const host of ["localhost", "127.0.0.1", "127.0.0.2", "::1"]) {
+      process.env.HOST = host;
+      assert.equal((await authStatus(new Request(url)).json()).setupCodeRequired, false);
+      assert.equal(pendingSetupCode(), null);
+      assert.equal((await authAction(post("auth/setup", owner), "auth/setup")).status, 200);
+      resetSetup();
+    }
+    // With the opt-in, other machines can't claim the owner without the logged code.
+    delete process.env.HOST;
+    assert.equal((await authStatus(new Request(url)).json()).setupCodeRequired, true);
     process.env.HOST = "0.0.0.0";
     assert.equal((await authStatus(new Request(url)).json()).setupCodeRequired, true);
-    const owner = { username: "painter", password: "long safe password" };
     assert.equal((await authAction(post("auth/setup", owner), "auth/setup")).status, 403);
     assert.equal(
       (await authAction(post("auth/setup", { ...owner, setupCode: "0000-0000" }), "auth/setup")).status,
@@ -471,6 +499,8 @@ test("setup, access control, sign-in, and password changes", async (t) => {
       },
     );
   } finally {
+    if (previousSetupCodeSetting === undefined) delete process.env.PAINTWARDEN_REQUIRE_SETUP_CODE;
+    else process.env.PAINTWARDEN_REQUIRE_SETUP_CODE = previousSetupCodeSetting;
     rmSync(directory, { recursive: true, force: true });
   }
 });

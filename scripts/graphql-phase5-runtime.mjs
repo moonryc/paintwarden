@@ -166,7 +166,7 @@ export async function runRuntime(kind, args) {
           60000,
         );
         setupCode = containerLogs().match(/owner account: ([a-f0-9-]+)/i)?.[1];
-        assert.ok(setupCode, "Fresh Docker server must emit owner setup code");
+        assert.equal(setupCode, undefined, "Default network setup must not need a setup code");
       }
       report.baseUrl = baseUrl;
       browser = await chromium.launch({ headless: true });

@@ -97,7 +97,7 @@ try {
     await waitForOutput(logFollower, /Nest application successfully started/, "fresh Docker server", 60000);
     const logs = containerLogs();
     const setupCode = logs.match(/owner account: ([a-f0-9-]+)/i)?.[1];
-    assert.ok(setupCode, "Fresh non-loopback container must print fixture setup code");
+    assert.equal(setupCode, undefined, "Default network setup must not need a setup code");
     const { chromium } = await import("playwright");
     const { attachLibraryRecorder, runLibraryScenario } = await import("./library-smoke-support.mjs");
     browser = await chromium.launch({ headless: true });

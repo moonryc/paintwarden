@@ -313,11 +313,7 @@ function ServerPanel() {
                   <Box component="code" sx={code}>
                     {t("download.httpLocalhost3000")}
                   </Box>{" "}
-                  {t("download.andCreateTheOwnerAccountUsingTheSetupCodeFrom")}{" "}
-                  <Box component="code" sx={code}>
-                    {t("download.dockerComposeLogsPaintwarden")}
-                  </Box>
-                  {t("download.text2")}
+                  {t("download.andCreateTheOwnerAccountUsingTheSetupCodeFrom")}
                 </>
               ),
             },
