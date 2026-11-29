@@ -263,7 +263,9 @@ export const FromScratchSearchesOptions: Story = {
     await userEvent.click(await body.findByRole("option", { name: schemes.oceanCloak.name }));
     await userEvent.type(body.getByRole("combobox", { name: "Required paints" }), "gold");
     await userEvent.click(
-      await body.findByRole("option", { name: `${paints.gold.brand} · ${paints.gold.name}` }),
+      await body.findByRole("option", {
+        name: `${paints.gold.name} ${paints.gold.brand} · ${paints.gold.range}`,
+      }),
     );
     await userEvent.type(body.getByLabelText(paints.gold.name), "Gold trim");
     await userEvent.click(body.getByRole("button", { name: "Save template" }));

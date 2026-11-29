@@ -1,12 +1,16 @@
 import { ApolloClient, ApolloLink, InMemoryCache } from "@apollo/client";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useEffect, useState, type ReactNode } from "react";
 import { Observable } from "rxjs";
-import { expect, fn, screen, waitFor } from "storybook/test";
+import { expect, fn, screen, waitFor, within } from "storybook/test";
 
 import { VaultInvalidationController } from "../graphql/invalidation";
-import { VaultGraphQLContext } from "../graphql/provider";
+import { VaultGraphQLContext, VaultGraphQLProvider } from "../graphql/provider";
+import { i18n, languages } from "../i18n";
 import { paints, vault } from "../storybook/fixtures";
+import { mockApi } from "../storybook/mock-api";
+import { theme } from "../theme";
 
 import { SubstitutionDialog } from "./SubstitutionDialog";
 
@@ -171,7 +175,9 @@ export const ApolloServerData: Story = {
     await userEvent.type(screen.getByRole("textbox", { name: "Recipe name" }), "New server mix");
     await userEvent.type(screen.getByRole("combobox", { name: "Ingredient paint" }), "Server");
     await userEvent.click(
-      await screen.findByRole("option", { name: `${serverPaint.name} · ${serverPaint.brand}` }),
+      await screen.findByRole("option", {
+        name: `${serverPaint.name} ${serverPaint.brand} · ${serverPaint.range}`,
+      }),
     );
     await userEvent.click(screen.getByRole("button", { name: "Add" }));
     // Selected paints remain local after the server excludes them from the next options result.
@@ -216,7 +222,9 @@ export const ApolloSaveFailureRetainsDraft: Story = {
     await userEvent.type(name, "Retry this mix");
     await userEvent.type(screen.getByRole("combobox", { name: "Ingredient paint" }), "Server");
     await userEvent.click(
-      await screen.findByRole("option", { name: `${serverPaint.name} · ${serverPaint.brand}` }),
+      await screen.findByRole("option", {
+        name: `${serverPaint.name} ${serverPaint.brand} · ${serverPaint.range}`,
+      }),
     );
     await userEvent.click(screen.getByRole("button", { name: "Add" }));
     const save = screen.getByRole("button", { name: "Save substitution" });
@@ -229,5 +237,137 @@ export const ApolloSaveFailureRetainsDraft: Story = {
     await expect(
       screen.queryByRole("button", { name: `Remove ${serverPaint.name}` }),
     ).not.toBeInTheDocument();
+  },
+};
+
+const pickerDecorators: NonNullable<Story["decorators"]> = [
+  mockApi(),
+  (Story) => (
+    <VaultGraphQLProvider>
+      <Story />
+    </VaultGraphQLProvider>
+  ),
+];
+
+/** Rich rows, server-side paint/brand/range search, keyboard selection and exclusions. */
+export const RichIngredientPicker: Story = {
+  decorators: pickerDecorators,
+  play: async ({ userEvent }) => {
+    const picker = screen.getByRole("combobox", { name: "Ingredient paint" });
+    await waitFor(() => expect(picker).toBeEnabled());
+    await userEvent.click(picker);
+    const first = await screen.findByRole("option", { name: /Abyss Black Example Paints · Base/ });
+    await expect(first.querySelector("b")).toHaveTextContent("Abyss Black");
+    await expect(first.querySelector("small")).toHaveTextContent("Example Paints · Base");
+    await expect(first.querySelector('[style*="background-color"]')).toHaveStyle({
+      backgroundColor: "#1f1c1d",
+    });
+    // The shared picker opens and highlights the first paint on focus.
+    await expect(picker).toHaveAttribute("aria-activedescendant", first.id);
+    await userEvent.type(picker, "Example Paints Layer");
+    await waitFor(() =>
+      expect(screen.queryByRole("option", { name: /Abyss Black/ })).not.toBeInTheDocument(),
+    );
+    await expect(await screen.findByRole("option", { name: /Sky Blue/ })).toBeVisible();
+    await userEvent.clear(picker);
+    await userEvent.type(picker, "sky blue");
+    const blue = await screen.findByRole("option", { name: /Sky Blue/ });
+    await waitFor(() => expect(picker).toHaveAttribute("aria-activedescendant", blue.id));
+    await userEvent.keyboard("{Enter}");
+    await expect(picker).toHaveValue("Sky Blue");
+    await userEvent.click(screen.getByRole("button", { name: "Add" }));
+    await expect(picker).toHaveValue("");
+    await expect(screen.getByRole("button", { name: "Remove Sky Blue" })).toBeVisible();
+    await userEvent.click(picker);
+    await expect(await screen.findByRole("option", { name: /Abyss Black/ })).toBeVisible();
+    await expect(screen.queryByRole("option", { name: /Sky Blue|Royal Blue/ })).not.toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+  },
+};
+
+/** Leaves the list open for visual review at desktop and actual phone viewport widths. */
+export const OpenIngredientPicker: Story = {
+  decorators: pickerDecorators,
+  play: async ({ userEvent }) => {
+    const picker = screen.getByRole("combobox", { name: "Ingredient paint" });
+    await waitFor(() => expect(picker).toBeEnabled());
+    await userEvent.click(picker);
+    await expect(await screen.findByRole("option", { name: /Abyss Black/ })).toBeVisible();
+  },
+};
+
+const phoneTheme = createTheme({
+  ...theme,
+  breakpoints: { values: { ...theme.breakpoints.values, sm: 10000 } },
+  components: {
+    ...theme.components,
+    MuiDialog: {
+      ...theme.components?.MuiDialog,
+      styleOverrides: {
+        ...theme.components?.MuiDialog?.styleOverrides,
+        paperFullScreen: { width: "min(100%, 320px)", marginInline: "auto" },
+      },
+    },
+  },
+});
+
+export const MobileGerman: Story = {
+  parameters: { locale: "de" },
+  decorators: [
+    ...pickerDecorators,
+    (Story) => (
+      <ThemeProvider theme={phoneTheme}>
+        <Story />
+      </ThemeProvider>
+    ),
+  ],
+  play: async ({ userEvent }) => {
+    const picker = screen.getByRole("combobox", { name: i18n.t("components:ingredientPaint") });
+    await waitFor(() => expect(picker).toBeEnabled());
+    await userEvent.click(picker);
+    await expect(await screen.findByRole("option", { name: /Abyss Black/ })).toBeVisible();
+    const add = screen.getByRole("button", { name: i18n.t("components:add") });
+    await expect(add).toHaveStyle({ whiteSpace: "nowrap", flexShrink: "0" });
+    const text = document.createRange();
+    text.selectNodeContents(add);
+    await expect(text.getBoundingClientRect().height).toBeLessThanOrEqual(
+      parseFloat(getComputedStyle(add).lineHeight) + 1,
+    );
+  },
+};
+
+/** Every shipped locale plus pseudo-localization, in a deterministic 320px phone sheet. */
+export const MobileAllLanguages: Story = {
+  decorators: MobileGerman.decorators,
+  play: async ({ userEvent }) => {
+    const original = i18n.language;
+    const initialPicker = screen.getByRole("combobox", { name: i18n.t("components:ingredientPaint") });
+    await waitFor(() => expect(initialPicker).toBeEnabled());
+    await userEvent.click(initialPicker);
+    await userEvent.click(await screen.findByRole("option", { name: /Abyss Black/ }));
+    try {
+      for (const language of [...languages.map(({ code }) => code), "en-XA"]) {
+        await i18n.changeLanguage(language);
+        await waitFor(() =>
+          expect(screen.getByRole("combobox", { name: i18n.t("components:ingredientPaint") })).toBeEnabled(),
+        );
+        const add = screen.getByRole("button", { name: i18n.t("components:add") });
+        const picker = screen.getByRole("combobox", { name: i18n.t("components:ingredientPaint") });
+        await expect(add).toHaveStyle({ whiteSpace: "nowrap", flexShrink: "0" });
+        const text = document.createRange();
+        text.selectNodeContents(add);
+        await expect(text.getBoundingClientRect().height, language).toBeLessThanOrEqual(
+          parseFloat(getComputedStyle(add).lineHeight) + 1,
+        );
+        const dialog = screen.getByRole("dialog");
+        await expect(add.getBoundingClientRect().right, language).toBeLessThanOrEqual(
+          dialog.getBoundingClientRect().right,
+        );
+        await expect(picker.getBoundingClientRect().width, language).toBeGreaterThan(40);
+        await expect(within(dialog).getByRole("button", { name: i18n.t("components:add") })).toBeEnabled();
+      }
+    } finally {
+      await i18n.changeLanguage(original);
+    }
   },
 };

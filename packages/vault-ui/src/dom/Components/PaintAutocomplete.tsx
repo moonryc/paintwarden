@@ -1,21 +1,13 @@
-import { StableAutocomplete } from "./StableAutocomplete";
+import { TextField, type AutocompleteInputChangeReason } from "@mui/material";
 import { useTranslation } from "react-i18next";
-import { TextField } from "@mui/material";
-import Box from "@mui/material/Box";
 
 import { usePaintOptions } from "../graphql/detail-hooks";
 import type { Paint } from "../types";
-import { truncateSx } from "../utils/truncate";
 
-import { PaintBottle } from "./PaintBottle";
+import { PaintPickerOption, type PaintOption } from "./PaintPickerOption";
+import { StableAutocomplete } from "./StableAutocomplete";
 
-export type PaintOption = {
-  id: string;
-  brand: string;
-  range: string;
-  name: string;
-  colorHex: string | null;
-};
+export type { PaintOption } from "./PaintPickerOption";
 
 type PickerProps<T extends PaintOption> = {
   excludedIds: string[];
@@ -25,49 +17,78 @@ type PickerProps<T extends PaintOption> = {
 };
 
 export function PaintAutocomplete(props: PickerProps<Paint>) {
+  const { t } = useTranslation("components");
   const { items, loading, error } = usePaintOptions(props.query, props.excludedIds);
   // Server projections contain the complete picker paint, not caller snapshot pages.
   const options = items.map((paint) => ({
     ...paint,
     sourceName: paint.sourceName ?? undefined,
   }));
-  return <PaintAutocompleteView {...props} matches={options} loading={loading} error={error} />;
+  return (
+    <PaintAutocompleteView
+      options={options}
+      value={null}
+      query={props.query}
+      onInputChange={(value, reason) => {
+        if (reason === "input" || reason === "clear") props.onQueryChange(value);
+      }}
+      onChange={(paint) => {
+        if (paint) props.onChoose(paint);
+      }}
+      label={t("addPaint")}
+      placeholder={t("searchPaintBrandOrRange")}
+      loading={loading}
+      error={error}
+    />
+  );
 }
 
-function PaintAutocompleteView<T extends PaintOption>({
-  matches,
+/** Shared server-filtered picker UI; callers own selection and input reset policy. */
+export function PaintAutocompleteView<T extends PaintOption>({
+  options,
+  value,
   query,
-  onQueryChange,
-  onChoose,
+  onInputChange,
+  onChange,
+  label,
+  placeholder,
   loading,
   error,
-}: PickerProps<T> & { matches: T[]; loading?: boolean; error?: Error | null }) {
+}: {
+  options: T[];
+  value: T | null;
+  query: string;
+  onInputChange: (value: string, reason: AutocompleteInputChangeReason) => void;
+  onChange: (paint: T | null) => void;
+  label: string;
+  placeholder: string;
+  loading?: boolean;
+  error?: Error | null;
+}) {
   const { t } = useTranslation("components");
   return (
-    <StableAutocomplete
+    <StableAutocomplete<T>
       fullWidth
       size="small"
       openOnFocus
       autoHighlight
-      value={null}
+      sx={{ minWidth: 0, flex: 1 }}
+      value={value}
       inputValue={query}
-      options={matches}
-      filterOptions={(options) => options}
+      options={options}
+      filterOptions={(rows) => rows}
       getOptionLabel={(paint) => paint.name}
-      isOptionEqualToValue={(option, value) => option.id === value.id}
+      getOptionKey={(paint) => paint.id}
+      isOptionEqualToValue={(option, selected) => option.id === selected.id}
       loading={loading}
       noOptionsText={error ? t("couldNotLoadPaintsTryChangingTheSearch") : t("noMorePaintsMatch")}
-      onInputChange={(_, value, reason) => {
-        if (reason === "input" || reason === "clear") onQueryChange(value);
-      }}
-      onChange={(_, paint) => {
-        if (paint) onChoose(paint);
-      }}
+      onInputChange={(_, input, reason) => onInputChange(input, reason)}
+      onChange={(_, paint) => onChange(paint)}
       renderInput={(params) => (
         <TextField
           {...params}
-          label={t("addPaint")}
-          placeholder={t("searchPaintBrandOrRange")}
+          label={label}
+          placeholder={placeholder}
           sx={{ "& .MuiInputLabel-root.Mui-focused:not(.Mui-error)": { color: "var(--brand-text)" } }}
           error={Boolean(error)}
           helperText={error?.message}
@@ -75,46 +96,7 @@ function PaintAutocompleteView<T extends PaintOption>({
       )}
       renderOption={(props, paint) => {
         const { key, ...optionProps } = props;
-        return (
-          <Box
-            component="li"
-            key={key}
-            {...optionProps}
-            sx={{ boxSizing: "border-box", gap: "0.75rem" }}
-            className={optionProps.className}
-          >
-            <PaintBottle paint={paint} size="sm" />
-            <Box
-              component="span"
-              sx={{
-                minWidth: 0,
-                flex: "1",
-              }}
-            >
-              <Box
-                component="b"
-                sx={{
-                  display: "block",
-                  ...truncateSx,
-                  fontSize: "0.875rem",
-                  lineHeight: 10 / 7,
-                }}
-              >
-                {paint.name}
-              </Box>
-              <Box
-                component="small"
-                sx={{
-                  display: "block",
-                  ...truncateSx,
-                  color: "var(--ink-faint)",
-                }}
-              >
-                {paint.brand} · {paint.range}
-              </Box>
-            </Box>
-          </Box>
-        );
+        return <PaintPickerOption key={key} paint={paint} optionProps={optionProps} />;
       }}
     />
   );

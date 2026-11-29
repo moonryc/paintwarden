@@ -4,9 +4,9 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Modal } from "../Components/Modal";
+import { PaintAutocompleteView } from "../Components/PaintAutocomplete";
 import { PaintBottle } from "../Components/PaintBottle";
 import { QueryErrorNotice } from "../Components/QueryErrorNotice";
-import { StableAutocomplete } from "../Components/StableAutocomplete";
 import { usePaintDetail, usePaintOptions } from "../graphql/detail-hooks";
 import type { DetailPaintFragment } from "../graphql/generated/graphql";
 import { usePaintCommands } from "../graphql/paint-actions";
@@ -100,6 +100,7 @@ function SubstitutionDialogView({
             component="div"
             sx={{
               display: "flex",
+              flexWrap: "wrap",
               alignItems: "center",
               gap: 1.5,
             }}
@@ -109,7 +110,7 @@ function SubstitutionDialogView({
               component="div"
               sx={{
                 minWidth: 0,
-                flex: "1",
+                flex: "1 1 100px",
               }}
             >
               <Box
@@ -265,7 +266,10 @@ function SubstitutionDialogView({
           onChange={(event) => setName(event.target.value)}
           placeholder={t("eGTwoPaintMix")}
         />
-        <Box component="div" sx={{ display: "flex", gap: 1 }}>
+        <Box
+          component="div"
+          sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, alignItems: "stretch", gap: 1 }}
+        >
           <IngredientPicker
             excludeIds={[paint.id, ...ingredients.map((row) => row.paint.id)]}
             choice={choice}
@@ -273,7 +277,12 @@ function SubstitutionDialogView({
             onChoice={setChoice}
             onQuery={setIngredientQuery}
           />
-          <Button variant="outlined" disabled={!choice} onClick={addIngredient}>
+          <Button
+            variant="outlined"
+            disabled={!choice}
+            onClick={addIngredient}
+            sx={{ flexShrink: 0, whiteSpace: "nowrap", alignSelf: { xs: "flex-end", sm: "flex-start" } }}
+          >
             {t("add")}
           </Button>
         </Box>
@@ -368,14 +377,7 @@ function SubstitutionDialogView({
 
 function IngredientPicker(props: PickerProps) {
   const { items, loading, error } = usePaintOptions(props.query, props.excludeIds);
-  return (
-    <IngredientPickerView
-      {...props}
-      options={items.map(detailPaint)}
-      loading={loading}
-      error={error?.message}
-    />
-  );
+  return <IngredientPickerView {...props} options={items.map(detailPaint)} loading={loading} error={error} />;
 }
 
 function IngredientPickerView({
@@ -386,30 +388,19 @@ function IngredientPickerView({
   options,
   loading,
   error,
-}: PickerProps & { options: Paint[]; loading?: boolean; error?: string }) {
+}: PickerProps & { options: Paint[]; loading?: boolean; error?: Error | null }) {
   const { t } = useTranslation("components");
   return (
-    <StableAutocomplete
-      fullWidth
-      size="small"
-      value={choice}
-      inputValue={query}
+    <PaintAutocompleteView
       options={options}
+      value={choice}
+      query={query}
+      onInputChange={onQuery}
+      onChange={onChoice}
+      label={t("ingredientPaint")}
+      placeholder={t("searchByPaintBrandOrRange")}
       loading={loading}
-      filterOptions={(rows) => rows}
-      getOptionLabel={(option) => `${option.name} · ${option.brand}`}
-      isOptionEqualToValue={(option, value) => option.id === value.id}
-      onInputChange={(_, value) => onQuery(value)}
-      onChange={(_, value) => onChoice(value)}
-      renderInput={(params) => (
-        <TextField
-          {...params}
-          label={t("ingredientPaint")}
-          placeholder={t("searchByPaintBrandOrRange")}
-          error={!!error}
-          helperText={error}
-        />
-      )}
+      error={error}
     />
   );
 }

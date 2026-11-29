@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Modal } from "../../Components/Modal";
+import { PaintPickerOption, type PaintOption } from "../../Components/PaintPickerOption";
 import { QueryErrorNotice } from "../../Components/QueryErrorNotice";
 import { StableAutocomplete } from "../../Components/StableAutocomplete";
 import { usePaintOptions } from "../../graphql/detail-hooks";
@@ -25,7 +26,7 @@ type EditorProps = {
 };
 type EditorRecipe = NonNullable<ReturnType<typeof useTemplateRecipe>["data"]>;
 type SchemeChoice = { id: string; name: string };
-type PaintChoice = SchemeChoice & { brand: string };
+type PaintChoice = SchemeChoice & { brand: string } & Partial<Pick<PaintOption, "range" | "colorHex">>;
 
 export function TemplateEditorDialog(props: EditorProps) {
   // Switching records must reset the initialization guard, including A -> B -> A.
@@ -492,6 +493,16 @@ function TemplatePaintOptions({
         loading={paints.loading}
         filterOptions={(options) => options}
         getOptionLabel={(item) => (item.brand ? `${item.brand} · ${item.name}` : item.name)}
+        renderOption={(props, paint) => {
+          const { key, ...optionProps } = props;
+          return (
+            <PaintPickerOption
+              key={key}
+              paint={{ ...paint, range: paint.range ?? "", colorHex: paint.colorHex ?? null }}
+              optionProps={optionProps}
+            />
+          );
+        }}
         isOptionEqualToValue={(a, b) => a.id === b.id}
         onInputChange={(_, value, reason) => {
           if (reason === "input" || reason === "clear") setSearch(value);
