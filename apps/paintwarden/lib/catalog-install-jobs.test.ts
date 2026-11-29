@@ -202,7 +202,7 @@ void test("automatic refresh skips no-ops, reuses manifest probes, and cannot re
     if (url.pathname.endsWith("/commits/main")) {
       probeStarted?.release();
       await probeGate?.promise;
-      return Response.json({ sha: "a".repeat(40) });
+      return new Response("a".repeat(40));
     }
     if (url.pathname.endsWith("/contents/source.json"))
       return Response.json({

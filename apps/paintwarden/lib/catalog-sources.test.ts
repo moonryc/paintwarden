@@ -105,7 +105,7 @@ globalThis.fetch = async (input) => {
     return Response.json({ default_branch: "main", private: false });
   if (url === "https://api.github.com/repos/example/shrinking")
     return Response.json({ default_branch: "main", private: false });
-  if (pathname.endsWith("/commits/main")) return Response.json({ sha: "a".repeat(40) });
+  if (pathname.endsWith("/commits/main")) return new Response("a".repeat(40));
   if (pathname.endsWith("/contents/source.json")) {
     const dependent = pathname.includes("/example/dependent/");
     const broken = pathname.includes("/example/broken/");
@@ -260,6 +260,116 @@ globalThis.fetch = async (input) => {
     return new Response(new Uint8Array(image), { headers: { "content-type": "image/png" } });
   return new Response("Not found", { status: 404 });
 };
+
+void test("manifest checks request only the SHA even when the full commit contains huge patches", async () => {
+  const { sourceManifest } = await import("./github-source.ts");
+  const fixtureFetch = globalThis.fetch;
+  const revision = "a".repeat(40);
+  const fullCommit = JSON.stringify({ sha: revision, files: [{ patch: "x".repeat(200_000) }] });
+  assert.ok(Buffer.byteLength(fullCommit) > 100_000);
+  const requests: string[] = [];
+  globalThis.fetch = async (input, init) => {
+    const url = input instanceof Request ? input.url : String(input);
+    requests.push(url);
+    if (new URL(url).pathname.includes("/commits/")) {
+      assert.equal(url, "https://api.github.com/repos/example/paint-source/commits/feature%2Fcatalog");
+      const accept = new Headers(init?.headers).get("accept");
+      return new Response(accept === "application/vnd.github.sha" ? `${revision}\n` : fullCommit);
+    }
+    assert.equal(
+      url,
+      `https://api.github.com/repos/example/paint-source/contents/source.json?ref=${revision}`,
+    );
+    return fixtureFetch(input, init);
+  };
+  try {
+    const result = await sourceManifest("example/paint-source", "feature/catalog");
+    assert.equal(result.revision, revision);
+    assert.equal(result.manifest.version, "1.0.0");
+    assert.equal(requests.length, 2);
+  } finally {
+    globalThis.fetch = fixtureFetch;
+  }
+});
+
+void test("manifest checks reject anything other than a 40-hex revision before requesting source.json", async () => {
+  const { sourceManifest } = await import("./github-source.ts");
+  const fixtureFetch = globalThis.fetch;
+  try {
+    for (const body of [
+      "",
+      "a".repeat(39),
+      "a".repeat(41),
+      "g".repeat(40),
+      JSON.stringify({ sha: "a".repeat(40) }),
+    ]) {
+      let requests = 0;
+      globalThis.fetch = async () => {
+        requests += 1;
+        return new Response(body);
+      };
+      await assert.rejects(
+        sourceManifest("example/paint-source", "main"),
+        /Invalid source revision response/,
+      );
+      assert.equal(requests, 1);
+    }
+  } finally {
+    globalThis.fetch = fixtureFetch;
+  }
+});
+
+void test("oversized GitHub responses name their resource and retain independent limits", async () => {
+  const { defaultBranch, requestBytes, sourceManifest } = await import("./github-source.ts");
+  const fixtureFetch = globalThis.fetch;
+  const cases = [
+    { read: () => defaultBranch("example/paint-source"), size: 100_001, label: "GitHub repository response" },
+    {
+      read: () => sourceManifest("example/paint-source", "main"),
+      size: 129,
+      label: "GitHub commit response",
+    },
+    {
+      read: () => sourceManifest("example/paint-source", "main"),
+      size: 300_001,
+      label: "GitHub source.json response",
+    },
+    {
+      read: () =>
+        requestBytes("https://raw.githubusercontent.com/example/paint-source/main/catalog.json", 10),
+      size: 11,
+      label: "Source file (/example/paint-source/main/catalog.json)",
+    },
+  ];
+  try {
+    for (const { read, size, label } of cases) {
+      // Exercise both declared Content-Length rejection and the streaming limit.
+      for (const declared of [true, false]) {
+        let cancelled = false;
+        globalThis.fetch = async (input) => {
+          const url = input instanceof Request ? input.url : String(input);
+          if (label === "GitHub source.json response" && url.includes("/commits/"))
+            return new Response("a".repeat(40));
+          return new Response(
+            new ReadableStream({
+              start(controller) {
+                controller.enqueue(new Uint8Array(size));
+              },
+              cancel() {
+                cancelled = true;
+              },
+            }),
+            { headers: declared ? { "content-length": String(size) } : {} },
+          );
+        };
+        await assert.rejects(read(), { message: `${label} is too large` });
+        assert.equal(cancelled, true);
+      }
+    }
+  } finally {
+    globalThis.fetch = fixtureFetch;
+  }
+});
 
 void test("simultaneous source checks share in-flight work, but later checks are fresh", async () => {
   const fixtureFetch = globalThis.fetch;

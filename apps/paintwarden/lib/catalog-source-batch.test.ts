@@ -20,7 +20,7 @@ globalThis.fetch = async (input) => {
   const repository =
     url.hostname === "api.github.com" ? url.pathname.split("/")[3] : url.pathname.split("/")[2];
   if (url.pathname.endsWith(`/repos/batch/${repository}`)) return Response.json({ default_branch: "main" });
-  if (url.pathname.endsWith("/commits/main")) return Response.json({ sha: "a".repeat(40) });
+  if (url.pathname.endsWith("/commits/main")) return new Response("a".repeat(40));
   if (url.pathname.endsWith("/contents/source.json"))
     return Response.json({
       encoding: "base64",
