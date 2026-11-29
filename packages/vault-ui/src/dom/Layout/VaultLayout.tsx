@@ -150,10 +150,13 @@ export function VaultLayout({
               zIndex: 20,
               borderBottomStyle: "solid",
               borderBottomWidth: "1px",
-              bgcolor: "color-mix(in oklab, var(--canvas) 85%, transparent)",
+              // At rest this touches native chrome. Windows' translucent Oklab
+              // compositing rounds #202020 to #1f1f1f, exposing a one-pixel-tone
+              // seam. Only blend/blur when content actually scrolls underneath.
+              bgcolor: scrolled ? "color-mix(in oklab, var(--canvas) 85%, transparent)" : "var(--canvas)",
               paddingTop: "env(safe-area-inset-top)",
-              WebkitBackdropFilter: "blur(24px)",
-              backdropFilter: "blur(24px)",
+              WebkitBackdropFilter: scrolled ? "blur(24px)" : "none",
+              backdropFilter: scrolled ? "blur(24px)" : "none",
               transition: "border-color 150ms cubic-bezier(0.4, 0, 0.2, 1)",
             },
             scrolled
