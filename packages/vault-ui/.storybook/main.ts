@@ -47,6 +47,7 @@ const config: StorybookConfig = {
             manualChunks(id: string) {
               if (id.replaceAll("\\", "/").endsWith("/storybook/dist/preview/runtime.js"))
                 return "storybook-runtime";
+              return undefined;
             },
           },
           onwarn(
