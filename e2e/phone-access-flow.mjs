@@ -202,6 +202,10 @@ export async function runPhoneAccessFlow({ application, page, artifacts, record 
     await assert.rejects(fetch(`${address}/api/auth/status`, { signal: AbortSignal.timeout(3000) }));
     await expect(page.getByRole("img", { name: /QR code/ })).toHaveCount(0);
     record("Disabling access immediately closes the LAN listener and removes the QR; desktop stays usable");
+    // Phone changed the account preference. Reload desktop auth truth before
+    // resetting it; auth preferences need not be live-synchronized across clients.
+    await page.reload();
+    await navigate(page, "Settings");
     // Leave the shared fixture at its secure defaults for the subsequent lifecycle smoke.
     const desktopBeta = page.getByRole("switch", { name: "Beta features", exact: true });
     await expect(desktopBeta).toBeChecked();
@@ -221,14 +225,16 @@ export async function runPhoneAccessFlow({ application, page, artifacts, record 
       200,
     );
   } catch (error) {
-    await phone.screenshot({ path: path.join(artifacts, "phone-failure.png") });
-    console.error("Phone failure UI:", await phone.locator("body").innerText());
+    await phone.screenshot({ path: path.join(artifacts, "phone-failure.png") }).catch(() => {});
+    console.error("Phone failure UI:", await phone.locator("body").innerText().catch(String));
     console.error(
       "Phone auth:",
-      await phone.evaluate(async () => {
-        const r = await fetch("/api/auth/status");
-        return r.json();
-      }),
+      await phone
+        .evaluate(async () => {
+          const r = await fetch("/api/auth/status");
+          return r.json();
+        })
+        .catch(String),
     );
     throw error;
   } finally {

@@ -408,6 +408,7 @@ export async function runInstalledSmoke(options) {
       "previous installer created executable, HKCU uninstall entry, InstallLocation and Start menu link",
     );
     await smoke("seed", profile);
+    const previousWeb = await profileManifest(path.join(snapshot.installDirectory, "resources", "web-dist"));
     await installer("install-current", current);
     assertInstalledSnapshot(await inspect("current-installed"), config);
     assert.ok(
@@ -422,7 +423,17 @@ export async function runInstalledSmoke(options) {
       summary.inputs.currentAppAsarSha256,
       "Installed app.asar is not the current build",
     );
-    record("current installer upgraded in place; installed app.asar matches the current packaged build");
+    const currentWeb = await profileManifest(path.join(path.dirname(currentAsar), "web-dist"));
+    const installedWeb = await profileManifest(path.join(snapshot.installDirectory, "resources", "web-dist"));
+    assert.deepEqual(installedWeb, currentWeb, "Installed frontend is not the current packaged build");
+    summary.frontend = {
+      files: Object.keys(currentWeb).length,
+      changedFromPrevious: JSON.stringify(previousWeb) !== JSON.stringify(currentWeb),
+      matchesCurrent: true,
+    };
+    record(
+      "current installer upgraded in place; installed app.asar and frontend match the current packaged build",
+    );
     await smoke("upgrade", profile);
     await smoke("full", fullProfile);
     await uninstall({ verifyData: true });
