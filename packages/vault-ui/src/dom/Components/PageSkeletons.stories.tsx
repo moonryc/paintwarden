@@ -103,6 +103,7 @@ export const NarrowSchemes: Story = { ...NarrowWishlist, args: { page: "schemes"
 
 // The lazy-page shell and query-pending page reserve exactly the same beta title geometry.
 export const PaintToolsHeaderParity: Story = {
+  parameters: { betaFeatures: true },
   args: { page: "paint-tools" },
   render: () => (
     <StoryGraphQL pending respond={() => ({})}>

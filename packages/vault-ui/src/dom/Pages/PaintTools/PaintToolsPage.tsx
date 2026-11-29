@@ -2,6 +2,7 @@ import { Box, ToggleButton, ToggleButtonGroup } from "@mui/material";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
+import { BetaFeature } from "../../Components/BetaFeature";
 import { PageHeader } from "../../Components/PageHeader";
 import { ArrowLeftRight, Layers } from "../../icons";
 import { PaintDetailsOverlay } from "../../Modals/PaintDetailsOverlay";
@@ -11,6 +12,14 @@ import { PaintComparison } from "./PaintComparison";
 import { RecipeConverter } from "./RecipeConverter";
 
 export function PaintToolsPage() {
+  return (
+    <BetaFeature feature="paint-tools">
+      <PaintToolsContent />
+    </BetaFeature>
+  );
+}
+
+function PaintToolsContent() {
   const { t } = useTranslation("pages");
   const [tool, setTool] = useState<"compare" | "convert" | "complementary">("compare");
   const [openPaintId, setOpenPaintId] = useState<string | null>(null);

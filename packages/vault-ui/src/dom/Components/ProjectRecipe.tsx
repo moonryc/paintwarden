@@ -20,6 +20,7 @@ import { Button, ButtonBase, Card, FormControlLabel, MenuItem, Switch, TextField
 import Box from "@mui/material/Box";
 import { useState, type ReactNode } from "react";
 
+import { useBetaFeatureEnabled } from "../beta-features";
 import { Check, CircleDashed, Layers, Pencil, Plus } from "../icons";
 import { useVaultStore } from "../store/hooks";
 import type { Miniature, Paint, PaintStateSetter, RecipeStep, Requirement, SchemeOrderEntry } from "../types";
@@ -110,6 +111,7 @@ export function ProjectRecipeView({
   onScan,
 }: ProjectRecipeViewProps) {
   const { t } = useTranslation("components");
+  const scanEnabled = useBetaFeatureEnabled("swatch-scan");
   const notify = useVaultStore((s) => s.notify);
   // Editing controls stay hidden until asked for, so a stray tap can't change the recipe.
   const [editMode, setEditMode] = useState(false);
@@ -362,7 +364,7 @@ export function ProjectRecipeView({
           "& > :where(:not(:last-child))": { mb: 1.5 },
         }}
       >
-        {editMode && onScan && miniature.imageUrl && (
+        {editMode && scanEnabled && onScan && miniature.imageUrl && (
           <ButtonBase
             onClick={onScan}
             disabled={!canScan}
@@ -614,7 +616,7 @@ export function ProjectRecipeView({
               >
                 {t("addAStep")}
               </Button>
-              {onScan && (
+              {scanEnabled && onScan && (
                 <Button
                   size="small"
                   variant="outlined"
@@ -629,7 +631,7 @@ export function ProjectRecipeView({
                 </Button>
               )}
             </Box>
-            {onScan && !canScan && (
+            {scanEnabled && onScan && !canScan && (
               <Box id="recipe-scan-hint" sx={{ fontSize: 12, mt: 1, color: "var(--ink-soft)" }}>
                 {miniature.imageUrl ? t("scanExternal") : t("scanNoImage")}
               </Box>

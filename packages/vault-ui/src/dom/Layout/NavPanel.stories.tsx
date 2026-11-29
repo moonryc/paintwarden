@@ -7,6 +7,7 @@ import { NavPanel } from "./NavPanel";
 const meta = {
   title: "Layout/NavPanel",
   component: NavPanel,
+  parameters: { betaFeatures: true },
   args: {
     tab: "dashboard",
     go: fn(),
@@ -38,3 +39,13 @@ export const Workbench: Story = { play: noQuickAdd };
 export const Paints: Story = { args: { tab: "paints" }, play: noQuickAdd };
 
 export const PhoneDrawer: Story = { args: { tab: "paint-tools", onClose: fn() }, play: noQuickAdd };
+
+export const BetaFeaturesOff: Story = {
+  parameters: { betaFeatures: false },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole("button", { name: /Paint Tools/ })).not.toBeInTheDocument();
+    await expect(canvas.getByRole("button", { name: /Data & settings/ })).toBeVisible();
+    await expect(canvas.queryByText("Beta")).not.toBeInTheDocument();
+  },
+};

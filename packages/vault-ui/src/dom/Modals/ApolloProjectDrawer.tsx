@@ -1,3 +1,4 @@
+import { useBetaFeatureEnabled } from "../beta-features";
 import { useFragment } from "@apollo/client/react";
 import { Button, Chip } from "@mui/material";
 import Box from "@mui/material/Box";
@@ -145,6 +146,7 @@ function ProjectContent({
     return { schemes, projections, catalog, required, missing, requirementRows, issues, paintStates };
   }, [data, miniature]);
   const [editingDetails, setEditingDetails] = useState(false);
+  const scanEnabled = useBetaFeatureEnabled("swatch-scan");
   const [scanOpen, setScanOpen] = useState(false);
   const [imageViewerOpen, setImageViewerOpen] = useState(false);
   const [openPaintId, setOpenPaintId] = useState<string | null>(null);
@@ -205,7 +207,7 @@ function ProjectContent({
   return (
     <ProjectDrawerFrame title={title} onClose={onClose}>
       <ProjectHero miniature={miniature} paints={required} onOpenImage={() => setImageViewerOpen(true)} />
-      {scanOpen && (
+      {scanEnabled && scanOpen && (
         <Suspense fallback={null}>
           <SwatchScan miniatureId={miniature.id} onClose={() => setScanOpen(false)} />
         </Suspense>
@@ -319,7 +321,7 @@ function ProjectContent({
         <Box inert={pending > 0 || loading || Boolean(error)} aria-busy={pending > 0 || loading}>
           <ProjectRecipeView
             miniature={miniature}
-            onScan={() => setScanOpen(true)}
+            onScan={scanEnabled ? () => setScanOpen(true) : undefined}
             required={required}
             requirementRows={requirementRows}
             catalog={catalog}

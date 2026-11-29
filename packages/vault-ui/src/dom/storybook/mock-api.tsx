@@ -1,5 +1,6 @@
 // A stand-in for the Paintwarden server, so the whole app can render in Storybook with the
-// sample vault. Reads return fixture data; writes succeed without changing anything.
+// sample vault. Reads return fixture data; auth preferences and supported GraphQL writes persist
+// for the lifetime of the story, never across stories.
 import { normalizeColorHex } from "@paintwarden/core/color-hex";
 import { createFuzzyIndex, searchFuzzyIndex } from "@paintwarden/core/fuzzy-search";
 import {
@@ -29,6 +30,7 @@ const auth: AuthStatus = {
   username: "painter",
   requireSignIn: false,
   authenticated: true,
+  betaFeatures: false,
 };
 
 const templates: MiniatureTemplateCatalog = {
@@ -64,7 +66,7 @@ const source = {
   counts: { paints: Object.keys(paints).length, schemes: 2, templates: 1 },
 };
 
-function respond(url: URL, method: string): unknown {
+function respond(url: URL, method: string, authStatus: AuthStatus): unknown {
   const route = url.pathname;
   if (method !== "GET") {
     if (route === "/api/catalog-sources") return { sources: [source] };
@@ -72,7 +74,7 @@ function respond(url: URL, method: string): unknown {
   }
   switch (route) {
     case "/api/auth/status":
-      return auth;
+      return authStatus;
     case "/api/state":
       return { ...vault, cursor: { epoch: "story", seq: 0 } };
     case "/api/changes":
@@ -93,6 +95,9 @@ function respond(url: URL, method: string): unknown {
 type GraphQLRequest = { operationName?: string; variables?: Record<string, unknown> };
 
 type MockGraphQLOptions = {
+  betaFeatures?: boolean;
+  // Fault/reconciliation stories deliberately end the stream; healthy stories keep it live.
+  disconnectStream?: boolean;
   data?: () => State;
   revision?: () => number;
   query?: (operationName: string) => Response | undefined;
@@ -381,6 +386,37 @@ function createGraphQLResponder(options: MockGraphQLOptions) {
 // A story can replace a GET route's response; returning undefined keeps the normal one.
 type MockOverrides = Record<string, () => Response | undefined | Promise<Response | undefined>>;
 
+// Vault changes are a live subscription, not a completed query. Completing this fixture
+// would correctly make the real provider report a lost connection and retry forever.
+function vaultChangesStream(signal?: AbortSignal | null, disconnect = false) {
+  let detach = () => {};
+  const body = new ReadableStream<Uint8Array>({
+    start(controller) {
+      controller.enqueue(
+        new TextEncoder().encode(
+          'event: next\ndata: {"data":{"vaultChanges":{"epoch":"story","seq":"0","reset":false,"families":[]}}}\n\n',
+        ),
+      );
+      if (disconnect) {
+        controller.enqueue(new TextEncoder().encode("event: complete\ndata: null\n\n"));
+        controller.close();
+        return;
+      }
+      if (!signal) return;
+      const close = () => controller.close();
+      if (signal.aborted) close();
+      else {
+        signal.addEventListener("abort", close, { once: true });
+        detach = () => signal.removeEventListener("abort", close);
+      }
+    },
+    cancel() {
+      detach();
+    },
+  });
+  return new Response(body, { headers: { "content-type": "text/event-stream" } });
+}
+
 function MockApi({
   overrides,
   options,
@@ -394,6 +430,8 @@ function MockApi({
   const [original] = useState(() => {
     const realFetch = window.fetch;
     const graphql = createGraphQLResponder(options);
+    // Server-owned preference: later GETs (including refresh/focus) must return writes.
+    const authStatus = { ...auth, betaFeatures: options.betaFeatures === true };
     window.fetch = async (input, init) => {
       const url = new URL(input instanceof Request ? input.url : String(input), window.location.origin);
       if (!url.pathname.startsWith("/api/")) return realFetch(input, init);
@@ -408,9 +446,9 @@ function MockApi({
           { headers: { "content-type": "text/event-stream" } },
         );
       if (url.pathname === "/api/graphql/stream")
-        return new Response(
-          'event: next\ndata: {"data":{"vaultChanges":{"epoch":"story","seq":"0","reset":false,"families":[]}}}\n\nevent: complete\ndata: null\n\n',
-          { headers: { "content-type": "text/event-stream" } },
+        return vaultChangesStream(
+          init?.signal ?? (input instanceof Request ? input.signal : undefined),
+          options.disconnectStream,
         );
       if (url.pathname === "/api/graphql") {
         const body =
@@ -422,8 +460,21 @@ function MockApi({
         const request = JSON.parse(body) as GraphQLRequest;
         return options.query?.(request.operationName ?? "") ?? Response.json({ data: graphql(request) });
       }
+      if (url.pathname === "/api/auth/beta-features" && method === "POST") {
+        const body =
+          typeof init?.body === "string"
+            ? init.body
+            : input instanceof Request
+              ? await input.clone().text()
+              : "{}";
+        const preference = JSON.parse(body) as { betaFeatures?: unknown };
+        if (typeof preference.betaFeatures !== "boolean")
+          return Response.json({ error: "Invalid beta features preference" }, { status: 400 });
+        authStatus.betaFeatures = preference.betaFeatures;
+        return Response.json(authStatus);
+      }
       const override = method === "GET" ? await overrides[url.pathname]?.() : undefined;
-      return Promise.resolve(override ?? Response.json(respond(url, method)));
+      return Promise.resolve(override ?? Response.json(respond(url, method, authStatus)));
     };
     return realFetch;
   });
@@ -437,9 +488,16 @@ function MockApi({
 }
 
 export function mockApi(overrides: MockOverrides = {}, options: MockGraphQLOptions = {}): Decorator {
-  return function WithMockApi(Story) {
+  return function WithMockApi(Story, context) {
     return (
-      <MockApi overrides={overrides} options={options}>
+      <MockApi
+        key={context.id}
+        overrides={overrides}
+        options={{
+          ...options,
+          betaFeatures: options.betaFeatures ?? context.parameters.betaFeatures === true,
+        }}
+      >
         {() => <Story />}
       </MockApi>
     );

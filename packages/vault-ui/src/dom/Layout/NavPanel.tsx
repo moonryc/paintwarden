@@ -13,6 +13,8 @@ import {
 import Box from "@mui/material/Box";
 import { useTranslation } from "react-i18next";
 
+import { betaFeatureForTab, isBetaFeatureEnabled } from "../beta-features";
+import { useVaultStore } from "../store/hooks";
 import { BetaChip } from "../Components/BetaChip";
 import { formatNumber } from "../i18n";
 import { Settings, X } from "../icons";
@@ -41,6 +43,7 @@ export function NavPanel({
   onClose?(): void;
 }) {
   const { t } = useTranslation("pages");
+  const betaFeatures = useVaultStore((s) => s.auth?.betaFeatures === true);
   const then = (fn: () => void) => () => {
     onClose?.();
     fn();
@@ -164,6 +167,8 @@ export function NavPanel({
             sx={{ display: "flex", flexDirection: "column", gap: "4px" }}
           >
             {section.items.map(([key, Icon, label]) => {
+              const beta = betaFeatureForTab(key);
+              if (beta && !isBetaFeatureEnabled(beta, betaFeatures)) return null;
               const count = counts[key];
               return (
                 <ListItem key={key} disablePadding>
@@ -196,7 +201,7 @@ export function NavPanel({
                       primary={
                         <>
                           {t(label)}
-                          {key === "paint-tools" && <BetaChip />}
+                          {beta && <BetaChip />}
                         </>
                       }
                       slotProps={{

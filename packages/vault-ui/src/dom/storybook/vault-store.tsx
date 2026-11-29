@@ -24,7 +24,15 @@ function WishlistFixtureProvider({ client, children }: { client: StoryFixture; c
   return <WishlistFixtureContext.Provider value={fixture}>{children}</WishlistFixtureContext.Provider>;
 }
 
-function StoryVault({ data, children }: { data: State; children: ReactNode }) {
+function StoryVault({
+  data,
+  betaFeatures,
+  children,
+}: {
+  data: State;
+  betaFeatures: boolean;
+  children: ReactNode;
+}) {
   const [client] = useState(() => createStoryFixture(data));
   const [paintCommands] = useState<PaintCommands>(() => ({
     importPaints: fn<PaintCommands["importPaints"]>(async (paints) => ({
@@ -49,6 +57,15 @@ function StoryVault({ data, children }: { data: State; children: ReactNode }) {
   }));
   const [store] = useState(() =>
     createVaultStore({
+      auth: {
+        setupRequired: false,
+        setupCodeRequired: false,
+        username: "painter",
+        requireSignIn: false,
+        authenticated: true,
+        betaFeatures,
+      },
+      authLoading: false,
       api: fn(async () => ({})).mockName("api"),
       refresh: fn(async () => undefined).mockName("refresh"),
       notify: fn().mockName("notify"),
@@ -71,7 +88,11 @@ function StoryVault({ data, children }: { data: State; children: ReactNode }) {
 
 export const withVaultStore: Decorator = (Story, context) => (
   // Keyed by story so each story starts from its own data and fresh spies.
-  <StoryVault key={context.id} data={(context.parameters.vault as State | undefined) ?? vault}>
+  <StoryVault
+    key={`${context.id}:${context.parameters.betaFeatures === true}`}
+    data={(context.parameters.vault as State | undefined) ?? vault}
+    betaFeatures={context.parameters.betaFeatures === true}
+  >
     <Story />
   </StoryVault>
 );

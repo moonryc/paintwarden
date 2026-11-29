@@ -39,6 +39,7 @@ const schemes = attachedSchemes(vault, knight.id).map((scheme) => {
 const meta = {
   title: "Components/ProjectRecipe",
   component: ProjectRecipeView,
+  parameters: { betaFeatures: true },
   args: {
     miniature: knight,
     required,
@@ -314,6 +315,35 @@ export const ScanExternalPhoto: Story = {
     const scan = canvas.getByRole("button", { name: /Swatch Scan.*Beta/ });
     await expect(scan).toBeDisabled();
     await expect(scan).toHaveAccessibleName(/Upload a photo to the vault to use Swatch Scan/);
+    await expect(args.onScan).not.toHaveBeenCalled();
+  },
+};
+
+// Keep a local photo and callback so only the beta preference hides these entry points.
+export const ScanBetaFeaturesOff: Story = {
+  parameters: { betaFeatures: false },
+  args: { ...emptyScanRecipe, miniature: { ...knight, imageUrl: scanPhoto }, onScan: fn() },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText(i18n.t("components:noPaintsAssignedYet"))).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: /Swatch Scan/ })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Edit recipe" }));
+    await expect(canvas.queryByRole("button", { name: /Swatch Scan/ })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Done" }));
+    await expect(canvas.getByRole("button", { name: "Edit recipe" })).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: /Swatch Scan/ })).not.toBeInTheDocument();
+    await expect(args.onScan).not.toHaveBeenCalled();
+  },
+};
+
+// Separate stable screenshot of the edit state with the same otherwise scannable recipe.
+export const ScanBetaFeaturesOffEditMode: Story = {
+  ...ScanBetaFeaturesOff,
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Edit recipe" }));
+    await expect(canvas.getByRole("button", { name: "Done" })).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: /Swatch Scan/ })).not.toBeInTheDocument();
     await expect(args.onScan).not.toHaveBeenCalled();
   },
 };

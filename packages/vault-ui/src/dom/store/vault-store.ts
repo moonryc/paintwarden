@@ -110,6 +110,9 @@ export function createVaultStore(overrides: Partial<VaultStore> = {}) {
         return token ? { authorization: `Bearer ${token}` } : {};
       },
       refresh: async () => {
+        // A status read already in flight may predate a just-saved preference.
+        // Finish it first, then fetch server truth after the mutation.
+        if (checking) await checking;
         await checkAccess();
         set({ refreshGeneration: get().refreshGeneration + 1 });
       },
@@ -148,7 +151,11 @@ export function createVaultStore(overrides: Partial<VaultStore> = {}) {
 
       // A small direct-entry link works in HTTP and paintwarden://app alike.
       // Navigation itself remains unchanged; no persisted screen preference.
-      tab: typeof window !== "undefined" && window.location.hash === "#paints" ? "paints" : "dashboard",
+      tab:
+        typeof window !== "undefined" &&
+        ["#paints", "#paint-tools", "#settings"].includes(window.location.hash)
+          ? (window.location.hash.slice(1) as Tab)
+          : "dashboard",
       go: (tab) => {
         set({ tab });
         window.scrollTo({ top: 0 });

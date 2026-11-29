@@ -66,3 +66,21 @@ The defaults need no `.env` file; `PAINTWARDEN_PORT` changes the Docker host por
 Run web smoke-test mutations against an isolated `DATA_DIR` on a separate loopback port. For Electron, set `PAINTWARDEN_DESKTOP_DATA_DIR` to a new absolute directory before launch; it isolates both the connection choice and local vault. Preserve the user's original vault and take a recovery backup before destructive fixture tests. Verify deletion cascades and repeated backup restores without changing unrelated records. Stop only the fixture processes owned by the task, and retain fixture data and recovery backups unless cleanup is authorized.
 
 Authentication cookies are scoped by hostname, not port. Test servers on the same hostname can replace the original server's `pv_session` cookie; use a distinct test hostname where practical and allow for re-authentication when restoring the original connection. Never interpret a lost session as lost vault data without checking.
+
+## Beta features
+
+Beta visibility is one **vault-wide owner setting**, `vault_account.beta_features`, default off.
+It is read through `/api/auth/status` and updated by `/api/auth/beta-features` using ordinary
+vault access (it is a visibility preference, not an authorization boundary). Devices sharing
+a server see the same preference on the next access check. Like the other owner account
+settings, it is not part of portable vault backups. Turning it off never deletes feature data.
+
+Register future beta features in `packages/vault-ui/src/dom/beta-features.ts` (`BETA_FEATURES`).
+Set the localized `nameKey` and `tab` for navigation pages; `NavPanel` filters the registry for both desktop and mobile.
+Guard page/overlay content with `BetaFeature`, and gate every other entry point (links,
+shortcuts, search/command actions, and contextual buttons) with `useBetaFeatureEnabled`.
+Disabled content must not mount; direct links must show the localized Settings invitation,
+not a 404. Keep Beta badges when enabled. Current entries: Paint Tools (comparison,
+recipe converter, complementary colors) and Swatch Scan (recipe's photo and toolbar buttons).
+Story fixtures are off by default; opt in explicitly with `parameters.betaFeatures: true`.
+Add off/on stories, direct-entry coverage, and locale strings for every shipped language.

@@ -21,14 +21,14 @@ type Canvas = ReturnType<typeof within>;
 
 // On narrow screens the navigation sits in a drawer behind the menu button.
 async function openPage(canvas: Canvas, name: string) {
-  await canvas.findByRole("heading", { level: 1, name: /Workbench/ });
+  await canvas.findByRole("heading", { level: 2, name: /Workbench/ });
   const menu = canvas.queryByRole("button", { name: "Open navigation" });
   if (menu) await userEvent.click(menu);
   const nav = await within(document.body).findByRole("navigation", { name: "Primary" });
   // The settings button sits below the page list, in the same panel.
   const panel = within(nav.parentElement ?? nav);
   if (name === "Paint Tools") {
-    const tools = panel.getByRole("button", { name: "Paint Tools Beta" });
+    const tools = await panel.findByRole("button", { name: "Paint Tools Beta" });
     await expect(tools.querySelectorAll(".MuiChip-root")).toHaveLength(1);
     await expect(tools.scrollWidth).toBeLessThanOrEqual(tools.clientWidth);
   }
@@ -56,6 +56,7 @@ export const Wishlist = page("Wishlist", /Wishlist/);
 export const Schemes = page("Schemes", /Schemes/);
 export const Templates = page("Templates", /Templates/);
 export const PaintTools: Story = {
+  parameters: { betaFeatures: true },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await openPage(canvas, "Paint Tools");
@@ -169,7 +170,8 @@ const changedVault = {
   ),
 };
 
-// Focus catch-up invalidates and refetches Apollo projections without loading a snapshot.
+// After a stream ends, focus catch-up invalidates and refetches Apollo projections
+// without loading a snapshot. A live stream correctly skips redundant focus queries.
 export const ChangesFromAnotherClient: Story = {
   decorators: [
     mockApi(
@@ -177,6 +179,7 @@ export const ChangesFromAnotherClient: Story = {
       {
         data: () => (changedElsewhere ? changedVault : vault),
         revision: () => (changedElsewhere ? 1 : 0),
+        disconnectStream: true,
       },
     ),
   ],
@@ -346,7 +349,7 @@ const unavailableReconciliation = fn((name: string) =>
 );
 
 export const LiveUpdatesDisconnected: Story = {
-  decorators: [mockApi({}, { query: unavailableReconciliation })],
+  decorators: [mockApi({}, { query: unavailableReconciliation, disconnectStream: true })],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const main = await canvas.findByRole("main");
@@ -373,7 +376,7 @@ const deniedReconciliation = fn((name: string) =>
     : undefined,
 );
 export const AccessDenialUnmountsPrivateWindows: Story = {
-  decorators: [mockApi({}, { query: deniedReconciliation })],
+  decorators: [mockApi({}, { query: deniedReconciliation, disconnectStream: true })],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     denyReconciliation = true;

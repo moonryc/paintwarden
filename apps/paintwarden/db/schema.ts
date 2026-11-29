@@ -101,11 +101,14 @@ export const vaultAccount = vaultTable(
     // Password changes advance this; a hash-only upgrade preserves the credential.
     credentialGeneration: integer("credential_generation").notNull().default(0),
     requireSignIn: integer("require_sign_in", { mode: "boolean" }).notNull().default(true),
+    // Visibility preference only; hiding beta screens never removes their data.
+    betaFeatures: integer("beta_features", { mode: "boolean" }).notNull().default(false),
     updatedAt: updatedAt(),
   },
   (t) => [
     check("vault_account_single_owner_check", sql`${t.id} = 1`),
     isBoolean("vault_account_require_sign_in_check", t.requireSignIn),
+    isBoolean("vault_account_beta_features_check", t.betaFeatures),
   ],
 );
 

@@ -525,7 +525,7 @@ function controlledPause() {
   };
 }
 
-test("the credential generation migration preserves an existing owner and sessions", () => {
+test("account migrations preserve an existing owner and sessions with beta features off", () => {
   const folder = mkdtempSync(path.join(tmpdir(), "paintwarden-auth-migration-"));
   const sqlite = new Database(":memory:");
   try {
@@ -555,6 +555,7 @@ test("the credential generation migration preserves an existing owner and sessio
       password_hash: "preserved-hash",
       require_sign_in: 0,
       credential_generation: 0,
+      beta_features: 0,
       updated_at: 123,
     });
     assert.equal(sqlite.prepare("SELECT token_hash FROM vault_sessions").pluck().get(), "preserved-token");
@@ -564,10 +565,15 @@ test("the credential generation migration preserves an existing owner and sessio
       () => sqlite.prepare("UPDATE vault_account SET credential_generation = 'invalid'").run(),
       /integers_check/,
     );
-    // Restart/no-pending migration does not reset an advanced generation.
+    assert.equal(sqlite.prepare("SELECT beta_features FROM vault_account").pluck().get(), 0);
+    for (const invalid of [2, -1, "invalid", null])
+      assert.throws(() => sqlite.prepare("UPDATE vault_account SET beta_features = ?").run(invalid));
+    sqlite.prepare("UPDATE vault_account SET beta_features = 1").run();
+    // Restart/no-pending migration does not reset preferences or an advanced generation.
     sqlite.prepare("UPDATE vault_account SET credential_generation = 7").run();
     migrateVault(sqlite, migrations);
     assert.equal(sqlite.prepare("SELECT credential_generation FROM vault_account").pluck().get(), 7);
+    assert.equal(sqlite.prepare("SELECT beta_features FROM vault_account").pluck().get(), 1);
   } finally {
     sqlite.close();
     rmSync(folder, { recursive: true, force: true });

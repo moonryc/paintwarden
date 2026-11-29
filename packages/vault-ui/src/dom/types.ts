@@ -207,6 +207,7 @@ export type AuthStatus = {
   username: string | null;
   requireSignIn: boolean;
   authenticated: boolean;
+  betaFeatures?: boolean;
 };
 
 export type DesktopConnectionChoice = { mode: "local" | "remote" | null; serverUrl?: string };

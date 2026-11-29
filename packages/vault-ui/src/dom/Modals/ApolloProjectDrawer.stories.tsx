@@ -228,6 +228,7 @@ export const CompleteProjection: Story = {
 };
 // Swatch Scan belongs to recipe editing, never the read-only miniature actions.
 export const PhotoActions: Story = {
+  parameters: { betaFeatures: true },
   render: (args) => (
     <ProjectConnection withPhoto>
       <ApolloProjectDrawer {...args} />

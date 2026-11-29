@@ -11,6 +11,7 @@ type Account = {
   username: string;
   password_hash: string;
   require_sign_in: number;
+  beta_features: number;
   credential_generation: number;
 };
 type PasswordOperations = {
@@ -138,7 +139,7 @@ export function pendingSetupCode() {
 function account(): Account | undefined {
   return getSqlite()
     .prepare(
-      "SELECT username, password_hash, require_sign_in, credential_generation FROM vault_account WHERE id = 1",
+      "SELECT username, password_hash, require_sign_in, beta_features, credential_generation FROM vault_account WHERE id = 1",
     )
     .get() as Account | undefined;
 }
@@ -194,6 +195,7 @@ export function authStatus(request: Request) {
       username: owner?.username ?? null,
       requireSignIn: isDesktopNetworkRequest(request) || Boolean(owner?.require_sign_in),
       authenticated: authenticated(request),
+      betaFeatures: Boolean(owner?.beta_features),
     },
     { headers: { "cache-control": "no-store" } },
   );
@@ -236,6 +238,7 @@ async function runAuthAction(
   } catch {
     return error("Invalid JSON", 400);
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) return error("Invalid JSON object", 400);
   const username = typeof body.username === "string" ? body.username.trim() : "";
   const password = typeof body.password === "string" ? body.password : "";
   const client = attemptClient(request);
@@ -264,6 +267,20 @@ async function runAuthAction(
   }
   const owner = account();
   if (!owner) return error("Account setup required", 428);
+  if (path === "auth/beta-features") {
+    // This only controls screen visibility, not access to or retention of feature data.
+    // Match ordinary vault mutations, including local vaults with sign-in disabled.
+    const denied = authorizeVault(request);
+    if (denied) return denied;
+    if (typeof body.betaFeatures !== "boolean") return error("Invalid beta features setting", 400);
+    getSqlite()
+      .prepare("UPDATE vault_account SET beta_features = ?, updated_at = ? WHERE id = 1")
+      .run(body.betaFeatures ? 1 : 0, Date.now());
+    return Response.json(
+      { ok: true, betaFeatures: body.betaFeatures },
+      { headers: { "cache-control": "no-store" } },
+    );
+  }
   if (path === "auth/login") {
     if (!beginAttempt(client)) return error("Too many password attempts. Try again later", 429);
     if (username !== owner.username || !(await verifyPassword(password, owner.password_hash)))

@@ -1,3 +1,4 @@
+import ScienceOutlinedIcon from "@mui/icons-material/ScienceOutlined";
 import DnsOutlinedIcon from "@mui/icons-material/DnsOutlined";
 import KeyOutlinedIcon from "@mui/icons-material/KeyOutlined";
 import LaptopMacOutlinedIcon from "@mui/icons-material/LaptopMacOutlined";
@@ -49,6 +50,8 @@ export function SettingsScreen({
   const authHeaders = useVaultStore((s) => s.authHeaders);
   const refresh = useVaultStore((s) => s.refresh);
   const inputRef = useRef<HTMLInputElement>(null);
+  const betaFeatures = useVaultStore((s) => s.auth?.betaFeatures === true);
+  const [betaBusy, setBetaBusy] = useState(false);
   const [busy, setBusy] = useState(false);
   const [signInDialogOpen, setSignInDialogOpen] = useState(false);
   const [passwordDialogOpen, setPasswordDialogOpen] = useState(false);
@@ -80,6 +83,20 @@ export function SettingsScreen({
   usePageLoading(Boolean(window.paintwardenDesktop && !update.state));
   const requireSignIn = Boolean(auth?.requireSignIn);
   const username = auth?.username || t(FALLBACK_OWNER_NAME);
+
+  async function changeBetaFeatures(enabled: boolean) {
+    setBetaBusy(true);
+    try {
+      await api("/api/auth/beta-features", {
+        method: "POST",
+        body: JSON.stringify({ betaFeatures: enabled }),
+      });
+    } catch {
+      // The shared API action reports a localized error and reloads server truth.
+    } finally {
+      setBetaBusy(false);
+    }
+  }
 
   async function exportBackup() {
     setExporting(true);
@@ -434,6 +451,23 @@ export function SettingsScreen({
             event.target.value = "";
             if (file) void stageBackup(file);
           }}
+        />
+      </SettingsSection>
+
+      <SettingsSection title={t("settingsExperimental")}>
+        <SettingsRow
+          icon={<ScienceOutlinedIcon />}
+          title={t("settingsBetaFeatures")}
+          description={t("settingsBetaFeaturesDescription")}
+          busy={betaBusy}
+          action={
+            <Switch
+              checked={betaFeatures}
+              disabled={betaBusy || !connected || !auth}
+              onChange={(_, checked) => void changeBetaFeatures(checked)}
+              slotProps={{ input: { "aria-label": t("settingsBetaFeatures") } }}
+            />
+          }
         />
       </SettingsSection>
 

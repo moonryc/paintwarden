@@ -4,6 +4,7 @@ import { i18n, translateServerError } from "@paintwarden/i18n/runtime";
 import { useState, type ComponentProps, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 
+import { betaFeatureForTab } from "./beta-features";
 import { AppErrorBoundary } from "./Components/AppErrorBoundary";
 import { ContentSnackbar } from "./Components/ContentSnackbar";
 import { DeferredDialog } from "./Components/DeferredDialog";
@@ -262,7 +263,7 @@ function VaultContent({ onChangeServer, desktopConnection }: VaultProps) {
               onRetry={() => refresh()}
             />
             {loading ? (
-              <PageSkeleton page={tab === "dashboard" ? "home" : tab} />
+              <PageSkeleton page={tab === "dashboard" || betaFeatureForTab(tab) ? "home" : tab} />
             ) : (
               <Box component="div" sx={{ minWidth: 0 }}>
                 {tab === "dashboard" || tab === "miniatures" ? (

@@ -22,6 +22,8 @@ export function ProjectHero({
   onOpenImage(): void;
 }) {
   const { t } = useTranslation("components");
+  const status = miniature.status === "OWNED" ? t("inCollection") : t("wishlistProject");
+  const stage = getStages().find(([key]) => key === miniature.paintingStatus)?.[1] ?? "";
   return (
     <ButtonBase
       component="div"
@@ -29,7 +31,11 @@ export function ProjectHero({
       tabIndex={miniature.imageUrl ? 0 : -1}
       disabled={!miniature.imageUrl}
       onClick={() => miniature.imageUrl && onOpenImage()}
-      aria-label={miniature.imageUrl ? t("viewMiniatureFullScreen", { name: miniature.title }) : undefined}
+      aria-label={
+        miniature.imageUrl
+          ? t("viewMiniatureFullScreen", { name: `${status} · ${stage} ${miniature.title}` })
+          : undefined
+      }
       sx={[
         {
           boxSizing: "border-box",
@@ -146,9 +152,8 @@ export function ProjectHero({
             textTransform: "uppercase",
           }}
         >
-          {miniature.status === "OWNED" ? t("inCollection") : t("wishlistProject")} ·{" "}
-          {getStages().find(([stage]) => stage === miniature.paintingStatus)?.[1]}
-        </Box>
+          {status} · {stage}
+        </Box>{" "}
         <Box
           component="h2"
           sx={{

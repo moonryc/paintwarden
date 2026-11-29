@@ -130,7 +130,7 @@ void test("frozen application data and backup compatibility", async (t) => {
       async () => {
         getSqlite()
           .prepare(
-            "INSERT INTO vault_account (id, username, password_hash, require_sign_in, updated_at) VALUES (1, ?, ?, 1, ?)",
+            "INSERT INTO vault_account (id, username, password_hash, require_sign_in, beta_features, updated_at) VALUES (1, ?, ?, 1, 1, ?)",
           )
           .run("destination-owner", "synthetic-destination-hash", stamp);
         getSqlite()

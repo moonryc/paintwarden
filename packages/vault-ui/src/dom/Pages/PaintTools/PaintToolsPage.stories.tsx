@@ -10,6 +10,7 @@ const meta = {
   title: "Paint tools/Layout",
   component: PaintToolsPage,
   parameters: {
+    betaFeatures: true,
     viewport: {
       options: {
         phone390: { name: "Phone 390", styles: { width: "390px", height: "844px" } },
@@ -99,5 +100,24 @@ export const Loading: Story = {
     await expect(field).toBeDisabled();
     await expect(field).toHaveAttribute("placeholder", "Loading…");
     await expect(canvas.queryByRole("progressbar")).toBeNull();
+  },
+};
+
+export const BetaFeaturesOff: Story = {
+  parameters: { betaFeatures: false },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("heading", { name: "Paint Tools is a beta feature" })).toBeVisible();
+    await expect(
+      canvas.getByText(
+        "Turn on Beta features in Settings to use this feature. Your saved data is kept when beta features are off.",
+      ),
+    ).toBeVisible();
+    await expect(canvas.getByRole("button", { name: "Open Settings" })).toBeEnabled();
+    await expect(canvas.queryByRole("heading", { name: "Paint Tools Beta" })).not.toBeInTheDocument();
+    await expect(canvas.queryByRole("group")).not.toBeInTheDocument();
+    await expect(canvas.queryByRole("tabpanel", { hidden: true })).not.toBeInTheDocument();
+    await expect(canvas.queryByRole("combobox")).not.toBeInTheDocument();
+    await expect(canvas.queryByRole("progressbar")).not.toBeInTheDocument();
   },
 };
