@@ -207,6 +207,14 @@ try {
   });
   assert.equal(response.status, 200);
   const { token } = await response.json();
+  // This geometry matrix intentionally exercises beta-only Paint Tools too.
+  // The owner fixture must opt in; production owners still default to OFF.
+  const beta = await fetch(`${base}/api/auth/beta-features`, {
+    method: "POST",
+    headers: { "content-type": "application/json", cookie: `pv_session=${token}` },
+    body: JSON.stringify({ betaFeatures: true }),
+  });
+  assert.equal(beta.status, 200, "Geometry fixture opts into beta feature routes");
   if (!nativeExecutable) browser = await chromium.launch({ headless: true });
   for (const locale of languages)
     for (const width of widths) {
