@@ -19,7 +19,7 @@
     "@mui/icons-material": "^9.5.0",
     "@mui/material": "^9.4.0",
     "@paintwarden/ui": "*",
-    "astro": "7.4.0",
+    "astro": "7.4.13",
     "i18next": "^27.1.1",
     "i18next-resources-to-backend": "^1.2.4",
     "react": "19.2.6",

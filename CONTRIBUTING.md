@@ -6,7 +6,7 @@ For a suspected security vulnerability, follow [SECURITY.md](SECURITY.md) and re
 
 ## Development setup
 
-Use the Node version in `.nvmrc` (currently 22.22.2), then run `npm ci`.
+Use the Node version in `.nvmrc` (currently 22.23.5), then run `npm ci`.
 See the [README](README.md) for development commands, [AGENTS.md](AGENTS.md)
 for repository guidelines, and [docs/code-quality.md](docs/code-quality.md)
 for quality gates. Before submitting, run `npm run lint`, `npm run typecheck`,

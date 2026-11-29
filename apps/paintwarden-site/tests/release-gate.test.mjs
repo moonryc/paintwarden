@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
+import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
@@ -10,6 +11,7 @@ import { fileURLToPath } from "node:url";
 // Uses the existing scoped site dependencies; builds to disposable directories.
 const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(site, "../..");
+const astroCli = join(dirname(createRequire(import.meta.url).resolve("astro/package.json")), "bin/astro.mjs");
 const repository = "https://github.com/moonryc/paintwarden";
 const notice = "Downloads coming soon: Paintwarden is in a private beta";
 
@@ -17,11 +19,12 @@ function build(outDir, available) {
   const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" };
   delete env.PUBLIC_RELEASES_AVAILABLE;
   if (available !== undefined) env.PUBLIC_RELEASES_AVAILABLE = available;
-  const result = spawnSync(
-    process.execPath,
-    [join(root, "node_modules/astro/bin/astro.mjs"), "build", "--outDir", outDir],
-    { cwd: site, env, encoding: "utf8", timeout: 120_000 },
-  );
+  const result = spawnSync(process.execPath, [astroCli, "build", "--outDir", outDir], {
+    cwd: site,
+    env,
+    encoding: "utf8",
+    timeout: 120_000,
+  });
   assert.equal(result.status, 0, `${result.error || ""}\n${result.stdout}\n${result.stderr}`);
   return (page) => readFileSync(join(outDir, page, "index.html"), "utf8");
 }

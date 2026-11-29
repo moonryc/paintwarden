@@ -1,8 +1,776 @@
 {
   "schema": 1,
-  "lockSha256": "1dc1e5320a746e755f1b12dfe52347f1e360872a96eaf1d50936b988f0f7b290",
+  "lockSha256": "4e5b245212c847fb4266102bbb6dfd5d16b631fe05c967df85dec53240f709a9",
   "scope": "All non-dev locked npm locations (including site build tools and all OS/CPU options), plus tools physically copied by server staging. Not every listed component ships on every platform. WASM options are inventoried but deliberately excluded from native desktop/Docker artifacts.",
   "packages": [
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding",
+      "name": "@astrojs/compiler-binding",
+      "version": "0.5.3",
+      "integrity": "sha512-fHG6eWKvnSlV11dUMZSi4AynOGjVbNBgZZc704Hi9DW8WeKtbsS7fJQT3omz1Nba+5mccLQQGAWOQ65cnuNLtg==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding/-/compiler-binding-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding@0.5.3/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-android-arm64",
+      "name": "@astrojs/compiler-binding-android-arm64",
+      "version": "0.5.3",
+      "integrity": "sha512-ThyoCqtrdp6UwmMvScluDll4vvj4kXwUPKHYozLbXJKPH5zrJ8sr5xQJVOk0YvgBrCvGBA/lPVVLyEp1aLuBYg==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-android-arm64/-/compiler-binding-android-arm64-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-android-arm64@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-darwin-arm64",
+      "name": "@astrojs/compiler-binding-darwin-arm64",
+      "version": "0.5.3",
+      "integrity": "sha512-zMI4ndCVCd0Wsrm8sXVcIk6uviKsgndFLnxqNd6Qx26LINSkb0lQ7SL8gKyGcTu0hJRTBwl7Y1WcpMk37aeaKQ==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-darwin-arm64/-/compiler-binding-darwin-arm64-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-darwin-arm64@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-darwin-x64",
+      "name": "@astrojs/compiler-binding-darwin-x64",
+      "version": "0.5.3",
+      "integrity": "sha512-Ce51oGlDgBAwoVOy5Y4FeIqFkXbS/vJkIAPN5pXIYchn/3izF4c2t//KuUZJopwzD6Kblj46kKiqmxRUt/mAJg==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-darwin-x64/-/compiler-binding-darwin-x64-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-darwin-x64@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-linux-arm64-gnu",
+      "name": "@astrojs/compiler-binding-linux-arm64-gnu",
+      "version": "0.5.3",
+      "integrity": "sha512-WCBGgpmUqbuWW3KAsNOKRXDeQIAeQLftZhZ+CNyl3eg4JtkfZRXHav2qItzVg6ODyzmS2e+QkpgsQuwMSInGgA==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-linux-arm64-gnu/-/compiler-binding-linux-arm64-gnu-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-linux-arm64-gnu@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-linux-arm64-musl",
+      "name": "@astrojs/compiler-binding-linux-arm64-musl",
+      "version": "0.5.3",
+      "integrity": "sha512-DRcjEOFWcMbaaTsbOEferYozr2zDUf/roDzcF6WxHSSto+rqZ1N87xxj/pjOpz0JtTBlZ3V59nZGONcNiQUSWw==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-linux-arm64-musl/-/compiler-binding-linux-arm64-musl-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-linux-arm64-musl@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-linux-x64-gnu",
+      "name": "@astrojs/compiler-binding-linux-x64-gnu",
+      "version": "0.5.3",
+      "integrity": "sha512-8rIMmEFtuVe5mMvwBR59uSHZL7CaJ/CPm5Hh3r3Bd5JLoSPkBbl1xk8kwUkNKJ0QSbGEFdWkUnx73JRZq46i2A==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-linux-x64-gnu/-/compiler-binding-linux-x64-gnu-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-linux-x64-gnu@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-linux-x64-musl",
+      "name": "@astrojs/compiler-binding-linux-x64-musl",
+      "version": "0.5.3",
+      "integrity": "sha512-+sZCsIXq/PQBiemALIr+GbERKQbQ82mHW2ibJUlCDtsjyFA/8Udm8WGZhS7AGjb2P9ekQ4j7Z8dbxb0f3E0oZw==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-linux-x64-musl/-/compiler-binding-linux-x64-musl-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-linux-x64-musl@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-wasm32-wasi",
+      "name": "@astrojs/compiler-binding-wasm32-wasi",
+      "version": "0.5.3",
+      "integrity": "sha512-cEhZ7XAoZYffJdNYb3MDWci1UKhSEjPN+DMaLEB8X1tKlhlYNw9eVWUyNZTe1gb3nr7JJBVXdXDioqE00dyVLQ==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-wasm32-wasi/-/compiler-binding-wasm32-wasi-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-wasm32-wasi@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-win32-arm64-msvc",
+      "name": "@astrojs/compiler-binding-win32-arm64-msvc",
+      "version": "0.5.3",
+      "integrity": "sha512-Vcg6+NlU2SOmVGweQEmufu40MHuDuRR80dp9xNLutBWGdJG1HP0XivjGWKGkx/2EK3HN5rwB2NwPgBNDkhKsnQ==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-win32-arm64-msvc/-/compiler-binding-win32-arm64-msvc-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-win32-arm64-msvc@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-binding-win32-x64-msvc",
+      "name": "@astrojs/compiler-binding-win32-x64-msvc",
+      "version": "0.5.3",
+      "integrity": "sha512-Mt5bK4l5ZcUdNcVxJ7VVt2x5Ck46cXgxCmIhT8sVyUST04FBRYqcYTXQLvy1Py4ejglcWRxAS6z+jBVHs3LPfg==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-win32-x64-msvc/-/compiler-binding-win32-x64-msvc-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-binding-win32-x64-msvc@0.5.3/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/compiler-rs",
+      "name": "@astrojs/compiler-rs",
+      "version": "0.5.3",
+      "integrity": "sha512-rNSAYm5IcRJMpNm+cSMaaPNCmzCXIdiz67kcBwC1qN8eTmO48wEJ6hZdlGq60+0HIHwUlncfaMxti1Fk2uJu7w==",
+      "resolved": "https://registry.npmjs.org/@astrojs/compiler-rs/-/compiler-rs-0.5.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__compiler-rs@0.5.3/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/internal-helpers",
+      "name": "@astrojs/internal-helpers",
+      "version": "0.13.2",
+      "integrity": "sha512-SWiNS+OMrhwWYzJENTekHUyUCMKB+tdU6D4v1ZNIU1ZHh2mScQ8WIs0J6AJ8KPXkIrs9+EZU7Rm2CstfThyVnw==",
+      "resolved": "https://registry.npmjs.org/@astrojs/internal-helpers/-/internal-helpers-0.13.2.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__internal-helpers@0.13.2/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/markdown-satteri",
+      "name": "@astrojs/markdown-satteri",
+      "version": "0.4.10",
+      "integrity": "sha512-3h/wheVjZIcP/m295nkiUjOvCsCs6QpvZ3l4BfDU4ghNQcrcFrNVu1+K+I+YT61hH9tuCDQiGdF8QDzfDoG42w==",
+      "resolved": "https://registry.npmjs.org/@astrojs/markdown-satteri/-/markdown-satteri-0.4.10.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__markdown-satteri@0.4.10/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/prism",
+      "name": "@astrojs/prism",
+      "version": "4.1.2",
+      "integrity": "sha512-jMrUEpFDarDO1KWPvVc9eSa8DSfwBlwEOHwX+8zvZQpiqXRGDxFnOXHsYqV6DP7w+0qIgTr98gS1GdQlm8ypWg==",
+      "resolved": "https://registry.npmjs.org/@astrojs/prism/-/prism-4.1.2.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__prism@4.1.2/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/telemetry",
+      "name": "@astrojs/telemetry",
+      "version": "3.4.2",
+      "integrity": "sha512-2JOMRUxJrBSfiVDfeKLv1wBmvSIx1Y6u2YEO8awZ9qSq3u/rNAiUyFdOYi8dHv91kHrmYEQX7pRDw0J4xyj3UA==",
+      "resolved": "https://registry.npmjs.org/@astrojs/telemetry/-/telemetry-3.4.2.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__telemetry@3.4.2/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@astrojs/vite-plugin-astro",
+      "name": "@astrojs/vite-plugin-astro",
+      "version": "0.1.3",
+      "integrity": "sha512-yj+xGnr3HeHUtIdra/tWizJuisBoxAuWlBTElMlf22FpSxinrTwTl/dqftG0D2BsQTcn4/shgCCUwcnkcZ8buA==",
+      "resolved": "https://registry.npmjs.org/@astrojs/vite-plugin-astro/-/vite-plugin-astro-0.1.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@astrojs__vite-plugin-astro@0.1.3/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-darwin-arm64",
+      "name": "@bruits/satteri-darwin-arm64",
+      "version": "0.11.7",
+      "integrity": "sha512-yllQOX1kVWrwqL7tamQlp4NP0loIb4KuadjuNrAe4JEOerHpgYISPRDb8DqLipgvP7Ks4e87LydZpdakMR1rhQ==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-darwin-arm64/-/satteri-darwin-arm64-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@bruits__satteri-darwin-arm64@0.11.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-darwin-x64",
+      "name": "@bruits/satteri-darwin-x64",
+      "version": "0.11.7",
+      "integrity": "sha512-RMQrKzEZRZSiYyLFifiSuk0nBH6uAY1TVMNR/h/aE4rr2OS6l82e4MJTpC6H/tqSMoE+3CwbkUKBQGLHIweYlg==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-darwin-x64/-/satteri-darwin-x64-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@bruits__satteri-darwin-x64@0.11.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-linux-arm64-gnu",
+      "name": "@bruits/satteri-linux-arm64-gnu",
+      "version": "0.11.7",
+      "integrity": "sha512-aeH365GHaqv01wRSiHaGUlpL28U8e9UnV9LxjIF6BOyTj71/M5bop4HKomcis4VxFZjd68fDqNyU22yFkF/h7A==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-linux-arm64-gnu/-/satteri-linux-arm64-gnu-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@bruits__satteri-linux-arm64-gnu@0.11.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-linux-arm64-musl",
+      "name": "@bruits/satteri-linux-arm64-musl",
+      "version": "0.11.7",
+      "integrity": "sha512-72WlBhuwOHm+2Nv4Qf1WzfS75PHOLz81sYkDJnmj0Rm2C4Xax5faSiTDt7vWo1IcK6rDlkuRDNnWIw8uIKWuVQ==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-linux-arm64-musl/-/satteri-linux-arm64-musl-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@bruits__satteri-linux-arm64-musl@0.11.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-linux-x64-gnu",
+      "name": "@bruits/satteri-linux-x64-gnu",
+      "version": "0.11.7",
+      "integrity": "sha512-gDp4v1jjckeNCetLtrMUfDV4CKGYL6fayDPdoaQq09nkDCSrclxEFK7kAmRuHhoalgsao4bZMFqQr3HQtN2NEQ==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-linux-x64-gnu/-/satteri-linux-x64-gnu-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@bruits__satteri-linux-x64-gnu@0.11.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-linux-x64-musl",
+      "name": "@bruits/satteri-linux-x64-musl",
+      "version": "0.11.7",
+      "integrity": "sha512-zqzSpQLA6V3J/TO2Vjuc1VRQPIQQdoSYmzKKFL+3GwGlbXiFQP2ZUDSLw9xlm0tTKXkCM9ANr4jMiDASZ+JGUw==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-linux-x64-musl/-/satteri-linux-x64-musl-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@bruits__satteri-linux-x64-musl@0.11.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-wasm32-wasi",
+      "name": "@bruits/satteri-wasm32-wasi",
+      "version": "0.11.7",
+      "integrity": "sha512-L46f6rtlaBR4fsTWGCTFcXtbtka2GyM3l9TsmE0FgTxjXGq+sndYg5X3hzlhWDkNvJpRtCHCmgTRJ5+cIi4o3A==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-wasm32-wasi/-/satteri-wasm32-wasi-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@bruits__satteri-wasm32-wasi@0.11.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/core",
+      "name": "@emnapi/core",
+      "version": "1.11.1",
+      "integrity": "sha512-RSvbQmHzdKzNsLYa/wHrbc3KN4sYLKAdPZxqiM2HATqv/SBk2/ENSHpvXGaLOMcsAyz0poEGqkmmKYG3OWiJEQ==",
+      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.11.1.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@emnapi__core@1.11.1/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/runtime",
+      "name": "@emnapi/runtime",
+      "version": "1.11.1",
+      "integrity": "sha512-vgj7R3y3Wgx24IQaGPA/R6YFXLHVMOZ0uVEyIQPaWs+rd1AzfEMXlAC22FYwO1XkKR6NPsq7mUandH8oIRdZFw==",
+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.1.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@emnapi__runtime@1.11.1/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-win32-arm64-msvc",
+      "name": "@bruits/satteri-win32-arm64-msvc",
+      "version": "0.11.7",
+      "integrity": "sha512-R2+o6EbJK4pqbd086H9BGUVYAyZ5F6FnShfoyRIu0Zu9DTE3H6EU/Z+ua7p9dmYf6JQQbE9DCwwavi4xiaGAhQ==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-win32-arm64-msvc/-/satteri-win32-arm64-msvc-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@bruits__satteri-win32-arm64-msvc@0.11.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@bruits/satteri-win32-x64-msvc",
+      "name": "@bruits/satteri-win32-x64-msvc",
+      "version": "0.11.7",
+      "integrity": "sha512-OIyBFJ35uMu5CH5RWnIR3bKsZwScKZ7vXmhCohZ+qonT1SkxmHCEf4H8YRWThRL2EXdVDjkjhfOsaiA4O24Vvw==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-win32-x64-msvc/-/satteri-win32-x64-msvc-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@bruits__satteri-win32-x64-msvc@0.11.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@clack/core",
+      "name": "@clack/core",
+      "version": "1.6.0",
+      "integrity": "sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==",
+      "resolved": "https://registry.npmjs.org/@clack/core/-/core-1.6.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@clack__core@1.6.0/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@clack/prompts",
+      "name": "@clack/prompts",
+      "version": "1.9.0",
+      "integrity": "sha512-tEj8X2No2A1c9NDnZECxiiJ8TP3vmFlN9tLlLeSaMqVW4tUmVG2R4qpv/eP4zymWxnymYLkLcIYVV0VcWj3RCQ==",
+      "resolved": "https://registry.npmjs.org/@clack/prompts/-/prompts-1.9.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@clack__prompts@1.9.0/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@emnapi/runtime",
+      "name": "@emnapi/runtime",
+      "version": "1.11.3",
+      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
+      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@emnapi__runtime@1.11.3/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@emnapi/wasi-threads",
+      "name": "@emnapi/wasi-threads",
+      "version": "1.2.2",
+      "integrity": "sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==",
+      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.2.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@emnapi__wasi-threads@1.2.2/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@napi-rs/wasm-runtime",
+      "name": "@napi-rs/wasm-runtime",
+      "version": "1.2.7",
+      "integrity": "sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==",
+      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@napi-rs__wasm-runtime@1.2.7/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@oxc-project/types",
+      "name": "@oxc-project/types",
+      "version": "0.160.0",
+      "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@oxc-project__types@0.160.0/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-android-arm-eabi",
+      "name": "@rolldown/binding-android-arm-eabi",
+      "version": "1.3.4",
+      "integrity": "sha512-xCW8CkL/ualx/SbYqeG9iK87lJCZGDQ0soE+kaORJ0Bd+pHALyE4qK7BStmEAyYWLEzZ3/biSIpA6/7GDFvzIg==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm-eabi/-/binding-android-arm-eabi-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-android-arm-eabi@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-android-arm64",
+      "name": "@rolldown/binding-android-arm64",
+      "version": "1.3.4",
+      "integrity": "sha512-5lifIO+b/prcM9sx/bkPN4w6UEToEfQ3gjhx0+0neuL+dkYskI792CfAq03T51jc8JFcaYXs2hi3l8RjiH/VWQ==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-android-arm64/-/binding-android-arm64-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-android-arm64@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-darwin-arm64",
+      "name": "@rolldown/binding-darwin-arm64",
+      "version": "1.3.4",
+      "integrity": "sha512-RCgxTI4AJQxhVF//BI3ImQOsXTHrF4Eg+f99jBy8WoETA2kSEGFxpnrVmW0leQq/2aBR4R5AC6csmy3rc66e3Q==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-arm64/-/binding-darwin-arm64-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-darwin-arm64@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-darwin-x64",
+      "name": "@rolldown/binding-darwin-x64",
+      "version": "1.3.4",
+      "integrity": "sha512-zNPJVVPUaDEj+L0lImoK3rFv2b+Z5gNijI6DWu/fcD3/1TfmRXKb9ZyxbSN+2AhlctqjbNzUvCsMa+EBhnEM4Q==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-darwin-x64/-/binding-darwin-x64-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-darwin-x64@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-freebsd-x64",
+      "name": "@rolldown/binding-freebsd-x64",
+      "version": "1.3.4",
+      "integrity": "sha512-upP6g7ZIRy5by1RDQ/EphHIdJ5xK0eUD7sUgfZFWJ49s4XdbYsIvIlAPtrFpayR70Hhf9J22lb4Pm8/9FhrZmg==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-freebsd-x64/-/binding-freebsd-x64-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-freebsd-x64@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-linux-arm-gnueabihf",
+      "name": "@rolldown/binding-linux-arm-gnueabihf",
+      "version": "1.3.4",
+      "integrity": "sha512-SAX5C5+poMLCxu8dkPF6h5yst40rkzs+9Y3cbPn2OFSydmHjAEprrGi64zGgnYyPIVZfdGUFqJ2fJbfbnHI+mA==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm-gnueabihf/-/binding-linux-arm-gnueabihf-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-linux-arm-gnueabihf@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-linux-arm64-gnu",
+      "name": "@rolldown/binding-linux-arm64-gnu",
+      "version": "1.3.4",
+      "integrity": "sha512-nwHqdlRZS6GWBef3dG5/pMY6RNTBBUjj7s0Da+m6xsFpe7jx6IC46SLZcCu8f46JOfCovZmwnrz51EzGE+7Fyw==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-gnu/-/binding-linux-arm64-gnu-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-linux-arm64-gnu@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-linux-arm64-musl",
+      "name": "@rolldown/binding-linux-arm64-musl",
+      "version": "1.3.4",
+      "integrity": "sha512-Gr78X2ur/AgLCkmZgHffk/FerIX8S5zb/eII4bCcvJo0ANzeXhTShahdNbpnY6bpiszIAgIfiuKS9ziziWsamw==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-arm64-musl/-/binding-linux-arm64-musl-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-linux-arm64-musl@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-linux-ppc64-gnu",
+      "name": "@rolldown/binding-linux-ppc64-gnu",
+      "version": "1.3.4",
+      "integrity": "sha512-o9Wcn8nWrsQasaBRYM4d//FwhlBsTJYWkPVlhlt6FwzpwEoovY4IopRZjk5Fq3+ntRuSDORJjF/nA8sFeF2q6w==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-ppc64-gnu/-/binding-linux-ppc64-gnu-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-linux-ppc64-gnu@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-linux-s390x-gnu",
+      "name": "@rolldown/binding-linux-s390x-gnu",
+      "version": "1.3.4",
+      "integrity": "sha512-UDWu4jkVcx2kiBKm3Ec//4lVCbeTWj8gmJ9SyLWCdLWtTlyq7fQVeVV/14nXvRtSLErvJ2+yA/Ux5taS31Y17Q==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-s390x-gnu/-/binding-linux-s390x-gnu-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-linux-s390x-gnu@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-linux-x64-gnu",
+      "name": "@rolldown/binding-linux-x64-gnu",
+      "version": "1.3.4",
+      "integrity": "sha512-W9mGtTa0w4fWh8RLMNPyaEhhcuqUfO07Q4I1bBc4PDMNg7gQSw0yPQNQ3D0qwbkXwxbyL4YrIzc8n6k1vuFExQ==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-x64-gnu/-/binding-linux-x64-gnu-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-linux-x64-gnu@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-linux-x64-musl",
+      "name": "@rolldown/binding-linux-x64-musl",
+      "version": "1.3.4",
+      "integrity": "sha512-8B+ofyQZ7/aCmkqnyMonPr5zKLqMVNczhRGFNtdIuItiwNn8iQWJawMq2E58r7bxD1XEbtRRsULY/eCWwZQ01Q==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-linux-x64-musl/-/binding-linux-x64-musl-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-linux-x64-musl@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-openharmony-arm64",
+      "name": "@rolldown/binding-openharmony-arm64",
+      "version": "1.3.4",
+      "integrity": "sha512-TlD0FSZaC7o2B4NCe9V5N11ugTnhzTM9ksj4sgRLvrKosDzjEkvlsTX3ehkw4ZlPv8AADimZZTvJGEa16pfXug==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-openharmony-arm64/-/binding-openharmony-arm64-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-openharmony-arm64@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-win32-arm64-msvc",
+      "name": "@rolldown/binding-win32-arm64-msvc",
+      "version": "1.3.4",
+      "integrity": "sha512-8adGMrNtrdzi2WD1ozhYapER59gD8Q/DV6SCKJlyG2HqULPdeQUBvMa33lTsiEYwIqTZUaIU2MmvPp5f1wbtXA==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-win32-arm64-msvc/-/binding-win32-arm64-msvc-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-win32-arm64-msvc@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/@rolldown/binding-win32-x64-msvc",
+      "name": "@rolldown/binding-win32-x64-msvc",
+      "version": "1.3.4",
+      "integrity": "sha512-rIMjtESdXJCIoOiUTroQ1Y1rjVDZkuUVRUxs3APX2vNv175D7TDWvzdELiIhzGq9cUNUFat+co+PTmPHPqSREg==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-win32-x64-msvc/-/binding-win32-x64-msvc-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-win32-x64-msvc@1.3.4/README.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/astro",
+      "name": "astro",
+      "version": "7.4.13",
+      "integrity": "sha512-tcpMXEB9jypYzbnzT/g6yxL0jRkFlj3WsvxcWgsxRjPBUE6r81qLo/7kN5GMWz6hC7spzrg6fvCeL2HG0Bl68g==",
+      "resolved": "https://registry.npmjs.org/astro/-/astro-7.4.13.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/astro@7.4.13/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/astro/node_modules/rolldown",
+      "name": "rolldown",
+      "version": "1.3.4",
+      "integrity": "sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q==",
+      "resolved": "https://registry.npmjs.org/rolldown/-/rolldown-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/rolldown@1.3.4/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/ci-info",
+      "name": "ci-info",
+      "version": "4.5.0",
+      "integrity": "sha512-d1uM8k5UZEyPza1n/MG3ko8nKupKN0KJpFsipgPcgaCCvV+IqIfJ+NzTjetlLM+UcXZx3+cLrNr76+eAO7G1Mw==",
+      "resolved": "https://registry.npmjs.org/ci-info/-/ci-info-4.5.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/ci-info@4.5.0/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/cookie",
+      "name": "cookie",
+      "version": "2.0.2",
+      "integrity": "sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw==",
+      "resolved": "https://registry.npmjs.org/cookie/-/cookie-2.0.2.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/cookie@2.0.2/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/get-tsconfig",
+      "name": "get-tsconfig",
+      "version": "5.0.0-beta.6",
+      "integrity": "sha512-X6fBC0pmImC70gvX2zm56go9hx0MyoGVdG0tUCkg/D+Xnh5TJsOZ7iDbOdI3PvmtrDxnu1YdDufpK2QJX1Meqw==",
+      "resolved": "https://registry.npmjs.org/get-tsconfig/-/get-tsconfig-5.0.0-beta.6.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/get-tsconfig@5.0.0-beta.6/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/is-docker",
+      "name": "is-docker",
+      "version": "4.0.0",
+      "integrity": "sha512-LHE+wROyG/Y/0ZnbktRCoTix2c1RhgWaZraMZ8o1Q7zCh0VSrICJQO5oqIIISrcSBtrXv0o233w1IYwsWCjTzA==",
+      "resolved": "https://registry.npmjs.org/is-docker/-/is-docker-4.0.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/is-docker@4.0.0/license"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/neotraverse",
+      "name": "neotraverse",
+      "version": "1.0.2",
+      "integrity": "sha512-DLMUFnyCrRAncRJhDC2yNbSTcpEukp+nczID/na3XdIHQFokPveK69xel642cQHgUGszctsOSeCePqPpY25W6Q==",
+      "resolved": "https://registry.npmjs.org/neotraverse/-/neotraverse-1.0.2.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/neotraverse@1.0.2/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/p-queue",
+      "name": "p-queue",
+      "version": "10.0.0",
+      "integrity": "sha512-P2wrCri3bhGLPo3kX7qYVXbo/5GvaVATU0DpO24CbeT53Y4z35t8JUWku04ERpXHUYB5rPMi3TkWE3fmJgx5rA==",
+      "resolved": "https://registry.npmjs.org/p-queue/-/p-queue-10.0.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/p-queue@10.0.0/license"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/postcss",
+      "name": "postcss",
+      "version": "8.5.34",
+      "integrity": "sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==",
+      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.34.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/postcss@8.5.34/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/satteri",
+      "name": "satteri",
+      "version": "0.11.7",
+      "integrity": "sha512-xDOSxkc1ew3z3IovIjmsqJaVHRXTGYJkPvx0LL/U6o90km8kSU+pmrZVvnWd5creJeE0UnvMEienlkPuYQdJaA==",
+      "resolved": "https://registry.npmjs.org/satteri/-/satteri-0.11.7.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/satteri@0.11.7/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/sisteransi",
+      "name": "sisteransi",
+      "version": "2.0.0",
+      "integrity": "sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==",
+      "resolved": "https://registry.npmjs.org/sisteransi/-/sisteransi-2.0.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/sisteransi@2.0.0/license"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/source-map-js",
+      "name": "source-map-js",
+      "version": "1.2.4",
+      "integrity": "sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==",
+      "resolved": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.4.tgz",
+      "license": "BSD-3-Clause",
+      "classification": "permissive",
+      "files": [
+        "npm/source-map-js@1.2.4/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/tinyps",
+      "name": "tinyps",
+      "version": "0.5.2",
+      "integrity": "sha512-sYhvdbpuo2rGE7u/jPUMiZz4H2LCaOodUtRD9ot4DLNFQbr884g9zozoJnxLI+1r4hXqWkmdHUl8Yig2Rllxxw==",
+      "resolved": "https://registry.npmjs.org/tinyps/-/tinyps-0.5.2.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/tinyps@0.5.2/LICENSE"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/vite",
+      "name": "vite",
+      "version": "8.4.0",
+      "integrity": "sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/vite@8.4.0/LICENSE.md"
+      ]
+    },
+    {
+      "location": "apps/paintwarden-site/node_modules/vite/node_modules/rolldown",
+      "name": "rolldown",
+      "version": "1.3.4",
+      "integrity": "sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q==",
+      "resolved": "https://registry.npmjs.org/rolldown/-/rolldown-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/rolldown@1.3.4/LICENSE"
+      ]
+    },
     {
       "location": "apps/paintwarden/node_modules/@esbuild/aix-ppc64",
       "name": "@esbuild/aix-ppc64",
@@ -328,174 +1096,6 @@
       ]
     },
     {
-      "location": "node_modules/@astrojs/compiler-binding",
-      "name": "@astrojs/compiler-binding",
-      "version": "0.5.2",
-      "integrity": "sha512-lEn76+0JcMQ5RDXU0wSMWJg2ZppiZvSULpghC29cfv4o9bhvWFDbQjsCtvjjXN9iVLFQ7fL3wTR2L2UU13mP8g==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding/-/compiler-binding-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding@0.5.2/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-android-arm64",
-      "name": "@astrojs/compiler-binding-android-arm64",
-      "version": "0.5.2",
-      "integrity": "sha512-kckIxon6Rm/Bxzh9mGPYpRRqUbToUQoHptCmpMmE+Yt0Xumq8CqrKUidyYhrBsrHVO7bxuRzzWUUqvpf+iYceQ==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-android-arm64/-/compiler-binding-android-arm64-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-android-arm64@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-darwin-arm64",
-      "name": "@astrojs/compiler-binding-darwin-arm64",
-      "version": "0.5.2",
-      "integrity": "sha512-1ZG5Ar3dD8HtodX9XH1mRmE0qBXZlvjYXSFfpgFwocqfWnvhFuqtGUNseL8wgfImiRMztIjpQqlogQFQQtgiag==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-darwin-arm64/-/compiler-binding-darwin-arm64-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-darwin-arm64@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-darwin-x64",
-      "name": "@astrojs/compiler-binding-darwin-x64",
-      "version": "0.5.2",
-      "integrity": "sha512-+kl35S7hiHJ2cb7eujwEsPFYYuSgE11uEE2Z20lAJ+undpgulMcW+weQqFPOSSZccEKHOiLIY+kQHkb4e4092w==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-darwin-x64/-/compiler-binding-darwin-x64-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-darwin-x64@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-linux-arm64-gnu",
-      "name": "@astrojs/compiler-binding-linux-arm64-gnu",
-      "version": "0.5.2",
-      "integrity": "sha512-BqlR0EHNQLPLwgL9+xogjsAc7zGf0cHho2CPdhv0P1yqbVMwGVaGAqrANP6VYAXCqSC43AF4Czcxc2n+oqdesg==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-linux-arm64-gnu/-/compiler-binding-linux-arm64-gnu-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-linux-arm64-gnu@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-linux-arm64-musl",
-      "name": "@astrojs/compiler-binding-linux-arm64-musl",
-      "version": "0.5.2",
-      "integrity": "sha512-GRGyby3AZWw5d6JQzidyxPyvGgHWsSusrpgKyFVpDTKctABF7L3Pd5V1cRJbV36/rcu+Eh292/wL7pF7MkmGkQ==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-linux-arm64-musl/-/compiler-binding-linux-arm64-musl-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-linux-arm64-musl@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-linux-x64-gnu",
-      "name": "@astrojs/compiler-binding-linux-x64-gnu",
-      "version": "0.5.2",
-      "integrity": "sha512-9XAqGTMQAtIslMsjK3xdyY6OI9d59OZqcLBB6pvD/DcoR0daYswfrKx2azdDERDY4AqAnWPC7odVM1BmxYv3Vw==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-linux-x64-gnu/-/compiler-binding-linux-x64-gnu-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-linux-x64-gnu@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-linux-x64-musl",
-      "name": "@astrojs/compiler-binding-linux-x64-musl",
-      "version": "0.5.2",
-      "integrity": "sha512-jOViewGeTh9bSfS8vK72ECxoy2yvmA+Pd/ZcEvBI5c7+7IcfHwZ5qA4L9fRYuOhSrAifvQ2dV4vm1XAtloaWBw==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-linux-x64-musl/-/compiler-binding-linux-x64-musl-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-linux-x64-musl@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-wasm32-wasi",
-      "name": "@astrojs/compiler-binding-wasm32-wasi",
-      "version": "0.5.2",
-      "integrity": "sha512-Z7p64doar1uvR5C9Xs6j1CV9lGlPVQX7OQ2aAtZ/xKC5aGS6GB13nyc2UfQXTQLvZrvVwsyaflTQy6ziY5Bekw==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-wasm32-wasi/-/compiler-binding-wasm32-wasi-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-wasm32-wasi@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-wasm32-wasi/node_modules/@emnapi/runtime",
-      "name": "@emnapi/runtime",
-      "version": "1.11.3",
-      "integrity": "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA==",
-      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.3.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@emnapi__runtime@1.11.3/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-wasm32-wasi/node_modules/@napi-rs/wasm-runtime",
-      "name": "@napi-rs/wasm-runtime",
-      "version": "1.2.7",
-      "integrity": "sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==",
-      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.7.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@napi-rs__wasm-runtime@1.2.7/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-win32-arm64-msvc",
-      "name": "@astrojs/compiler-binding-win32-arm64-msvc",
-      "version": "0.5.2",
-      "integrity": "sha512-Tr13bh+ahTWsjXjzctK7pFpWV+dUU4FtBfETlR7gO+ueex0F+RDch7eRr0YfKysaRhk9tWm14lsCJ5uWyFPNHQ==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-win32-arm64-msvc/-/compiler-binding-win32-arm64-msvc-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-win32-arm64-msvc@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-binding-win32-x64-msvc",
-      "name": "@astrojs/compiler-binding-win32-x64-msvc",
-      "version": "0.5.2",
-      "integrity": "sha512-SfKkI+jOQYLh6wojPvVPV0lFfQnxisweN9B+qCzRvZp7DHAuGif8Y0WcC5PUgN4jb8VKy57LggQDtggR46Du1g==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-binding-win32-x64-msvc/-/compiler-binding-win32-x64-msvc-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-binding-win32-x64-msvc@0.5.2/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/compiler-rs",
-      "name": "@astrojs/compiler-rs",
-      "version": "0.5.2",
-      "integrity": "sha512-IvwYLB8t1M86rKO4oPdBi9GP4gzXcgrVlNgocjwos1jeeUuEIV8d9Crn1PvYD/5IKteWOxpIHomf7e8iYlkE+Q==",
-      "resolved": "https://registry.npmjs.org/@astrojs/compiler-rs/-/compiler-rs-0.5.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__compiler-rs@0.5.2/LICENSE"
-      ]
-    },
-    {
       "location": "node_modules/@astrojs/internal-helpers",
       "name": "@astrojs/internal-helpers",
       "version": "0.13.0",
@@ -505,30 +1105,6 @@
       "classification": "permissive",
       "files": [
         "npm/@astrojs__internal-helpers@0.13.0/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/markdown-satteri",
-      "name": "@astrojs/markdown-satteri",
-      "version": "0.4.4",
-      "integrity": "sha512-Byhe9CAiGFJrhMACKpgN/FPf4lcwapqwFQAB7E1sPELTEJINfBIpgnEYOBTXzr//fvSSNhfp/X3AqN4mUV9p+A==",
-      "resolved": "https://registry.npmjs.org/@astrojs/markdown-satteri/-/markdown-satteri-0.4.4.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__markdown-satteri@0.4.4/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/prism",
-      "name": "@astrojs/prism",
-      "version": "4.1.0",
-      "integrity": "sha512-zvRaL3MKTAXWfVQrHAlYtocRZWXBM6ruF3Bl7Lc7QgFHLRTfwMKo33KczlkvkXDY+qcytKhAWOT9dwUUYLUxAw==",
-      "resolved": "https://registry.npmjs.org/@astrojs/prism/-/prism-4.1.0.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@astrojs__prism@4.1.0/LICENSE"
       ]
     },
     {
@@ -568,27 +1144,15 @@
       ]
     },
     {
-      "location": "node_modules/@astrojs/telemetry",
-      "name": "@astrojs/telemetry",
-      "version": "3.4.0",
-      "integrity": "sha512-Qt2T6RGtYacyV8OZU3IcyFbsp69s6qIcnWvQvn7/p9MKebPCpEswP5Ji4RhifG3DfeBX7e07Pjj5smkd+Tfp7Q==",
-      "resolved": "https://registry.npmjs.org/@astrojs/telemetry/-/telemetry-3.4.0.tgz",
+      "location": "node_modules/@astrojs/runtime",
+      "name": "@astrojs/runtime",
+      "version": "0.1.2",
+      "integrity": "sha512-qLNoKPjASZmKtkvQNYqax7DHIe5+0TC1PX8n2AkA87Bv+JxiaFZtPepdm0lwcRbL/jLoiRvHXVCliFC1CRFQxA==",
+      "resolved": "https://registry.npmjs.org/@astrojs/runtime/-/runtime-0.1.2.tgz",
       "license": "MIT",
       "classification": "permissive",
       "files": [
-        "npm/@astrojs__telemetry@3.4.0/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/@astrojs/telemetry/node_modules/is-docker",
-      "name": "is-docker",
-      "version": "4.0.0",
-      "integrity": "sha512-LHE+wROyG/Y/0ZnbktRCoTix2c1RhgWaZraMZ8o1Q7zCh0VSrICJQO5oqIIISrcSBtrXv0o233w1IYwsWCjTzA==",
-      "resolved": "https://registry.npmjs.org/is-docker/-/is-docker-4.0.0.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/is-docker@4.0.0/license"
+        "npm/@astrojs__runtime@0.1.2/LICENSE"
       ]
     },
     {
@@ -760,159 +1324,27 @@
       ]
     },
     {
-      "location": "node_modules/@bruits/satteri-darwin-arm64",
-      "name": "@bruits/satteri-darwin-arm64",
-      "version": "0.10.5",
-      "integrity": "sha512-27KTVl4TJkVahMy/ohyA7qd4938G5UNneFUz/PsScYfpIhj0IVAS23mpcJXdPF44sa6nva198lmV/cKIb2YPyA==",
-      "resolved": "https://registry.npmjs.org/@bruits/satteri-darwin-arm64/-/satteri-darwin-arm64-0.10.5.tgz",
+      "location": "node_modules/@bruits/satteri-android-arm64",
+      "name": "@bruits/satteri-android-arm64",
+      "version": "0.11.7",
+      "integrity": "sha512-ej+1rIKs+yb6/OtcIe1SO22OXjJV0qqUopl5VNZF8Sqc/Pj4m1DXoqBQsPxW5OUYYiDUymIy6hnnn8M78VYk2w==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-android-arm64/-/satteri-android-arm64-0.11.7.tgz",
       "license": "MIT",
       "classification": "permissive",
       "files": [
-        "npm/@bruits__satteri-darwin-arm64@0.10.5/README.md"
+        "npm/@bruits__satteri-android-arm64@0.11.7/README.md"
       ]
     },
     {
-      "location": "node_modules/@bruits/satteri-darwin-x64",
-      "name": "@bruits/satteri-darwin-x64",
-      "version": "0.10.5",
-      "integrity": "sha512-IjnLe3nKspq6qaeqGgjT7MT8VrTV74yWRlaag7ZdNsI8TDAYZ0iPxMCo+9KQZHUk5EyVB+reBI/PFWL5KuFw9Q==",
-      "resolved": "https://registry.npmjs.org/@bruits/satteri-darwin-x64/-/satteri-darwin-x64-0.10.5.tgz",
+      "location": "node_modules/@bruits/satteri-freebsd-x64",
+      "name": "@bruits/satteri-freebsd-x64",
+      "version": "0.11.7",
+      "integrity": "sha512-EFlqw+RDRo3wYdy1ZSR/dNYhfWjuZL86PYwRcpLWWEZskjfpNnhIdxS13Xw2QJE1hSjTGVq4aZaVvlUjoj8p5A==",
+      "resolved": "https://registry.npmjs.org/@bruits/satteri-freebsd-x64/-/satteri-freebsd-x64-0.11.7.tgz",
       "license": "MIT",
       "classification": "permissive",
       "files": [
-        "npm/@bruits__satteri-darwin-x64@0.10.5/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-linux-arm64-gnu",
-      "name": "@bruits/satteri-linux-arm64-gnu",
-      "version": "0.10.5",
-      "integrity": "sha512-glkYXZCJywjP13v67eAyAMSJdF+ncvEbYvgi/wOtffL9tQ27lr/zsyzUfgs+ovjJ9d8JNQKiXeiArJcX8PJL9w==",
-      "resolved": "https://registry.npmjs.org/@bruits/satteri-linux-arm64-gnu/-/satteri-linux-arm64-gnu-0.10.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@bruits__satteri-linux-arm64-gnu@0.10.5/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-linux-arm64-musl",
-      "name": "@bruits/satteri-linux-arm64-musl",
-      "version": "0.10.5",
-      "integrity": "sha512-yWdgG1g17Nh2QyGVlFUxGRa3FEFwiMcpZEyMNWkbM3deC94cmVc+/i9OuyFpdKuWo3GkgoCtYVOoxk1uCnCZIA==",
-      "resolved": "https://registry.npmjs.org/@bruits/satteri-linux-arm64-musl/-/satteri-linux-arm64-musl-0.10.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@bruits__satteri-linux-arm64-musl@0.10.5/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-linux-x64-gnu",
-      "name": "@bruits/satteri-linux-x64-gnu",
-      "version": "0.10.5",
-      "integrity": "sha512-FVaLoPT1fBgGl0J+AYebyyXJYBachGl8Oyyrf1lye4RTqCB4S0Gwkj1uM9RJyThUOvx5VUmAT1CnNh1SFHA+kw==",
-      "resolved": "https://registry.npmjs.org/@bruits/satteri-linux-x64-gnu/-/satteri-linux-x64-gnu-0.10.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@bruits__satteri-linux-x64-gnu@0.10.5/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-linux-x64-musl",
-      "name": "@bruits/satteri-linux-x64-musl",
-      "version": "0.10.5",
-      "integrity": "sha512-EHpVAx2bqW3GINHTKkljtxVfQmVDGWIuwOYOP5YghTj+0PkBa2o8oKPRtQ9Kbsr1Fye8jtUcDjhwj2jMNugZKg==",
-      "resolved": "https://registry.npmjs.org/@bruits/satteri-linux-x64-musl/-/satteri-linux-x64-musl-0.10.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@bruits__satteri-linux-x64-musl@0.10.5/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-wasm32-wasi",
-      "name": "@bruits/satteri-wasm32-wasi",
-      "version": "0.10.5",
-      "integrity": "sha512-ypz8c/Zmipxp4IoeDa228Gstv6TLzVmNs3yC6wKCoNSOjx1iwpgzu87Y3hTkXFdwChVGU85qeUDuOIarGUZQLw==",
-      "resolved": "https://registry.npmjs.org/@bruits/satteri-wasm32-wasi/-/satteri-wasm32-wasi-0.10.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@bruits__satteri-wasm32-wasi@0.10.5/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/core",
-      "name": "@emnapi/core",
-      "version": "1.11.1",
-      "integrity": "sha512-RSvbQmHzdKzNsLYa/wHrbc3KN4sYLKAdPZxqiM2HATqv/SBk2/ENSHpvXGaLOMcsAyz0poEGqkmmKYG3OWiJEQ==",
-      "resolved": "https://registry.npmjs.org/@emnapi/core/-/core-1.11.1.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@emnapi__core@1.11.1/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/runtime",
-      "name": "@emnapi/runtime",
-      "version": "1.11.1",
-      "integrity": "sha512-vgj7R3y3Wgx24IQaGPA/R6YFXLHVMOZ0uVEyIQPaWs+rd1AzfEMXlAC22FYwO1XkKR6NPsq7mUandH8oIRdZFw==",
-      "resolved": "https://registry.npmjs.org/@emnapi/runtime/-/runtime-1.11.1.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@emnapi__runtime@1.11.1/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/wasi-threads",
-      "name": "@emnapi/wasi-threads",
-      "version": "1.2.2",
-      "integrity": "sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA==",
-      "resolved": "https://registry.npmjs.org/@emnapi/wasi-threads/-/wasi-threads-1.2.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@emnapi__wasi-threads@1.2.2/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-wasm32-wasi/node_modules/@napi-rs/wasm-runtime",
-      "name": "@napi-rs/wasm-runtime",
-      "version": "1.2.7",
-      "integrity": "sha512-zJccwplOAbgfZju95IUHazLnx9RAPtPN2YGJXI6UbrgeaR9QfPjGrQL6ERkSAtnVCA4Q+83ApGyaX5zdpCaKkQ==",
-      "resolved": "https://registry.npmjs.org/@napi-rs/wasm-runtime/-/wasm-runtime-1.2.7.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@napi-rs__wasm-runtime@1.2.7/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-win32-arm64-msvc",
-      "name": "@bruits/satteri-win32-arm64-msvc",
-      "version": "0.10.5",
-      "integrity": "sha512-siTV88nb0LRqNpkL2gXboqCwVdq95sLtzMHS1/3eONV2gLbB3NAK46wmSMvCO/yquBvI2lvaFIfd8P12ecsxBw==",
-      "resolved": "https://registry.npmjs.org/@bruits/satteri-win32-arm64-msvc/-/satteri-win32-arm64-msvc-0.10.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@bruits__satteri-win32-arm64-msvc@0.10.5/README.md"
-      ]
-    },
-    {
-      "location": "node_modules/@bruits/satteri-win32-x64-msvc",
-      "name": "@bruits/satteri-win32-x64-msvc",
-      "version": "0.10.5",
-      "integrity": "sha512-C3IfPvfvMXmlzBxaMPKFS1XiuV9pu2mC7YqkPk7PSvTgPZ8gbdASIpHpztDLvTTQjqZ0z1Ol8tK5X+V6XXC0wQ==",
-      "resolved": "https://registry.npmjs.org/@bruits/satteri-win32-x64-msvc/-/satteri-win32-x64-msvc-0.10.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@bruits__satteri-win32-x64-msvc@0.10.5/README.md"
+        "npm/@bruits__satteri-freebsd-x64@0.11.7/README.md"
       ]
     },
     {
@@ -2815,6 +3247,30 @@
       ]
     },
     {
+      "location": "node_modules/@rolldown/binding-wasm32-wasi",
+      "name": "@rolldown/binding-wasm32-wasi",
+      "version": "1.3.4",
+      "integrity": "sha512-jwO8P3o53ygo7b5061B7BeaJ1BGv3BKZ6jroFdw/01qWry7Z+qNBlDvulzbTle5s/A0Fc1FRgsTxrke9DvsSbA==",
+      "resolved": "https://registry.npmjs.org/@rolldown/binding-wasm32-wasi/-/binding-wasm32-wasi-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@rolldown__binding-wasm32-wasi@1.3.4/LICENSE"
+      ]
+    },
+    {
+      "location": "node_modules/@rolldown/binding-wasm32-wasi/node_modules/@oxc-project/types",
+      "name": "@oxc-project/types",
+      "version": "0.160.0",
+      "integrity": "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==",
+      "resolved": "https://registry.npmjs.org/@oxc-project/types/-/types-0.160.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/@oxc-project__types@0.160.0/LICENSE"
+      ]
+    },
+    {
       "location": "node_modules/@rolldown/binding-win32-arm64-msvc",
       "name": "@rolldown/binding-win32-arm64-msvc",
       "version": "1.2.16",
@@ -3418,78 +3874,6 @@
       ]
     },
     {
-      "location": "node_modules/astro",
-      "name": "astro",
-      "version": "7.4.0",
-      "integrity": "sha512-6ThZU2bp7asGSceVcnh3r23dE88HpYN5vxtnCWYYrjr8lpQjx4eDW6/W8WgNlcc+T/b8zHmQ/EcS4DpQG4ZoOg==",
-      "resolved": "https://registry.npmjs.org/astro/-/astro-7.4.0.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/astro@7.4.0/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/astro/node_modules/@clack/core",
-      "name": "@clack/core",
-      "version": "1.5.1",
-      "integrity": "sha512-iHTrHA8MtVuLl2TfZySmcKv1qO2PoyC9Z7pfSDozEuV5vtY3/wcOPKJXlqJ5Oq2Cx5DDGQGAMVx6HZfRRoVEbQ==",
-      "resolved": "https://registry.npmjs.org/@clack/core/-/core-1.5.1.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@clack__core@1.5.1/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/astro/node_modules/@clack/prompts",
-      "name": "@clack/prompts",
-      "version": "1.8.1",
-      "integrity": "sha512-dlT1m5e/0yUL0kRNcQn7yGLVThkgbB0Ga/1AmfDDC/8ik6AIiSf2QLQO2zPYvefsHP0aFgxO93cVLCCfDp7kzQ==",
-      "resolved": "https://registry.npmjs.org/@clack/prompts/-/prompts-1.8.1.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/@clack__prompts@1.8.1/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/astro/node_modules/get-tsconfig",
-      "name": "get-tsconfig",
-      "version": "5.0.0-beta.6",
-      "integrity": "sha512-X6fBC0pmImC70gvX2zm56go9hx0MyoGVdG0tUCkg/D+Xnh5TJsOZ7iDbOdI3PvmtrDxnu1YdDufpK2QJX1Meqw==",
-      "resolved": "https://registry.npmjs.org/get-tsconfig/-/get-tsconfig-5.0.0-beta.6.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/get-tsconfig@5.0.0-beta.6/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/astro/node_modules/vite",
-      "name": "vite",
-      "version": "8.3.5",
-      "integrity": "sha512-z1YpjieJ9g0ebTmQpLBv/oq9E3F9EIlOe+7LahW8SrE3LTiG3udBRUXQOlYXP9b+IC2q2phHeVxj9xGlw34OEQ==",
-      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/vite@8.3.5/LICENSE.md"
-      ]
-    },
-    {
-      "location": "node_modules/astro/node_modules/yargs-parser",
-      "name": "yargs-parser",
-      "version": "22.0.0",
-      "integrity": "sha512-rwu/ClNdSMpkSrUb+d6BRsSkLUq1fmfsY6TOpYzTwvwkg1/NRG85KBy3kq++A8LKQwX6lsu+aWad+2khvuXrqw==",
-      "resolved": "https://registry.npmjs.org/yargs-parser/-/yargs-parser-22.0.0.tgz",
-      "license": "ISC",
-      "classification": "permissive",
-      "files": [
-        "npm/yargs-parser@22.0.0/LICENSE.txt"
-      ]
-    },
-    {
       "location": "node_modules/axobject-query",
       "name": "axobject-query",
       "version": "4.1.0",
@@ -3694,18 +4078,6 @@
       ]
     },
     {
-      "location": "node_modules/ci-info",
-      "name": "ci-info",
-      "version": "4.4.0",
-      "integrity": "sha512-77PSwercCZU2Fc4sX94eF8k8Pxte6JAwL4/ICZLFjJLqegs7kCuAsqqj/70NQF6TvDpgFjkubQB2FW2ZZddvQg==",
-      "resolved": "https://registry.npmjs.org/ci-info/-/ci-info-4.4.0.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/ci-info@4.4.0/LICENSE"
-      ]
-    },
-    {
       "location": "node_modules/clsx",
       "name": "clsx",
       "version": "2.1.1",
@@ -3799,18 +4171,6 @@
       "classification": "permissive",
       "files": [
         "npm/content-type@2.1.0/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/cookie",
-      "name": "cookie",
-      "version": "2.0.1",
-      "integrity": "sha512-yuToqVvRrj6pfDXREyQAAv8SkAEk/8GS3jQRTiUMm66TVtBYmqQeoEjL2Lmq8Rpo6271vH76InTChTitEAm65w==",
-      "resolved": "https://registry.npmjs.org/cookie/-/cookie-2.0.1.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/cookie@2.0.1/LICENSE"
       ]
     },
     {
@@ -4711,18 +5071,6 @@
       "classification": "permissive",
       "files": [
         "npm/etag@1.8.1/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/eventemitter3",
-      "name": "eventemitter3",
-      "version": "5.0.4",
-      "integrity": "sha512-mlsTRyGaPBjPedk6Bvw+aqbsXDtoAyAzm5MO7JgU+yVRyMQ5O8bD4Kcci7BS85f93veegeCPkL8R4GLClnjLFw==",
-      "resolved": "https://registry.npmjs.org/eventemitter3/-/eventemitter3-5.0.4.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/eventemitter3@5.0.4/LICENSE"
       ]
     },
     {
@@ -5938,6 +6286,18 @@
       ]
     },
     {
+      "location": "node_modules/mri",
+      "name": "mri",
+      "version": "1.2.0",
+      "integrity": "sha512-tzzskb3bG8LvYGFF/mDTpq3jpI6Q9wc3LEmBaghu+DdCssd1FakN7Bc0hVNmEyGq1bq3RgfkCb3cmQLpNPOroA==",
+      "resolved": "https://registry.npmjs.org/mri/-/mri-1.2.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/mri@1.2.0/license.md"
+      ]
+    },
+    {
       "location": "node_modules/mrmime",
       "name": "mrmime",
       "version": "2.0.1",
@@ -6034,6 +6394,18 @@
       ]
     },
     {
+      "location": "node_modules/napi-windows-process-start-time",
+      "name": "napi-windows-process-start-time",
+      "version": "0.1.0",
+      "integrity": "sha512-zHxhzKsIFu3elch3eFw69WEUGc79DFhbc3nD/WEOzWL/pFFLZRW13EHnuO0c+0YjncE5uCaS9ICHxOBXkb6vPw==",
+      "resolved": "https://registry.npmjs.org/napi-windows-process-start-time/-/napi-windows-process-start-time-0.1.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/napi-windows-process-start-time@0.1.0/LICENSE"
+      ]
+    },
+    {
       "location": "node_modules/negotiator",
       "name": "negotiator",
       "version": "1.1.0",
@@ -6043,18 +6415,6 @@
       "classification": "permissive",
       "files": [
         "npm/negotiator@1.1.0/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/neotraverse",
-      "name": "neotraverse",
-      "version": "1.0.1",
-      "integrity": "sha512-WmmLty1YWwJl9yZi77v2dVIV6X2kuYV8YYBI/G3LWGKdGHmHUvL1z7FW0iDvEvGAwNEoc5x1tOOOyDnf5jJw/w==",
-      "resolved": "https://registry.npmjs.org/neotraverse/-/neotraverse-1.0.1.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/neotraverse@1.0.1/LICENSE"
       ]
     },
     {
@@ -6271,30 +6631,6 @@
       "classification": "permissive",
       "files": [
         "npm/p-limit@2.3.0/license"
-      ]
-    },
-    {
-      "location": "node_modules/p-queue",
-      "name": "p-queue",
-      "version": "9.3.5",
-      "integrity": "sha512-Lki/zhXFVmDhesBUn/yHRLW9Bte7mE7xoFHzTR8sIomV7a2z+LxYAPkGvdfidNiu4fKSfjtawixxSHcZci5QcQ==",
-      "resolved": "https://registry.npmjs.org/p-queue/-/p-queue-9.3.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/p-queue@9.3.5/license"
-      ]
-    },
-    {
-      "location": "node_modules/p-timeout",
-      "name": "p-timeout",
-      "version": "7.0.2",
-      "integrity": "sha512-prbX4Z3YszrFNgH+MW5Zoeq3baXrMtP/MQnFeET90UB/GtGcGDQ5Usg9OCy6ETjTTntOw1SL2z9fMPUppN3Guw==",
-      "resolved": "https://registry.npmjs.org/p-timeout/-/p-timeout-7.0.2.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/p-timeout@7.0.2/license"
       ]
     },
     {
@@ -6900,18 +7236,6 @@
       ]
     },
     {
-      "location": "node_modules/satteri",
-      "name": "satteri",
-      "version": "0.10.5",
-      "integrity": "sha512-Ao1LKpAEa9Wdg0otgbVKViZHEq9ebdXe4DMrp3s9vQAU0HNIuHnFEuMuOcm0ZIXyV0Yzxj91NvhLpvXZJO/5ZQ==",
-      "resolved": "https://registry.npmjs.org/satteri/-/satteri-0.10.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/satteri@0.10.5/LICENSE"
-      ]
-    },
-    {
       "location": "node_modules/sax",
       "name": "sax",
       "version": "1.6.1",
@@ -7053,18 +7377,6 @@
       "classification": "permissive",
       "files": [
         "npm/side-channel-weakmap@1.0.2/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/sisteransi",
-      "name": "sisteransi",
-      "version": "1.0.5",
-      "integrity": "sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==",
-      "resolved": "https://registry.npmjs.org/sisteransi/-/sisteransi-1.0.5.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/sisteransi@1.0.5/license"
       ]
     },
     {
@@ -7269,18 +7581,6 @@
       "classification": "permissive",
       "files": [
         "npm/tinyglobby@0.2.17/LICENSE"
-      ]
-    },
-    {
-      "location": "node_modules/tinyps",
-      "name": "tinyps",
-      "version": "0.5.1",
-      "integrity": "sha512-B6Ykif5HflC3AdDkS4Zst/2muYVfeXoVMy+KorqH80s/1x4vunIORpNySH681X7fjj+dFM9MDKD6/Hsccjb87Q==",
-      "resolved": "https://registry.npmjs.org/tinyps/-/tinyps-0.5.1.tgz",
-      "license": "MIT",
-      "classification": "permissive",
-      "files": [
-        "npm/tinyps@0.5.1/LICENSE"
       ]
     },
     {
@@ -8584,23 +8884,26 @@
     "native/xml2/result__html-tokenizer__NOTICE": "d6a2cb265a0a249a234b89eeffa7f316ebe5bff546672a0a2b1a861dd2238460",
     "native/zlib-ng/LICENSE.md": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
     "npm/@apollo__client@4.3.8/LICENSE": "6d4568f2adac9fd90e85a2802a1e8ae25f707af9243cd5a8843402399b92b3c4",
-    "npm/@astrojs__compiler-binding-android-arm64@0.5.2/README.md": "7811d10c4a1c3b3a447fa7dc535ca017f051d075d015c6ac9fc727cc0c99c028",
-    "npm/@astrojs__compiler-binding-darwin-arm64@0.5.2/README.md": "ff685dda5491baf403819fe509e082dd1981b246cf5aebd058ca70efe892c8fe",
-    "npm/@astrojs__compiler-binding-darwin-x64@0.5.2/README.md": "e3a4e321f90b1e6a92ab10b6525c03793ec355bf79ffb30d3219e8c15842f637",
-    "npm/@astrojs__compiler-binding-linux-arm64-gnu@0.5.2/README.md": "d408f434e9082647ba9e9246bd84a28db46a724c0ed23200e64064e3394831a0",
-    "npm/@astrojs__compiler-binding-linux-arm64-musl@0.5.2/README.md": "067b5b1295c823bd39e2484b7220134d8bc12545e14cf31bc2c525b4e1276157",
-    "npm/@astrojs__compiler-binding-linux-x64-gnu@0.5.2/README.md": "82a1c7b571cf380c2e06924eada4818285b5f6e8f65088935cfc552f6b80cb9c",
-    "npm/@astrojs__compiler-binding-linux-x64-musl@0.5.2/README.md": "3e1292b64e8f5649a3776e4f64c07728887b174556cefe8f74a0bb3863453283",
-    "npm/@astrojs__compiler-binding-wasm32-wasi@0.5.2/README.md": "11ed24103e0338366a3c2e4f7c56feeeb93383ca6946d5c63a32ebaa518b7487",
-    "npm/@astrojs__compiler-binding-win32-arm64-msvc@0.5.2/README.md": "0cc563687ac106de6ffba61001c8699eb6fe6701fb19cca336b589e2a9d93654",
-    "npm/@astrojs__compiler-binding-win32-x64-msvc@0.5.2/README.md": "60ac05cb5d943806ef00e52408b23f3f4847322b724978b19a140704099dd6d8",
-    "npm/@astrojs__compiler-binding@0.5.2/LICENSE": "ee92354a87bc4a402e022fa15e10a6c713136aba84c46095dccc2b8091132806",
-    "npm/@astrojs__compiler-rs@0.5.2/LICENSE": "ee92354a87bc4a402e022fa15e10a6c713136aba84c46095dccc2b8091132806",
+    "npm/@astrojs__compiler-binding-android-arm64@0.5.3/README.md": "7811d10c4a1c3b3a447fa7dc535ca017f051d075d015c6ac9fc727cc0c99c028",
+    "npm/@astrojs__compiler-binding-darwin-arm64@0.5.3/README.md": "ff685dda5491baf403819fe509e082dd1981b246cf5aebd058ca70efe892c8fe",
+    "npm/@astrojs__compiler-binding-darwin-x64@0.5.3/README.md": "e3a4e321f90b1e6a92ab10b6525c03793ec355bf79ffb30d3219e8c15842f637",
+    "npm/@astrojs__compiler-binding-linux-arm64-gnu@0.5.3/README.md": "d408f434e9082647ba9e9246bd84a28db46a724c0ed23200e64064e3394831a0",
+    "npm/@astrojs__compiler-binding-linux-arm64-musl@0.5.3/README.md": "067b5b1295c823bd39e2484b7220134d8bc12545e14cf31bc2c525b4e1276157",
+    "npm/@astrojs__compiler-binding-linux-x64-gnu@0.5.3/README.md": "82a1c7b571cf380c2e06924eada4818285b5f6e8f65088935cfc552f6b80cb9c",
+    "npm/@astrojs__compiler-binding-linux-x64-musl@0.5.3/README.md": "3e1292b64e8f5649a3776e4f64c07728887b174556cefe8f74a0bb3863453283",
+    "npm/@astrojs__compiler-binding-wasm32-wasi@0.5.3/README.md": "11ed24103e0338366a3c2e4f7c56feeeb93383ca6946d5c63a32ebaa518b7487",
+    "npm/@astrojs__compiler-binding-win32-arm64-msvc@0.5.3/README.md": "0cc563687ac106de6ffba61001c8699eb6fe6701fb19cca336b589e2a9d93654",
+    "npm/@astrojs__compiler-binding-win32-x64-msvc@0.5.3/README.md": "60ac05cb5d943806ef00e52408b23f3f4847322b724978b19a140704099dd6d8",
+    "npm/@astrojs__compiler-binding@0.5.3/LICENSE": "ee92354a87bc4a402e022fa15e10a6c713136aba84c46095dccc2b8091132806",
+    "npm/@astrojs__compiler-rs@0.5.3/LICENSE": "ee92354a87bc4a402e022fa15e10a6c713136aba84c46095dccc2b8091132806",
     "npm/@astrojs__internal-helpers@0.13.0/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
-    "npm/@astrojs__markdown-satteri@0.4.4/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
-    "npm/@astrojs__prism@4.1.0/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
+    "npm/@astrojs__internal-helpers@0.13.2/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
+    "npm/@astrojs__markdown-satteri@0.4.10/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
+    "npm/@astrojs__prism@4.1.2/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
     "npm/@astrojs__react@7.1.0/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
-    "npm/@astrojs__telemetry@3.4.0/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
+    "npm/@astrojs__runtime@0.1.2/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
+    "npm/@astrojs__telemetry@3.4.2/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
+    "npm/@astrojs__vite-plugin-astro@0.1.3/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
     "npm/@babel__code-frame@7.29.7/LICENSE": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
     "npm/@babel__generator@7.29.14/LICENSE": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
     "npm/@babel__helper-globals@7.29.7/LICENSE": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76",
@@ -8615,18 +8918,20 @@
     "npm/@base-ui__react@1.9.0/LICENSE": "07fc1b39d69d14bc7d40482a628f47226258eb01265db68ae684944b916beb2a",
     "npm/@base-ui__utils@0.5.0/LICENSE": "07fc1b39d69d14bc7d40482a628f47226258eb01265db68ae684944b916beb2a",
     "npm/@borewit__text-codec@0.2.2/LICENSE.txt": "5b3af80f317313a8b8c227b0c8bffae67728cfec1786137b0553e625f2affec9",
-    "npm/@bruits__satteri-darwin-arm64@0.10.5/README.md": "0ca5a2e9c5ba0e8bc45c4e657e660f0c514c22dc4705d35747f61c67c6c52d03",
-    "npm/@bruits__satteri-darwin-x64@0.10.5/README.md": "9168b2e0fae7d3fccc4fea35f80d80162a361671fd1c705629882409942461e6",
-    "npm/@bruits__satteri-linux-arm64-gnu@0.10.5/README.md": "466509bdd94530fa6342b6d1481b7a6fb26e2beadbee531bf152e64dd6174cb5",
-    "npm/@bruits__satteri-linux-arm64-musl@0.10.5/README.md": "7829374882e4dab669e49d14e8d974d21aa03a688d7b6a02b327e2beecc94901",
-    "npm/@bruits__satteri-linux-x64-gnu@0.10.5/README.md": "9fde944aaea6113e14a27173739f70de7c7a9a603508542331c5299b2dc8775f",
-    "npm/@bruits__satteri-linux-x64-musl@0.10.5/README.md": "e779e8d9761b202debc17defea726b8317820d4edbe4ec58dd1c4e326eb6d35f",
-    "npm/@bruits__satteri-wasm32-wasi@0.10.5/README.md": "c4e63d44aa15799db0bdb6fb5fdd081a26e24882cfe1882c1210d19a437b77d1",
-    "npm/@bruits__satteri-win32-arm64-msvc@0.10.5/README.md": "c628d5b3a301fd2536dfc6ea2dbdd7c945d2dd9c602d719ff3b8b392d3ddb6ca",
-    "npm/@bruits__satteri-win32-x64-msvc@0.10.5/README.md": "0166180e56f8ab9f83b04b2f6899f8f3d0e2d739123065d35b8bd602fae28f1c",
+    "npm/@bruits__satteri-android-arm64@0.11.7/README.md": "f450a003464a3763fa011edf4e6359d45c88b4790288785490d0fc9d6987a684",
+    "npm/@bruits__satteri-darwin-arm64@0.11.7/README.md": "0ca5a2e9c5ba0e8bc45c4e657e660f0c514c22dc4705d35747f61c67c6c52d03",
+    "npm/@bruits__satteri-darwin-x64@0.11.7/README.md": "9168b2e0fae7d3fccc4fea35f80d80162a361671fd1c705629882409942461e6",
+    "npm/@bruits__satteri-freebsd-x64@0.11.7/README.md": "3fa5a81a8fba991d15ed43bf917003740d3864eaee4885fe16aae21986b021e8",
+    "npm/@bruits__satteri-linux-arm64-gnu@0.11.7/README.md": "466509bdd94530fa6342b6d1481b7a6fb26e2beadbee531bf152e64dd6174cb5",
+    "npm/@bruits__satteri-linux-arm64-musl@0.11.7/README.md": "7829374882e4dab669e49d14e8d974d21aa03a688d7b6a02b327e2beecc94901",
+    "npm/@bruits__satteri-linux-x64-gnu@0.11.7/README.md": "9fde944aaea6113e14a27173739f70de7c7a9a603508542331c5299b2dc8775f",
+    "npm/@bruits__satteri-linux-x64-musl@0.11.7/README.md": "e779e8d9761b202debc17defea726b8317820d4edbe4ec58dd1c4e326eb6d35f",
+    "npm/@bruits__satteri-wasm32-wasi@0.11.7/README.md": "c4e63d44aa15799db0bdb6fb5fdd081a26e24882cfe1882c1210d19a437b77d1",
+    "npm/@bruits__satteri-win32-arm64-msvc@0.11.7/README.md": "c628d5b3a301fd2536dfc6ea2dbdd7c945d2dd9c602d719ff3b8b392d3ddb6ca",
+    "npm/@bruits__satteri-win32-x64-msvc@0.11.7/README.md": "0166180e56f8ab9f83b04b2f6899f8f3d0e2d739123065d35b8bd602fae28f1c",
     "npm/@capsizecss__unpack@4.0.1/LICENSE": "f5162df964aa2bf1aff6d8af92f34bd8a7786fe110651f3332fd6ba71ef59573",
-    "npm/@clack__core@1.5.1/LICENSE": "3e873d2aba8b76bcbe151ba558506ca6bfa8437db9323fa87086c5a7fcf10f42",
-    "npm/@clack__prompts@1.8.1/LICENSE": "3e873d2aba8b76bcbe151ba558506ca6bfa8437db9323fa87086c5a7fcf10f42",
+    "npm/@clack__core@1.6.0/LICENSE": "3e873d2aba8b76bcbe151ba558506ca6bfa8437db9323fa87086c5a7fcf10f42",
+    "npm/@clack__prompts@1.9.0/LICENSE": "3e873d2aba8b76bcbe151ba558506ca6bfa8437db9323fa87086c5a7fcf10f42",
     "npm/@dnd-kit__accessibility@3.1.1/LICENSE": "537607e3f1533ad2c5b12978967f5ab27f34ffb7e626e321017a7ccca6cc24ff",
     "npm/@dnd-kit__core@6.3.1/LICENSE": "537607e3f1533ad2c5b12978967f5ab27f34ffb7e626e321017a7ccca6cc24ff",
     "npm/@dnd-kit__sortable@10.0.0/LICENSE": "537607e3f1533ad2c5b12978967f5ab27f34ffb7e626e321017a7ccca6cc24ff",
@@ -8839,23 +9144,40 @@
     "npm/@nestjs__platform-express@11.2.9/LICENSE": "56967de93525b12a30717e4446ccef3bbe32fafdbe2350f143c1cc6971b19ed3",
     "npm/@oslojs__encoding@1.1.0/LICENSE": "37765ef8cf5691a06a6ee5fa3ad0349e25a54ab3a9e370033add44a01b2e4396",
     "npm/@oxc-project__types@0.156.0/LICENSE": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3",
+    "npm/@oxc-project__types@0.160.0/LICENSE": "95ced5ecf1133fbf41d409b5555c86c344f83f3b019926057ddbc07cfdcc27b3",
     "npm/@popperjs__core@2.11.8/LICENSE.md": "bf67e2c9b7974543bb18ced3a0b37f53729aaff953b442dd89a3adaf90fd93e8",
     "npm/@repeaterjs__repeater@3.1.0/LICENSE": "123e3ba9ae3aa1e0c2b28eec6b5cfa8941ddf6147a2d6914f906d063e34b5119",
     "npm/@rolldown__binding-android-arm-eabi@1.2.16/README.md": "6392ea54c75013b7bc86aa1ac6b828851a0fb43406ade4a6bec8a4c96074c318",
+    "npm/@rolldown__binding-android-arm-eabi@1.3.4/README.md": "6392ea54c75013b7bc86aa1ac6b828851a0fb43406ade4a6bec8a4c96074c318",
     "npm/@rolldown__binding-android-arm64@1.2.16/README.md": "1b7ebfdd9a55394b13f8c92656838fa6c0e200c8cdfd42f4bb061b9c92754905",
+    "npm/@rolldown__binding-android-arm64@1.3.4/README.md": "1b7ebfdd9a55394b13f8c92656838fa6c0e200c8cdfd42f4bb061b9c92754905",
     "npm/@rolldown__binding-darwin-arm64@1.2.16/README.md": "d0ed9ea9f9b8215381c7db10404bb507d7e54146c4a6a2fa80ca1e8dccd3dad1",
+    "npm/@rolldown__binding-darwin-arm64@1.3.4/README.md": "d0ed9ea9f9b8215381c7db10404bb507d7e54146c4a6a2fa80ca1e8dccd3dad1",
     "npm/@rolldown__binding-darwin-x64@1.2.16/README.md": "17b24239a0d12fbc67232f7e032c4cc5bf95fbb094ccafefaa2279c0f483be3e",
+    "npm/@rolldown__binding-darwin-x64@1.3.4/README.md": "17b24239a0d12fbc67232f7e032c4cc5bf95fbb094ccafefaa2279c0f483be3e",
     "npm/@rolldown__binding-freebsd-x64@1.2.16/README.md": "49a96b1c933f8d8473ef1b0e30f514206266771d654063dc216d4ac087ad617e",
+    "npm/@rolldown__binding-freebsd-x64@1.3.4/README.md": "49a96b1c933f8d8473ef1b0e30f514206266771d654063dc216d4ac087ad617e",
     "npm/@rolldown__binding-linux-arm-gnueabihf@1.2.16/README.md": "62236ef2e2d3c42ddfc96ae8c34f320fc5ce57eae817fae63dc3d49c6e1cf90d",
+    "npm/@rolldown__binding-linux-arm-gnueabihf@1.3.4/README.md": "62236ef2e2d3c42ddfc96ae8c34f320fc5ce57eae817fae63dc3d49c6e1cf90d",
     "npm/@rolldown__binding-linux-arm64-gnu@1.2.16/README.md": "ac6d866d042c697683cb134124829f21b997f1dcf00dc69d33def096a3bb30b2",
+    "npm/@rolldown__binding-linux-arm64-gnu@1.3.4/README.md": "ac6d866d042c697683cb134124829f21b997f1dcf00dc69d33def096a3bb30b2",
     "npm/@rolldown__binding-linux-arm64-musl@1.2.16/README.md": "7146f7dfb97aa4c355f176a8c18c80bcb0dc2b538b88c943b2c4413237056396",
+    "npm/@rolldown__binding-linux-arm64-musl@1.3.4/README.md": "7146f7dfb97aa4c355f176a8c18c80bcb0dc2b538b88c943b2c4413237056396",
     "npm/@rolldown__binding-linux-ppc64-gnu@1.2.16/README.md": "1838c3b065e2092a03758d8563a6c17c92d4ae57ff72c2462e835602f310d865",
+    "npm/@rolldown__binding-linux-ppc64-gnu@1.3.4/README.md": "1838c3b065e2092a03758d8563a6c17c92d4ae57ff72c2462e835602f310d865",
     "npm/@rolldown__binding-linux-s390x-gnu@1.2.16/README.md": "069d5fa22aaafa3c165bbe2aab6e127f3a65a62dd0c670ceb2fef415ca961eed",
+    "npm/@rolldown__binding-linux-s390x-gnu@1.3.4/README.md": "069d5fa22aaafa3c165bbe2aab6e127f3a65a62dd0c670ceb2fef415ca961eed",
     "npm/@rolldown__binding-linux-x64-gnu@1.2.16/README.md": "8424466220cb244a154dc80cf19b4252ee20aef8f13a04a50eeac672cd0aaed7",
+    "npm/@rolldown__binding-linux-x64-gnu@1.3.4/README.md": "8424466220cb244a154dc80cf19b4252ee20aef8f13a04a50eeac672cd0aaed7",
     "npm/@rolldown__binding-linux-x64-musl@1.2.16/README.md": "e7acffa3ec53e02b1b6cee13d6222548ce2bfb827325419c36fc25b19070a63b",
+    "npm/@rolldown__binding-linux-x64-musl@1.3.4/README.md": "e7acffa3ec53e02b1b6cee13d6222548ce2bfb827325419c36fc25b19070a63b",
     "npm/@rolldown__binding-openharmony-arm64@1.2.16/README.md": "e9796ba145a036f8ad922661c7dce9331eb3785a63ada79c67c8a52292dc347a",
+    "npm/@rolldown__binding-openharmony-arm64@1.3.4/README.md": "e9796ba145a036f8ad922661c7dce9331eb3785a63ada79c67c8a52292dc347a",
+    "npm/@rolldown__binding-wasm32-wasi@1.3.4/LICENSE": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734",
     "npm/@rolldown__binding-win32-arm64-msvc@1.2.16/README.md": "d51cf866b508b4e79c848f6ba572c586480671bf417185d8ecd06e1a51cb2d76",
+    "npm/@rolldown__binding-win32-arm64-msvc@1.3.4/README.md": "d51cf866b508b4e79c848f6ba572c586480671bf417185d8ecd06e1a51cb2d76",
     "npm/@rolldown__binding-win32-x64-msvc@1.2.16/README.md": "327b514303b86e589a6d6bb831928bb9720678fb72648f81c8c2cdcb2f7a856f",
+    "npm/@rolldown__binding-win32-x64-msvc@1.3.4/README.md": "327b514303b86e589a6d6bb831928bb9720678fb72648f81c8c2cdcb2f7a856f",
     "npm/@rolldown__pluginutils@1.0.1/LICENSE": "e1919b3b98b8bf6c1b99fcc60a0ed46027c97ac947432e1278446c9606f50161",
     "npm/@shikijs__core@4.6.0/LICENSE": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee",
     "npm/@shikijs__engine-javascript@4.6.0/LICENSE": "7a9d8d01038aeacf9e5bcdabbddf2a7815200dce9fc1118468cc553e00ae3eee",
@@ -8901,7 +9223,7 @@
     "npm/append-field@1.0.0/LICENSE": "fe9a7f8b8afc8cea446e8d65a3bbf9bbe278d96c35320b43e57c47f26e447619",
     "npm/argparse@2.0.1/LICENSE": "de4d1f2d2ad5ad0cfd1657a106476b31cb5db5ef9d1ff842b237c0c81f0c8a23",
     "npm/aria-query@5.3.2/LICENSE": "c8df456c7ccba74b959087dff494d4ac2a12dfb0400c08b46b2494a08a000567",
-    "npm/astro@7.4.0/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
+    "npm/astro@7.4.13/LICENSE": "4aa72be797aad0e5e21827eaae6a1df9e122d7a401f07d2c308a6b9a5f0e1278",
     "npm/axobject-query@4.1.0/LICENSE": "c8df456c7ccba74b959087dff494d4ac2a12dfb0400c08b46b2494a08a000567",
     "npm/babel-plugin-macros@3.1.0/LICENSE": "bfa09d57d1de35570dfd7b14e1dc3f5af860728b76bdf79d8c50c5e505eef4f2",
     "npm/bail@2.0.2/license": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
@@ -8919,7 +9241,7 @@
     "npm/character-entities-html4@2.1.0/license": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
     "npm/character-entities-legacy@3.0.0/license": "63cb98b3f6abfb3c3592c16f88253c1bdc834087bf52671e8ce5609e4eb693cf",
     "npm/chokidar@5.0.0/LICENSE": "bdfd5e0edb6089e6586c8f15e6a86fab83ffbeeda3b3b7b33734ccb8c5906965",
-    "npm/ci-info@4.4.0/LICENSE": "f58943cb354fb2707fea2f7b26b04e6014ddb56835cdfd414c9d2c6c59165b64",
+    "npm/ci-info@4.5.0/LICENSE": "f58943cb354fb2707fea2f7b26b04e6014ddb56835cdfd414c9d2c6c59165b64",
     "npm/cliui@6.0.0/LICENSE.txt": "2dc0465729366c3a7890dfa9e972a1ba7048a26c02116fb8b419a6a1ac110149",
     "npm/clsx@2.1.1/license": "9a9edad7baae52622bddf3c15b2ef8a33d2c89f2d25408ad13e8a7481c6b0c97",
     "npm/color-convert@2.0.1/LICENSE": "693866fc419c6f61c8570438ec00659d156ec2b4d4a4d04091711f5f11a365d4",
@@ -8934,7 +9256,7 @@
     "npm/cookie-es@1.2.3/LICENSE": "f57270b85c3922414c061e36b93f7c74420b8facf5ccf729202d5ff5b7cd7608",
     "npm/cookie-signature@1.2.2/LICENSE": "0dd4e47333485760cf8c265db5a5e24ae8d7401064c6f2e19793ee81a5bef42f",
     "npm/cookie@0.7.2/LICENSE": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858",
-    "npm/cookie@2.0.1/LICENSE": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858",
+    "npm/cookie@2.0.2/LICENSE": "c02110eedc16c7114f1a9bdc026c65626ce1d9c7e27fd51a8e0feee8a48a6858",
     "npm/cors@2.8.6/LICENSE": "1aa9a12863eefb583779b2ca0e5d73c610b6e6d07529ae0472721769a6ea0a32",
     "npm/cosmiconfig@7.1.0/LICENSE": "8e714750725e75c8b31172ef84c0805f94873f86e3b5cfca8a948553f0778fa1",
     "npm/crossws@0.3.5/LICENSE": "7aef9ff475a591e063e81e3bfc8c6968bb53d072e7eef57115f5a96c6678a359",
@@ -8979,7 +9301,6 @@
     "npm/escape-html@1.0.3/LICENSE": "255aa557a1f55224ce522f311629c0bf20854740a67955cefd798fbd1d3d1ded",
     "npm/escape-string-regexp@4.0.0/license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
     "npm/etag@1.8.1/LICENSE": "a7996721249a136fbcfc1c201bcb5f414f38a701d4a24f28abe65e16cfcce813",
-    "npm/eventemitter3@5.0.4/LICENSE": "3aecc12b1cb28832b5f65ab64291de96568c3f236a74d646281b4491f7bcadbf",
     "npm/express@5.2.1/LICENSE": "95a5762890e5c1c9808921cef095661fc482c5e1f0bba31446ac85595df6237c",
     "npm/extend@3.0.2/LICENSE": "97af7428f93afbab9bf79cd09254da1357161794f4255eb1b4599f04dd2d2e7c",
     "npm/fast-safe-stringify@2.1.1/LICENSE": "f0ffe1359ba08038bb99f194c80fbb4f2aae216e749e97b2cd6b006d1861e27b",
@@ -9085,12 +9406,14 @@
     "npm/mime-db@1.54.0/LICENSE": "cc1dfd4dafa27271e8212cd3b274eeb3f262e40a6fdab36ddc3f9696f706f58b",
     "npm/mime-types@2.1.35/LICENSE": "71f83c4c0621102a56d9853812777b85751bce7e9726f686f5b056c1f8a4b0e6",
     "npm/mime-types@3.0.2/LICENSE": "71f83c4c0621102a56d9853812777b85751bce7e9726f686f5b056c1f8a4b0e6",
+    "npm/mri@1.2.0/license.md": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae",
     "npm/mrmime@2.0.1/license": "ba573393f24555ac0528612ad39665fab5bdcc80330a61096024bbf5f736526d",
     "npm/ms@2.1.3/license.md": "1662fae9b5314d11cf51284e2dcd1f006a354f7343f08712a730fcff9a359801",
     "npm/multer@2.5.0/LICENSE": "cc8f87aafbf72a74bafed2a8f6925d8895e1c716b36bd3df7ee0c46be54e87bb",
     "npm/nanoid@3.3.20/LICENSE": "da4db1480d9beea3483a2eda5c53b22238d0827d57da162b48f122e04d2d9987",
+    "npm/napi-windows-process-start-time@0.1.0/LICENSE": "a5fe7fa0c6e92903feb544166a42404b617dc468301df3c9d722b56ed52bd143",
     "npm/negotiator@1.1.0/LICENSE": "553d4d20029a24e315b428a1a54a9e109eaa340f2e958a4f50a92362c2c4070b",
-    "npm/neotraverse@1.0.1/LICENSE": "017e1e9a337389396cc413add3f105bc1ab902a17e772a99446c6b844c68ca54",
+    "npm/neotraverse@1.0.2/LICENSE": "017e1e9a337389396cc413add3f105bc1ab902a17e772a99446c6b844c68ca54",
     "npm/nlcst-to-string@4.0.0/license": "9966260ba3ea9d6a5f839297dca80ddc99735a34b4ae82811cac7b956d2e3afd",
     "npm/node-addon-api@8.9.2/LICENSE.md": "89024017b88a9f2b763f79b941a4f2db3b4428edfcacdc0b23866b2da633ad0c",
     "npm/node-fetch-native@1.6.7/LICENSE": "22a1b925621a4fb60cb9df9914612f12482e275c9f545035599fc528b4979da9",
@@ -9109,8 +9432,7 @@
     "npm/p-limit@2.3.0/license": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
     "npm/p-limit@7.3.3/license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
     "npm/p-locate@4.1.0/license": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
-    "npm/p-queue@9.3.5/license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
-    "npm/p-timeout@7.0.2/license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
+    "npm/p-queue@10.0.0/license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
     "npm/p-try@2.2.0/license": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
     "npm/package-manager-detector@1.9.0/LICENSE": "05c365176db3cc00e951c44b921c809c75b8e99d2d724f7daf00381e26fb0850",
     "npm/parent-module@1.0.1/license": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
@@ -9126,6 +9448,7 @@
     "npm/picomatch@4.0.7/LICENSE": "d0cd141b0c322fded5dfad1d4645bb2fedfc05b7321fe1009469638190d59ef9",
     "npm/pngjs@5.0.0/LICENSE": "176b07a18c0bb3836aaeb61088fd0bf11a38f66e6f15e3fbda85faa225250d6e",
     "npm/postcss@8.5.32/LICENSE": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8",
+    "npm/postcss@8.5.34/LICENSE": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8",
     "npm/prismjs@1.30.0/LICENSE": "2b947f0901a7ffcf08a89957da9783c0e9c6e72cb6ce8e959f501ab5409e4d2b",
     "npm/process-ancestry@0.1.0/README.md": "39c3a43f0b4282f2f36cb53096b5e58a93c5d48468d4db6a5331cb97d0669871",
     "npm/prop-types@15.8.1/LICENSE": "f657f99d3fb9647db92628e96007aabb46e5f04f33e49999075aab8e250ca7ce",
@@ -9157,11 +9480,12 @@
     "npm/resolve@1.22.13/LICENSE": "60acd7711e6c138e6041836e32d922705254cc1568a30fdf16aa8f59bb87aeaa",
     "npm/retext-smartypants@6.2.0/license": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
     "npm/rolldown@1.2.16/LICENSE": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734",
+    "npm/rolldown@1.3.4/LICENSE": "23ecfff35a5a2e80d92142f75228912c3b1abc4b5a8337a821ff4397e2f9f734",
     "npm/rollup@4.64.10/LICENSE.md": "fa1bd040c5bdeefe65b3821cebf474f2733ce65df13089bd151dda1778e62fe8",
     "npm/router@2.2.0/LICENSE": "d0bca4e517157b7a6120c085f5fe43a35b90c095e3bbeb9e67f220c608506a16",
     "npm/rxjs@7.8.2/LICENSE.txt": "81c407ac717813b0e3795402960e04003c7bba8ba59b621624707028531c9ade",
     "npm/safer-buffer@2.1.2/LICENSE": "4bc935e71be198c67ddf3c2b5fddb195f6edc182bfc155a96a6db61b44b494b9",
-    "npm/satteri@0.10.5/LICENSE": "902c04ca47795eb6e9b2a2f178a9d9e62f5330988a8d6e1818ee33aeb0f426c1",
+    "npm/satteri@0.11.7/LICENSE": "902c04ca47795eb6e9b2a2f178a9d9e62f5330988a8d6e1818ee33aeb0f426c1",
     "npm/sax@1.6.1/LICENSE.md": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
     "npm/scheduler@0.27.0/LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
     "npm/semver@7.7.4/LICENSE": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
@@ -9176,9 +9500,10 @@
     "npm/side-channel-map@1.0.1/LICENSE": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
     "npm/side-channel-weakmap@1.0.2/LICENSE": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
     "npm/side-channel@1.1.1/LICENSE": "cfc3f455254c0af0655cc3ff46a41ed644b67599f6043346169d285bf2b3cf3b",
-    "npm/sisteransi@1.0.5/license": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d",
+    "npm/sisteransi@2.0.0/license": "ade66f698fd417addc4d948a85ef33e8abb302daff6453feda18b191d250e54d",
     "npm/smol-toml@1.9.1/LICENSE": "fa5659948374d4f555594f47f6da073b40dc503e921aeeece30df4362b3051a5",
     "npm/source-map-js@1.2.2/LICENSE": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd",
+    "npm/source-map-js@1.2.4/LICENSE": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd",
     "npm/source-map@0.5.7/LICENSE": "6cb0631f71c7749763fd3dd1d5bee52dd1070ec17f2edc1710079ad070bd2fbd",
     "npm/space-separated-tokens@2.0.2/license": "ca4662cb5d1b738fbe5350c0d5485ba11773b4b7208974082ae6e129a52d631d",
     "npm/statuses@2.0.2/LICENSE": "512cfa4d5e7a7569c7ae4dd95241cb6ae2aaf648ef9ebd080c01bd24868d26e9",
@@ -9196,7 +9521,7 @@
     "npm/tinyclip@1.0.3/LICENSE": "caad6c05def3af4820475739885a961781d8bd86a13f5079f93fe3494d4ab40d",
     "npm/tinyexec@1.3.1/LICENSE": "f95f668fe64081ddb4153b322e34fdd719b991285ed08177d5ad7133b7988d92",
     "npm/tinyglobby@0.2.17/LICENSE": "22c68811e174cbbfb3813d4135918df4f540959c14d872e601d9abe83d3cde8f",
-    "npm/tinyps@0.5.1/LICENSE": "caad6c05def3af4820475739885a961781d8bd86a13f5079f93fe3494d4ab40d",
+    "npm/tinyps@0.5.2/LICENSE": "caad6c05def3af4820475739885a961781d8bd86a13f5079f93fe3494d4ab40d",
     "npm/toidentifier@1.0.1/LICENSE": "a832d679750e49ab433626ab196350b89964b60eb0d3edd3341887c7d5f4c128",
     "npm/token-types@6.1.2/LICENSE.txt": "eb0bff8faaba4581e0f09c962e0f795f1f8810191c9d616f3f66f36be4b3a5dc",
     "npm/trim-lines@3.0.1/license": "9f084fac69d8cf1e6ce983ba5a3499c7695ed74a26ec625c38f0fd19fddd5e10",
@@ -9236,6 +9561,7 @@
     "npm/vfile@6.0.3/license": "05811400116ed61f1a7693b78fe8ca6598c155a12f3978e609db4df648a4cb3d",
     "npm/vite@7.3.7/LICENSE.md": "a77a1c089806b39ad339535bdf3677f636c91d96693e8ad7b11fe733f650ea64",
     "npm/vite@8.3.5/LICENSE.md": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13",
+    "npm/vite@8.4.0/LICENSE.md": "2766dec1874ab68acb200d6dd68c846482250d7fa245710eced29f6348c51d44",
     "npm/vitefu@1.1.3/LICENSE": "ed0b4f44d335645e243ff856c66b5ca7b353ed58d10307e6d4dbfb35658a7814",
     "npm/which-module@2.0.1/LICENSE": "852bf81203aa93aa89afc9f881ebb035322dc7334aaceff435c557634c94a815",
     "npm/wrap-ansi@6.2.0/license": "48da2f39e100d4085767e94966b43f4fa95ff6a0698fba57ed460914e35f94a0",
@@ -9245,7 +9571,6 @@
     "npm/yaml@1.10.3/LICENSE": "0f10bab9eedc5d50183a6dbce9f76e8db974103bfd32d64674406dfeb7654ee7",
     "npm/yaml@2.9.1/LICENSE": "5bba27375d93e9119f76c1015f7672cf9ad5f70952296e0842fb2243d6376869",
     "npm/yargs-parser@18.1.3/LICENSE.txt": "365496ca1f56da40b23c9815fc40fa9005847b2f8f8fd1c1a4929ef25ec8cd1d",
-    "npm/yargs-parser@22.0.0/LICENSE.txt": "365496ca1f56da40b23c9815fc40fa9005847b2f8f8fd1c1a4929ef25ec8cd1d",
     "npm/yargs@15.4.1/LICENSE": "2f1a503bfab84b3ba7393627308b3274501e459e3b5185bbb56bbf16cb1602d4",
     "npm/yocto-queue@1.2.2/license": "5c932d88256b4ab958f64a856fa48e8bd1f55bc1d96b8149c65689e0c61789d3",
     "npm/zod@4.6.7/LICENSE": "3f1189b28e3866e0d979968d466b78f813f76827cfdca1fbb124cc0a5c8841f8",
@@ -9255,7 +9580,7 @@
     "runtime/chromium-LICENSES.html": "214152f78cc0b611f63ff8faefcc6670c4605ffbff05f092bb671e6df80ce741",
     "runtime/electron-LICENSE.txt": "5154e165bd6c2cc0cfbcd8916498c7abab0497923bafcd5cb07673fe8480087d",
     "runtime/node-LICENSE.txt": "c738ae413cf561f174e34f6961f8ca458aae2369a73640dda6234c629b98bcc4",
-    "sources.json": "f4e1813ce5f89e3ee3eeaa5daed149604fcf419d23f89c37c426333ad381a467",
+    "sources.json": "9d469927b1a4910f950e745726726b1117e303d2a13626ea9d72447f8f144c2b",
     "upstream-npm.json": "991e1ec335216b1e0aefafb912ca95eb279cf8c4b176852f6a08f2ee6d365f31"
   }
 }

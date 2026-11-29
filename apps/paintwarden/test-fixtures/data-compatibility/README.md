@@ -12,7 +12,7 @@ These are new-brand **synthetic pre-release fixtures**, not historical exporter 
 
 ## Generation and verification
 
-Maintainer-only command from the repository root, using Node 22.22.2 and installed dependencies:
+Maintainer-only command from the repository root, using Node 22.23.5 and installed dependencies:
 
 ```sh
 output="$(mktemp -d)"

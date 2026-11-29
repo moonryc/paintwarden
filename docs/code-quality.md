@@ -1,6 +1,6 @@
 # Code quality checks
 
-The repository uses npm and Node.js 22.22.2 (pinned in `.nvmrc` for local development and CI).
+The repository uses npm and Node.js 22.23.5 (pinned in `.nvmrc` for local development and CI).
 Run these commands from the repository root after `npm ci`:
 
 ```sh

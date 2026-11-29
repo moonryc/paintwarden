@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM node:22.22.2-bookworm-slim AS dependencies
+FROM node:22.23.5-bookworm-slim AS dependencies
 
 WORKDIR /app
 RUN apt-get update \
@@ -24,7 +24,7 @@ COPY scripts/prune-sharp-wasm.mjs ./scripts/prune-sharp-wasm.mjs
 RUN npm prune --omit=dev \
     && node scripts/prune-sharp-wasm.mjs /app
 
-FROM node:22.22.2-bookworm-slim AS runner
+FROM node:22.23.5-bookworm-slim AS runner
 
 WORKDIR /app/apps/paintwarden
 ENV NODE_ENV=production \
