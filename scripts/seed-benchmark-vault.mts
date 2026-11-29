@@ -2,14 +2,15 @@
 // Exact Phase 0 fixture rows; no legacy endpoint or snapshot implementation needed.
 // Always creates its own synthetic vault. Never opens DATA_DIR/DATABASE_PATH supplied by the caller.
 import assert from "node:assert/strict";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { performance } from "node:perf_hooks";
 
 const profile = process.argv[2] ?? "large";
 assert(["large", "stress"].includes(profile), "Expected large or stress profile");
-assert.equal(process.version, "v22.22.2", "Use the repository's pinned Node");
+const pinnedNode = readFileSync(new URL("../.nvmrc", import.meta.url), "utf8").trim();
+assert.equal(process.version, `v${pinnedNode}`, "Use the repository's pinned Node");
 const spec =
   profile === "large"
     ? { paints: 4500, miniatures: 1500, schemes: 300, templates: 500 }

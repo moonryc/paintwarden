@@ -7,7 +7,8 @@ import path from "node:path";
 // Reuse the exact Phase 0 seed rows, extracted from the retired snapshot benchmark.
 // Never accept a caller-provided DATA_DIR or DATABASE_PATH as fixture input.
 export async function createLibraryFixture(root, profile = "large") {
-  assert.equal(process.version, "v22.22.2", "Use pinned Node 22.22.2");
+  const pinnedNode = (await readFile(path.join(root, ".nvmrc"), "utf8")).trim();
+  assert.equal(process.version, `v${pinnedNode}`, "Use the repository's pinned Node");
   assert.ok(["large", "stress"].includes(profile));
   const evidence = await mkdtemp(path.join(tmpdir(), `paintwarden-library-${profile}-`));
   const baselinePath = path.join(evidence, "fixture.json");
