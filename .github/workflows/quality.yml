@@ -26,6 +26,7 @@ jobs:
       - run: npm run typecheck:shared
       - run: npm test
       - run: npx playwright install --with-deps chromium
+      - run: npm run storybook:static:test
       - run: npm run storybook:test
       - name: Wishlist action palette, focus, contrast and geometry regression
         run: node scripts/smoke-wishlist-actions.mjs outputs/wishlist-actions --geometry-only

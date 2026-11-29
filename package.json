@@ -19,6 +19,7 @@
     "site:build": "node scripts/nx.mjs build paintwarden-site",
     "storybook": "node scripts/nx.mjs storybook @paintwarden/ui",
     "storybook:build": "node scripts/nx.mjs storybook:build @paintwarden/ui",
+    "storybook:static:test": "npm run storybook:build && node e2e/storybook-static-smoke.mjs",
     "storybook:test": "node scripts/nx.mjs storybook:test @paintwarden/ui",
     "build": "node scripts/nx.mjs run-many -t build -p paintwarden paintwarden-site && node scripts/copy-third-party-notices.mjs apps/paintwarden-web/dist apps/paintwarden-site/dist apps/paintwarden/dist/web-dist",
     "start": "node scripts/nx.mjs start paintwarden",

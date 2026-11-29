@@ -41,6 +41,14 @@ const config: StorybookConfig = {
       build: {
         target: "esnext",
         rollupOptions: {
+          output: {
+            // Keep the self-initializing runtime ahead of chunks that consume its globals.
+            // Otherwise Rollup can extract shared theming code and evaluate it before setup.
+            manualChunks(id: string) {
+              if (id.replaceAll("\\", "/").endsWith("/storybook/dist/preview/runtime.js"))
+                return "storybook-runtime";
+            },
+          },
           onwarn(
             warning: { code?: string; message: string },
             defaultHandler: (warning: { code?: string; message: string }) => void,
