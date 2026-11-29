@@ -96,6 +96,21 @@ async function assertHidden(application) {
   );
 }
 
+// Hidden Windows windows can stall CDP's Page.captureScreenshot after an
+// inspector reconnect, even with a fully rendered, unthrottled page. Use the
+// native webContents capture path (also used by the exact titlebar pixel test)
+// for evidence on both platforms; never reveal the window to force a frame.
+async function screenshot(application, filename) {
+  const png = await application.evaluate(async ({ BrowserWindow }) => {
+    const windows = BrowserWindow.getAllWindows();
+    if (windows.length !== 1 || windows[0].isVisible()) throw new Error("Expected one hidden fixture window");
+    const image = await windows[0].webContents.capturePage();
+    if (image.isEmpty()) throw new Error("Native evidence capture is empty");
+    return image.toPNG().toString("base64");
+  });
+  await writeFile(filename, Buffer.from(png, "base64"));
+}
+
 // Stub only the native destination picker, never the production export/IPC path.
 async function withSaveDestination(application, filename, action) {
   await application.evaluate(({ dialog }, filename) => {
@@ -197,7 +212,7 @@ export async function runNativeLifecycleFlow({
   await expect(beta).not.toBeChecked();
   assert.equal((await authStatus(page)).betaFeatures, false, "Fresh owner beta preference defaults OFF");
   await expect(page.getByRole("button", { name: /Paint Tools/ })).toHaveCount(0);
-  await page.screenshot({ path: path.join(evidence, "lifecycle-beta-default-off.png") });
+  await screenshot(application, path.join(evidence, "lifecycle-beta-default-off.png"));
   await beta.click();
   await expect(beta).toBeChecked();
   await expect.poll(async () => (await authStatus(page)).betaFeatures).toBe(true);
@@ -206,7 +221,7 @@ export async function runNativeLifecycleFlow({
   await navigate(page, "Settings");
   await expect(beta).toBeChecked();
   assert.equal((await authStatus(page)).betaFeatures, true, "Beta ON survives renderer reload");
-  await page.screenshot({ path: path.join(evidence, "lifecycle-beta-on.png") });
+  await screenshot(application, path.join(evidence, "lifecycle-beta-on.png"));
   record("Beta features defaults OFF, hides Paint Tools, toggles ON through UI and persists across reload");
 
   const help = page.getByRole("region", { name: "Help & About", exact: true });
@@ -217,7 +232,7 @@ export async function runNativeLifecycleFlow({
   await expect(about.getByText(version, { exact: true })).toBeVisible();
   await expect(about.locator("dl")).toContainText(process.platform === "darwin" ? "macOS" : "Windows");
   await expect(about.locator("dl")).toContainText("Local");
-  await page.screenshot({ path: path.join(evidence, "lifecycle-about.png") });
+  await screenshot(application, path.join(evidence, "lifecycle-about.png"));
   await page.keyboard.press("Escape");
   await expect(about).toHaveCount(0);
 
@@ -309,7 +324,7 @@ export async function runNativeLifecycleFlow({
     ),
     "Support ZIP never contains vault files or arbitrary attachments",
   );
-  await page.screenshot({ path: path.join(evidence, "lifecycle-support-saved.png") });
+  await screenshot(application, path.join(evidence, "lifecycle-support-saved.png"));
   await preview.getByRole("button", { name: "Cancel", exact: true }).click();
   await expect(preview).toHaveCount(0);
   record(
@@ -384,7 +399,7 @@ export async function runNativeLifecycleFlow({
     await expect(restore).toBeVisible();
     await restore.getByRole("radio", { name: /^Replace this vault/ }).check();
     await expect(restore.getByRole("radio", { name: /^Replace this vault/ })).toBeChecked();
-    await secondPage.screenshot({ path: path.join(evidence, "lifecycle-replace-preview.png") });
+    await screenshot(second, path.join(evidence, "lifecycle-replace-preview.png"));
     await restore.getByRole("button", { name: "Replace vault", exact: true }).click();
     await expect(restore).toHaveCount(0);
     await expect(secondPage.getByText("Vault replaced from backup", { exact: true })).toBeVisible();
@@ -403,7 +418,7 @@ export async function runNativeLifecycleFlow({
     await navigate(secondPage, "Workbench");
     await expect(secondPage.getByText(sourceName, { exact: true })).toBeVisible();
     await expect(secondPage.getByText(replacedName, { exact: true })).toHaveCount(0);
-    await secondPage.screenshot({ path: path.join(evidence, "lifecycle-restored-workbench.png") });
+    await screenshot(second, path.join(evidence, "lifecycle-restored-workbench.png"));
     record(
       "Native backup exported; second isolated owner previews and Replace-restores ZIP, removes destination-only miniature and matches every table/image",
     );
@@ -420,7 +435,7 @@ export async function runNativeLifecycleFlow({
     assert.equal((await authStatus(secondPage)).setupRequired, false);
     result.relaunchRequiredLogin = await login.isVisible();
     if (result.relaunchRequiredLogin) {
-      await secondPage.screenshot({ path: path.join(evidence, "lifecycle-relaunch-login.png") });
+      await screenshot(second, path.join(evidence, "lifecycle-relaunch-login.png"));
       await secondPage.getByRole("textbox", { name: "Username", exact: true }).fill(restoredOwner);
       await secondPage.locator('input[type="password"]').fill(restoredPassword);
       await secondPage.getByRole("button", { name: "Sign in", exact: true }).click();
@@ -435,7 +450,7 @@ export async function runNativeLifecycleFlow({
       sourceBackup,
       "After real process relaunch and UI reauthentication all restored table fields/images persist",
     );
-    await secondPage.screenshot({ path: path.join(evidence, "lifecycle-relaunch-verified.png") });
+    await screenshot(second, path.join(evidence, "lifecycle-relaunch-verified.png"));
     await assertHidden(second);
     assert.deepEqual(secondErrors, [], "Second-profile renderer has no exceptions or crashes");
     result.tableCounts = Object.fromEntries(
