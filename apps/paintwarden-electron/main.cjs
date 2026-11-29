@@ -40,6 +40,7 @@ const { createPreferences } = require("./desktop-preferences.cjs");
 const { createPhoneAccess } = require("./desktop-network.cjs");
 const { menuTemplate } = require("./desktop-menu.cjs");
 const { supportSummary, createSupportBundle, openBugReport } = require("./desktop-support.cjs");
+const { createCrashRecorder } = require("./desktop-crash.cjs");
 
 const { windowOptions, windowState, titleBarDoubleClick } = require("./desktop-window.cjs");
 
@@ -89,6 +90,7 @@ app.setAppLogsPath(path.join(userData, "logs"));
 // Retain bounded desktop failures alongside the child server log. These private logs
 // are projected through the strict support redactor before they can be exported.
 const desktopLog = createServerLog(app.getPath("logs"), { filename: "vault-desktop.log" });
+const crashRecorder = createCrashRecorder(app, desktopLog);
 for (const level of ["warn", "error"]) {
   const original = console[level].bind(console);
   console[level] = (...args) => {
@@ -623,6 +625,7 @@ async function createWindow() {
       backgroundThrottling: !hiddenTestWindow,
     },
   });
+  crashRecorder.trackWindow(mainWindow);
   const sendWindowState = () => {
     if (!mainWindow?.isDestroyed()) mainWindow.webContents.send("window:state", windowState(mainWindow));
   };
@@ -710,7 +713,11 @@ app
         filters: [{ name: t("dialogs.zip"), extensions: ["zip"] }],
       });
       if (result.canceled || !result.filePath) return false;
-      const bytes = await createSupportBundle(app.getPath("logs"), diagnostics(language));
+      const bytes = await createSupportBundle(app.getPath("logs"), diagnostics(language), {
+        // The bundled server receives DATA_DIR=dataDirectory, not Electron's logs directory.
+        // Do not attach a previously selected local vault's diagnostics in remote mode.
+        crashDirectory: connection.mode === "local" ? dataDirectory : undefined,
+      });
       await writeFile(result.filePath, bytes, { mode: 0o600 });
       return true;
     });

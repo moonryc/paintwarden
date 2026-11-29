@@ -1,4 +1,5 @@
 import Vault from "@paintwarden/ui";
+import { installGlobalCrashHandlers } from "@paintwarden/ui/crash-reporting";
 import { LanguageProvider } from "@paintwarden/ui/i18n";
 import { createRoot } from "react-dom/client";
 
@@ -9,6 +10,8 @@ import fraunces from "@fontsource-variable/fraunces/files/fraunces-latin-wght-no
 
 import DesktopConnection from "./desktop-connection";
 import { DesktopTitleBar } from "./desktop-titlebar";
+
+installGlobalCrashHandlers();
 
 for (const [family, source, weight] of [
   ["Inter", inter400, "400"],

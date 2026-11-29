@@ -126,3 +126,56 @@ test("desktop support actions delegate only a validated language, never renderer
     ["save", "en"],
   ]);
 });
+
+test("browser support includes only redacted owner crash entries and tolerates denied/offline diagnostics", async (t) => {
+  const { getSupportSummary, safeCrashEntries } = await import("./support.ts");
+  const previous = globalThis.window;
+  const navigatorDescriptor = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+  t.after(() => {
+    if (previous === undefined) delete globalThis.window;
+    else globalThis.window = previous;
+    if (navigatorDescriptor) Object.defineProperty(globalThis, "navigator", navigatorDescriptor);
+    else delete globalThis.navigator;
+  });
+  globalThis.window = { location: { hostname: "localhost" } };
+  Object.defineProperty(globalThis, "navigator", { configurable: true, value: { platform: "Linux" } });
+  const entry = {
+    time: "2026-11-29T18:00:00.000Z",
+    source: "client",
+    appVersion: "1.0.0-beta.1",
+    kind: "react",
+    message: "error:details-omitted",
+    stack: "token=PRIVATE",
+    url: "/PRIVATE?setupCode=PRIVATE",
+    userAgent: "PRIVATE",
+    cookies: "pv_session=PRIVATE",
+    headers: { authorization: "Bearer PRIVATE" },
+    notes: "PRIVATE",
+  };
+  let status = 200;
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    if (url === "/api/version") return Response.json({ version: "1.0.0-beta.1" });
+    assert.equal(url, "/api/diagnostics/crash");
+    assert.equal(options.credentials, "same-origin");
+    assert.equal(options.cache, "no-store");
+    if (status === 0) throw new Error("offline");
+    return Response.json({ entries: [entry] }, { status });
+  });
+  const summary = await getSupportSummary("en");
+  assert.equal(summary.crashEntries.length, 1);
+  assert.equal(summary.crashEntries[0].stack, "[omitted]");
+  assert.ok(!JSON.stringify(summary).includes("PRIVATE"));
+  assert.equal(safeCrashEntries(Array(300).fill(entry)).length, 200);
+  assert.deepEqual(
+    safeCrashEntries([null, { ...entry, time: "PRIVATE" }, { ...entry, kind: "PRIVATE" }]),
+    [],
+  );
+  const malicious = safeCrashEntries([{ ...entry, appVersion: "PRIVATE", message: "PRIVATE" }])[0];
+  assert.equal(malicious.appVersion, "unknown");
+  assert.equal(malicious.message, "[omitted]");
+  for (status of [401, 403, 404, 0]) {
+    const denied = await getSupportSummary("en");
+    assert.equal(denied.crashEntries, undefined);
+    assert.equal(denied.version, "1.0.0-beta.1");
+  }
+});

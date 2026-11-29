@@ -9,7 +9,8 @@
     ".": "./src/dom/Vault.tsx",
     "./theme": "./src/dom/theme.ts",
     "./theme-tokens": "./src/dom/theme-tokens.ts",
-    "./i18n": "./src/dom/i18n.tsx"
+    "./i18n": "./src/dom/i18n.tsx",
+    "./crash-reporting": "./src/dom/utils/crash-reporting.ts"
   },
   "dependencies": {
     "@apollo/client": "^4.3.8",

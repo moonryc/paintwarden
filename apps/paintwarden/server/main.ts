@@ -1,3 +1,4 @@
+import "../lib/fatal-crash-log";
 import "reflect-metadata";
 import path from "node:path";
 import { Readable } from "node:stream";
@@ -14,6 +15,7 @@ import { CLIENT_ADDRESS_HEADER, clientAddress, pendingSetupCode, trustProxy } fr
 import { clearBackupUploads } from "../lib/backup";
 import { sweepCatalogImageStages } from "../lib/catalog-image-staging";
 import { sweepPluginUploads } from "../lib/catalog-install-upload";
+import { writeCrash } from "../lib/crash-log";
 import {
   createDesktopNetworkServer,
   desktopNetworkOrigin,
@@ -104,7 +106,10 @@ class ApiController {
 class AppModule {}
 
 async function listenServer() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, { bodyParser: false });
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+    bodyParser: false,
+    abortOnError: false,
+  });
   app.set("trust proxy", !desktop && trustProxy());
   if (desktop) {
     app.use((request: ExpressRequest, _response: ExpressResponse, next: () => void) => {
@@ -148,6 +153,7 @@ export async function startServer() {
     reportStartupProgress({ phase: "ready" });
     return app;
   } catch (error) {
+    writeCrash("server", "startup", error);
     reportStartupProgress({
       phase: "failed",
       message: error instanceof Error ? error.message : String(error),

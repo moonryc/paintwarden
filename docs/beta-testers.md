@@ -184,8 +184,11 @@ Do not use `git pull` as a versioned beta upgrade or run **`docker compose down 
   expected result and actual result. Say whether it repeats. Screenshots help,
   but crop/redact names, private photos, addresses and secrets. Reports are public.
 - **Diagnostics are optional:** **Save support bundle** previews a summary and
-  saves a file locally. Desktop ZIPs include redacted startup/server-log event
-  labels; browser JSON has no server logs. Nothing attaches automatically.
+  saves a file locally. Desktop ZIPs include redacted startup, desktop and local
+  server crash event labels. Browser JSON includes recent redacted server crash
+  entries only for the signed-in owner; other visitors get the basic summary.
+  Crashes are recorded locally on your connected server, never uploaded to a
+  third-party service. Nothing attaches automatically.
   Inspect the saved file before choosing whether and where to share it. Never
   upload your whole data directory, database or backup to a public issue.
 - **Security/privacy vulnerability:** do **not** post exploit details, secrets

@@ -12,6 +12,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { createRequire } from "node:module";
+import { createServer } from "node:net";
 import path from "node:path";
 import { after, before, test } from "node:test";
 
@@ -237,6 +238,16 @@ void test("a real migration failure reports failed rather than completed/ready a
     assert.equal(readdirSync(path.join(data, "backups")).length, 1);
     if (child.exitCode === null) await once(child, "exit", { signal: AbortSignal.timeout(5_000) });
     assert.equal(child.exitCode, 1, "caught startup failure exits normally with failure status");
+    const crashes = readFileSync(path.join(data, "crash.log"), "utf8")
+      .trim()
+      .split("\n")
+      .map((line) => JSON.parse(line) as Record<string, string>);
+    const lastCrash = crashes.at(-1);
+    assert.ok(lastCrash);
+    assert.equal(lastCrash.source, "server");
+    assert.equal(lastCrash.kind, "startup");
+    assert.match(lastCrash.message, /Updating the vault failed/);
+    assert.match(lastCrash.stack, /Error/);
   } finally {
     await stop(child);
   }
@@ -359,5 +370,43 @@ void test("broken-FK migration rolls back and blocks server and desktop startup 
     } finally {
       await stop(running.child);
     }
+  }
+});
+
+void test("HTTP listener replaces forged client identity and does not trust ambient proxy headers", async () => {
+  const reservation = createServer();
+  reservation.listen(0, "127.0.0.1");
+  await once(reservation, "listening");
+  const address = reservation.address();
+  assert.ok(address && typeof address === "object");
+  const port = address.port;
+  await new Promise<void>((resolve, reject) =>
+    reservation.close((error) => (error ? reject(error) : resolve())),
+  );
+  const { work, data } = fixture();
+  const running = launch(work, data, {
+    PORT: String(port),
+    PAINTWARDEN_TRUST_PROXY: "0",
+    PAINTWARDEN_DESKTOP: "0",
+  });
+  try {
+    await running.waitFor("ready");
+    for (let index = 0; index < 11; index++) {
+      const response = await fetch(`http://127.0.0.1:${port}/api/diagnostics/crash`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-paintwarden-client": `forged-${index}`,
+          "x-forwarded-for": `192.0.2.${index}`,
+          "x-forwarded-host": "attacker.invalid",
+          "x-forwarded-proto": "https",
+        },
+        body: JSON.stringify({ kind: "error", message: "Listener rate fixture" }),
+      });
+      assert.equal(response.status, index < 10 ? 200 : 429);
+      await response.arrayBuffer();
+    }
+  } finally {
+    await stop(running.child);
   }
 });

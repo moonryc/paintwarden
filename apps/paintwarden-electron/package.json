@@ -33,6 +33,8 @@
       "desktop-network.cjs",
       "desktop-menu.cjs",
       "desktop-support.cjs",
+      "desktop-log-redaction.cjs",
+      "desktop-crash.cjs",
       "desktop-release-notes.cjs"
     ],
     "extraResources": [

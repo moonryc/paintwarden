@@ -5,6 +5,10 @@ Versions follow [Semantic Versioning](https://semver.org/). Beta versions are pr
 
 ## [Unreleased]
 
+### Added
+
+- Persistent, bounded local crash diagnostics for server startup/fatal errors, browser rendering and promise failures, and desktop process failures. Support bundles include redacted crash event categories (server entries are owner-only); the crash screen offers local stack details. Local crash messages/stacks are secret-scrubbed for private debugging; shareable bundles exclude their original text.
+
 ### Changed
 
 - First-owner setup no longer requires a setup code by default: the first visitor can create the owner with a username and password of at least 12 characters. Restrict access until setup is complete so someone else cannot claim the vault first. Set `PAINTWARDEN_REQUIRE_SETUP_CODE=1` to restore the log-code requirement for non-loopback servers; local-only servers remain exempt.

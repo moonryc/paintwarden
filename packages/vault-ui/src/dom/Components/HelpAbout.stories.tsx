@@ -82,7 +82,7 @@ export const Desktop: Story = {
     await expect(trigger).toHaveFocus();
     const preview = within(await openDialog(canvasElement, "Review support bundle", "Save support bundle"));
     await expect(args.saveBundle).not.toHaveBeenCalled();
-    await expect(preview.getByText(/Nothing is uploaded automatically/)).toBeVisible();
+    await expect(preview.getByText(/This support file is never uploaded automatically/)).toBeVisible();
     await expect(await preview.findByText(/"migrationState": "ready"/)).toBeVisible();
     await userEvent.click(preview.getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(within(document.body).queryByRole("dialog")).not.toBeInTheDocument());
@@ -113,7 +113,9 @@ export const RemoteBrowser: Story = {
     await dismissDialog();
     const preview = within(await openDialog(canvasElement, "Review support bundle", "Save support bundle"));
     await expect(await preview.findByText(/"serverVersion": "1.0.0"/)).toBeVisible();
-    await expect(preview.getByText(/Server logs are not available in this version/)).toBeVisible();
+    await expect(
+      preview.getByText(/a summary and redacted recent crash events \(owner only\), not raw server logs/),
+    ).toBeVisible();
     await dismissDialog();
   },
 };

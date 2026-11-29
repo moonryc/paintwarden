@@ -164,3 +164,13 @@ node scripts/package-demo-plugin.mjs outputs/paintwarden-demo-plugin.zip
 ```
 
 Replace every item ID with a new UUID before using the example as your own plugin.
+
+## Diagnosing plugin failures
+
+Keep the plugin name/version and the visible validation error when reporting a problem.
+**Settings → Help & About → Save support bundle** can add redacted recent crash
+event categories for the signed-in server owner (desktop local bundles also include
+local crash logs). The private bounded crash log persists with the data directory and retains
+secret-scrubbed messages/stacks; only fail-closed event categories are exported.
+A validation failure is not necessarily a crash. Never post the whole database or
+raw server output; see [support bundles](support-bundles.md).

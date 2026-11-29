@@ -120,3 +120,131 @@ test("summary and issue URL reject untrusted fields, tokens, paths, versions, lo
   ])
     assert.equal(allowedBugReportUrl(bad), false, bad);
 });
+
+test("structured desktop events retain only safe crash diagnostics", () => {
+  const { PREFIX } = require("./desktop-crash.cjs");
+  const output = redactLog(
+    PREFIX +
+      JSON.stringify({
+        event: "child-process-gone",
+        time: "2026-11-29T18:43:00.000Z",
+        reason: "oom",
+        processType: "GPU",
+        exitCode: 137,
+        name: "PRIVATE",
+        url: "https://PRIVATE/?token=PRIVATE",
+        stack: "PRIVATE",
+      }) +
+      "\n" +
+      PREFIX +
+      '{"event":"PRIVATE"}\n' +
+      PREFIX +
+      "not-json",
+  );
+  assert.match(output, /error:child-process-gone/);
+  assert.match(output, /"reason":"oom"/);
+  assert.match(output, /"processType":"GPU"/);
+  assert.match(output, /"exitCode":137/);
+  assert.ok(!output.includes("PRIVATE"));
+  assert.ok(output.endsWith("[omitted]\n[omitted]\n"));
+});
+
+test("local ZIP includes reprojected persistent crash logs/rotations from DATA_DIR, never remote vault", async () => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), "pv-support-logs-"));
+  const crashDirectory = await mkdtemp(path.join(os.tmpdir(), "pv-support-data-"));
+  const entry = {
+    time: "2026-11-29T18:43:00.000Z",
+    source: "client",
+    appVersion: "1.0.0-beta.1",
+    kind: "react",
+    message: "PRIVATE token=PRIVATE",
+    stack: "/Users/PRIVATE/vault SECRET",
+    componentStack: "at PrivateVault (PRIVATE)",
+    url: "https://PRIVATE/#PRIVATE?token=SECRET",
+    userAgent: "PRIVATE",
+    extra: "PRIVATE",
+  };
+  await writeFile(path.join(crashDirectory, "crash.log"), JSON.stringify(entry) + "\nnot-json");
+  await writeFile(
+    path.join(crashDirectory, "crash.log.1"),
+    JSON.stringify({
+      ...entry,
+      source: "server",
+      kind: "uncaughtException",
+      message: "error:database-busy",
+    }),
+  );
+  await writeFile(path.join(crashDirectory, "vault.sqlite"), "PRIVATE DATABASE");
+  await symlink(path.join(crashDirectory, "vault.sqlite"), path.join(crashDirectory, "crash.log.2"));
+  await writeFile(path.join(crashDirectory, "crash.log.3"), JSON.stringify({ ...entry, kind: "PRIVATE" }));
+  // The same basename in the logs directory is not the bundled server's persistent log.
+  await writeFile(path.join(directory, "crash.log"), "PRIVATE WRONG DIRECTORY");
+  const local = unzipSync(
+    await createSupportBundle(directory, { ...summary, mode: "local" }, { crashDirectory }),
+  );
+  assert.deepEqual(Object.keys(local).sort(), [
+    "logs/crash.log",
+    "logs/crash.log.1",
+    "logs/crash.log.3",
+    "summary.json",
+  ]);
+  for (const bytes of Object.values(local)) {
+    assert.ok(!strFromU8(bytes).includes("PRIVATE"));
+    assert.ok(!strFromU8(bytes).includes("SECRET"));
+  }
+  const current = strFromU8(local["logs/crash.log"]).trim().split("\n");
+  assert.deepEqual(JSON.parse(current[0]), {
+    time: entry.time,
+    source: "client",
+    appVersion: "1.0.0-beta.1",
+    kind: "react",
+    message: "error:details-omitted",
+    stack: "[omitted]",
+    url: "[omitted]",
+    userAgent: "[omitted]",
+  });
+  assert.equal(current[1], "[omitted]");
+  assert.match(strFromU8(local["logs/crash.log.1"]), /error:database-busy/);
+  assert.equal(strFromU8(local["logs/crash.log.3"]), "[omitted]\n");
+  const remote = unzipSync(await createSupportBundle(directory, summary, { crashDirectory }));
+  assert.deepEqual(Object.keys(remote), ["summary.json"]);
+});
+
+test("persistent crash reprojection rejects unknown schema, unsafe metadata and prototype keys", () => {
+  const { redactCrashLog } = require("./desktop-log-redaction.cjs");
+  const event = {
+    time: "2026-11-29T18:43:00.000Z",
+    source: "server",
+    kind: "startup",
+    appVersion: "PRIVATE",
+    message: "PRIVATE",
+    stack: "PRIVATE",
+    url: "PRIVATE",
+    userAgent: "PRIVATE",
+  };
+  const output = redactCrashLog(
+    [
+      JSON.stringify(event),
+      JSON.stringify({ ...event, source: "__proto__" }),
+      JSON.stringify({ ...event, source: ["server"] }),
+      JSON.stringify({ ...event, time: "PRIVATE" }),
+      JSON.stringify({ ...event, kind: "PRIVATE" }),
+      "null",
+    ].join("\n"),
+  );
+  assert.ok(!output.includes("PRIVATE"));
+  assert.equal(JSON.parse(output.split("\n")[0]).appVersion, "unknown");
+  assert.equal(output.split("\n").filter((line) => line === "[omitted]").length, 5);
+  const rawMessage = JSON.parse(
+    redactCrashLog(
+      JSON.stringify({
+        ...event,
+        appVersion: ["1.0.0"],
+        message: "SQLITE_BUSY: PRIVATE vault locked",
+      }),
+    ),
+  );
+  assert.equal(rawMessage.message, "error:database-busy");
+  assert.equal(rawMessage.appVersion, "unknown");
+  assert.ok(!JSON.stringify(rawMessage).includes("PRIVATE"));
+});

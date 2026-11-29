@@ -362,6 +362,16 @@ docker compose ps
 docker compose logs --tail=200 paintwarden
 ```
 
+### Local crash diagnostics
+
+A bounded, secret-scrubbed `crash.log` is stored in the persistent `/data` volume
+(`DATA_DIR` for a custom server), so crash events survive container updates.
+Desktop local vaults keep it in their data directory. It retains secret-scrubbed error messages/stacks for private debugging; do not
+share this file as-is. The signed-in owner can include
+recent entries with **Settings → Help & About → Save support bundle**; anonymous
+visitors cannot read them. See [support bundles](docs/support-bundles.md) for
+privacy, limits and local-only stack details. Keep the data volume when upgrading.
+
 ### Port 3000 is already in use
 
 Set another host port in `.env`:

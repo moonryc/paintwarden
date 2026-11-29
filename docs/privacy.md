@@ -63,16 +63,26 @@ Paintwarden's code cannot guarantee what those systems collect.
 
 ## Diagnostics and analytics
 
-The reviewed beta code has **no configured usage-analytics service or automatic
-diagnostic-upload endpoint**. This is not a "zero network" claim: the requests
-above still occur. Local application/server logs and OS crash reports may exist.
+Paintwarden has **no configured usage-analytics or third-party crash-upload
+service**. Browser rendering errors, window errors and unhandled promise
+rejections send bounded crash reports to **your connected Paintwarden server**.
+The private persistent local crash log stores secret-scrubbed messages/stacks,
+component stacks, route pathnames (no query/fragment), app version and user agent.
+Server startup/fatal errors and desktop process failures are also recorded locally.
+This is not a "zero network" claim; proxies, your server operator and browser/OS
+services may maintain their own logs. Local logs are private debugging material,
+not safe to post publicly: secret pattern matching cannot recognize every kind of
+private context in an arbitrary error message.
 
 **Save support bundle** is optional and saves a file locally after confirmation;
 it does not upload it. The desktop ZIP contains a summary (version, OS family,
 mode, language, migration state, and remote server version where available), plus
 redacted event labels from desktop/server logs and a list of generic recent
 error labels. The exporter omits arbitrary log text, paths, URLs, SQL, identifiers
-and vault content. The browser saves summary JSON without server logs. The preview
+and vault content. Desktop local ZIPs also include fail-closed crash event
+categories. Browser summary JSON includes up to 200 redacted recent server crash
+events only for the signed-in owner; anonymous visitors cannot read crash entries.
+Original local messages/stacks/route/user-agent text are never included. The preview
 shows the summary, not a full preview of every desktop log label. Inspect the
 saved archive before sharing; redaction is not a reason to upload raw logs,
 a database or a backup. Only share what is necessary and remove private details

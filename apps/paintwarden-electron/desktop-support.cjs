@@ -1,9 +1,9 @@
 const { open } = require("node:fs/promises");
 const path = require("node:path");
 const { zipSync, strToU8 } = require("fflate");
+const { phases, redactLog, redactCrashLog } = require("./desktop-log-redaction.cjs");
 
 const issueUrl = "https://github.com/moonryc/paintwarden/issues/new";
-const phases = new Set(["idle", "starting", "backing-up", "migrating", "ready", "failed"]);
 const version = (value) =>
   /^\d{1,4}\.\d{1,4}\.\d{1,4}(?:-(?:alpha|beta|rc)\.\d{1,4})?$/.test(value) ? value : "unknown";
 const language = (value) =>
@@ -22,38 +22,7 @@ function supportSummary(input) {
   };
 }
 
-// Fail-closed redaction: do not try to guess arbitrary vault content or future secret
-// formats. Export only constant event labels, never free text, stack traces, SQL,
-// identifiers, paths, messages, URLs, or values parsed from ordinary log lines.
-// Even recognized lines cannot carry their trailing text into the support bundle.
-function redactLog(text) {
-  return (
-    text
-      .split(/\r?\n/)
-      .filter(Boolean)
-      .slice(-2000)
-      .map((line) => {
-        if (line.startsWith("PAINTWARDEN_STARTUP ")) {
-          try {
-            const event = JSON.parse(line.slice(20));
-            if (phases.has(event.phase)) return `startup:${event.phase}`;
-          } catch {
-            /* Omit malformed protocol and all its values. */
-          }
-        }
-        if (/Starting bundled server/.test(line)) return "server:starting";
-        if (/Server exited:/.test(line)) return "server:exited";
-        if (/SQLITE_CONSTRAINT_FOREIGNKEY/.test(line)) return "error:foreign-key";
-        if (/SQLITE_BUSY/.test(line)) return "error:database-busy";
-        if (/SQLITE_CORRUPT/.test(line)) return "error:database-corrupt";
-        if (/error|failed|exception/i.test(line)) return "error:details-omitted";
-        return "[omitted]";
-      })
-      .join("\n") + "\n"
-  );
-}
-
-async function readLog(file) {
+async function readLog(file, redact = redactLog) {
   let handle;
   try {
     // O_NOFOLLOW prevents exporting unrelated files through a substituted log symlink.
@@ -66,7 +35,7 @@ async function readLog(file) {
     const size = Math.min(stats.size, 2 * 1024 * 1024);
     const bytes = Buffer.alloc(size);
     await handle.read(bytes, 0, size, stats.size - size);
-    return redactLog(bytes.toString("utf8"));
+    return redact(bytes.toString("utf8"));
   } catch (error) {
     if (["ENOENT", "ELOOP"].includes(error.code)) return null;
     throw error;
@@ -75,7 +44,7 @@ async function readLog(file) {
   }
 }
 
-async function createSupportBundle(directory, input) {
+async function createSupportBundle(directory, input, { crashDirectory } = {}) {
   const summary = supportSummary(input);
   const files = {};
   for (const name of ["vault-server.log", "vault-desktop.log"]) {
@@ -83,7 +52,18 @@ async function createSupportBundle(directory, input) {
       const text = await readLog(path.join(directory, name + suffix));
       if (text === null) continue;
       files[`logs/${name}${suffix}`] = strToU8(text);
-      summary.recentErrors.push(...text.split("\n").filter((line) => line.startsWith("error:")));
+      summary.recentErrors.push(
+        ...text
+          .split("\n")
+          .filter((line) => line.startsWith("error:"))
+          .map((line) => line.split(" ")[0]),
+      );
+    }
+  }
+  if (input.mode === "local" && crashDirectory) {
+    for (const suffix of ["", ".1", ".2", ".3"]) {
+      const text = await readLog(path.join(crashDirectory, "crash.log" + suffix), redactCrashLog);
+      if (text !== null) files[`logs/crash.log${suffix}`] = strToU8(text);
     }
   }
   summary.recentErrors = [...new Set(summary.recentErrors)].slice(-20);

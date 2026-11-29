@@ -1,10 +1,11 @@
 import { Alert, Box, Button, Card } from "@mui/material";
-import { Component, type ReactNode, useState } from "react";
+import { Component, type ErrorInfo, type ReactNode, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { Download, RotateCw } from "../icons";
 import { useVaultStore } from "../store/hooks";
 import { exportBackupFile } from "../utils/backup-export";
+import { reportCrash } from "../utils/crash-reporting";
 
 import { HelpAbout } from "./HelpAbout";
 
@@ -15,6 +16,10 @@ export class AppErrorBoundary extends Component<{ children: ReactNode }, { error
 
   static getDerivedStateFromError(error: Error) {
     return { error };
+  }
+
+  componentDidCatch(error: Error, info: ErrorInfo) {
+    reportCrash("react", error, info.componentStack);
   }
 
   render() {
@@ -43,7 +48,18 @@ export function CrashScreen({ error }: { error: Error }) {
       component="main"
       sx={{ minHeight: "100dvh", display: "grid", placeItems: "center", p: 2, bgcolor: "var(--canvas)" }}
     >
-      <Card role="alert" sx={{ width: "100%", maxWidth: 480, p: { xs: 3, sm: 4 }, display: "grid", gap: 2 }}>
+      <Card
+        role="alert"
+        sx={{
+          boxSizing: "border-box",
+          minWidth: 0,
+          width: "100%",
+          maxWidth: 480,
+          p: { xs: 3, sm: 4 },
+          display: "grid",
+          gap: 2,
+        }}
+      >
         <Box
           component="h1"
           sx={{ m: 0, fontFamily: "var(--font-serif)", fontSize: "1.5rem", letterSpacing: "-0.02em" }}
@@ -55,6 +71,7 @@ export function CrashScreen({ error }: { error: Error }) {
         </Box>
         <Box
           component="pre"
+          tabIndex={0}
           sx={{
             m: 0,
             p: 1.5,
@@ -69,6 +86,30 @@ export function CrashScreen({ error }: { error: Error }) {
           }}
         >
           {error.message || String(error)}
+        </Box>
+        <Box component="details" sx={{ minWidth: 0 }}>
+          <Box component="summary" sx={{ cursor: "pointer", fontSize: 14, color: "var(--ink-soft)" }}>
+            {t("crashDetails")}
+          </Box>
+          <Box
+            component="pre"
+            tabIndex={0}
+            sx={{
+              m: 0,
+              mt: 1,
+              p: 1.5,
+              borderRadius: 2,
+              bgcolor: "var(--sunken)",
+              color: "var(--ink-faint)",
+              fontSize: 12,
+              whiteSpace: "pre-wrap",
+              overflowWrap: "anywhere",
+              maxHeight: 240,
+              overflow: "auto",
+            }}
+          >
+            {error.stack || error.message || String(error)}
+          </Box>
         </Box>
         <HelpAbout embedded />
         {exportResult === "saved" && <Alert severity="success">{t("backupExported")}</Alert>}

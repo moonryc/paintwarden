@@ -23,6 +23,7 @@ import { MAX_BACKUP_BYTES } from "../lib/backup";
 import { UPLOAD_MAX_BYTES } from "../lib/catalog-source-upload";
 import { sourceImage, sourceLogo } from "../lib/catalog-sources";
 import { clientConfig } from "../lib/client-config";
+import { crashDiagnostics } from "../lib/crash-diagnostics";
 import { isDesktopNetworkRequest, markDesktopNetworkRequest } from "../lib/desktop-network";
 import { limitRequestBody, type BodyLimit } from "../lib/request-limits";
 
@@ -71,7 +72,8 @@ const MIB = 1024 * 1024;
 function bodyLimit(path: string, method: string, contentType: string): BodyLimit {
   if (path === "graphql" || path === "graphql/stream")
     return { maxBytes: GRAPHQL_BODY_BYTES, message: "GraphQL requests must be under 128 KiB" };
-  if (path.startsWith("auth/")) return { maxBytes: 16 * 1024, message: "This request is too large" };
+  if (path.startsWith("auth/") || path === "diagnostics/crash")
+    return { maxBytes: 16 * 1024, message: "This request is too large" };
   if (path === "backup" && method === "POST")
     return { maxBytes: MAX_BACKUP_BYTES, message: "The backup file must be under 16 GB" };
   // A JSON body only names a repository; anything else is an uploaded plugin.
@@ -119,6 +121,9 @@ async function dispatch(request: Request, path: string, method: string): Promise
   if (refused) return refused;
   if (path === "auth/status" && method === "GET") return authStatus(request);
   if (path.startsWith("auth/") && method === "POST") return authAction(request, path);
+  // Explicitly scoped public append-only endpoint; GET performs its own owner
+  // check and never inherits authorizeVault's sign-in-disabled read exemption.
+  if (path === "diagnostics/crash") return crashDiagnostics(request);
   if (!sameOrigin(request)) return Response.json({ error: "Invalid origin" }, { status: 403 });
   const denied = authorizeVault(request);
   if (denied) return denied;
