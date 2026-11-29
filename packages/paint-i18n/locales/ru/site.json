@@ -99,8 +99,6 @@
   "docs.needTheInstallationSteps": "Нужны инструкции по установке?",
   "docs.pickTheDesktopAppOrASelfHostedVault": "Выберите настольное приложение или хранилище на собственном сервере.",
   "docs.goToDownloads": "Перейти к загрузкам",
-  "download.builtForAppleSiliconMacs": "Для компьютеров Mac с Apple silicon.",
-  "download.installABuildMadeForWindowsOnAWindowsMachine": "На компьютер с Windows устанавливайте сборку для Windows.",
   "download.terminal": "Терминал",
   "download.copied": "Скопировано",
   "download.copyCommands": "Копировать команды",
@@ -359,5 +357,10 @@
   "report.security": "Не публикуйте уязвимости безопасности или конфиденциальности в общедоступных отчётах. Следуйте SECURITY.md и используйте GitHub Security → Report a vulnerability. Если конфиденциальная отправка недоступна, подождите, не публикуя подробности.",
   "report.securityLink": "Сообщить об уязвимости конфиденциально",
   "report.policyLink": "Прочитать SECURITY.md",
-  "report.securityGated": "Конфиденциальная отправка сообщений о безопасности станет доступна после открытия репозитория. Не заменяйте её публичным отчётом об ошибке."
+  "report.securityGated": "Конфиденциальная отправка сообщений о безопасности станет доступна после открытия репозитория. Не заменяйте её публичным отчётом об ошибке.",
+  "download.macRequirements": "Требуется macOS 13 Ventura или новее на Mac с чипом Apple (M1 или новее). Mac с процессорами Intel не поддерживаются.",
+  "download.macInstallers": "Откройте DMG и перетащите Paintwarden в папку «Программы». Также доступен ZIP.",
+  "download.windowsRequirements": "Требуется Windows 10 или новее (64-разрядная).",
+  "download.windowsInstallers": "Установка одним щелчком для вашей учётной записи; права администратора не нужны.",
+  "download.linuxRequirements": "Linux: версия для настольных компьютеров пока недоступна для скачивания. Используйте веб-версию на собственном сервере (Docker)."
 }

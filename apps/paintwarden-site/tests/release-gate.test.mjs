@@ -15,6 +15,14 @@ const astroCli = join(dirname(createRequire(import.meta.url).resolve("astro/pack
 const repository = "https://github.com/moonryc/paintwarden";
 const notice = "Downloads coming soon: Paintwarden is in a private beta";
 
+test("Nx build caching distinguishes private and public release gates", () => {
+  const config = JSON.parse(readFileSync(join(root, "nx.json"), "utf8"));
+  assert.ok(
+    config.targetDefaults.build.inputs.some((input) => input.env === "PUBLIC_RELEASES_AVAILABLE"),
+    "Never reuse a public-gate build for the default private gate (or vice versa)",
+  );
+});
+
 function build(outDir, available) {
   const env = { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" };
   delete env.PUBLIC_RELEASES_AVAILABLE;

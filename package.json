@@ -23,7 +23,7 @@
     "storybook:test": "node scripts/nx.mjs storybook:test @paintwarden/ui",
     "build": "node scripts/nx.mjs run-many -t build -p paintwarden paintwarden-site && node scripts/copy-third-party-notices.mjs apps/paintwarden-web/dist apps/paintwarden-site/dist apps/paintwarden/dist/web-dist",
     "start": "node scripts/nx.mjs start paintwarden",
-    "test": "npm run test:graphql && node --test scripts/*.test.mjs && node scripts/nx.mjs run-many -t test -p paintwarden @paintwarden/core @paintwarden/ui && npm run test --workspace paintwarden-electron",
+    "test": "npm run test:graphql && node --test scripts/*.test.mjs && node scripts/nx.mjs run-many -t test -p paintwarden @paintwarden/core @paintwarden/ui && npm run test --workspace paintwarden-electron && npm run test --workspace paintwarden-site",
     "lint": "npm run lint:eslint && npm run typecheck",
     "lint:eslint": "node scripts/nx.mjs run-many -t code-lint -p paintwarden paintwarden-web paintwarden-site @paintwarden/core @paintwarden/ui --parallel=2",
     "format:check": "prettier --check .eslintrc.cjs .prettierrc.json nx.json codegen.ts package.json \".github/workflows/*.yml\" \"e2e/**/*.mjs\" docs/code-quality.md \"apps/**/*.{ts,tsx,mjs,cjs}\" \"packages/**/*.{ts,tsx,mjs}\" \"scripts/**/*.{ts,tsx,mjs,cjs}\" \"apps/*/{package,project,tsconfig}.json\" \"packages/*/{package,tsconfig}.json\" \"packages/paint-i18n/locales/**/*.json\"",

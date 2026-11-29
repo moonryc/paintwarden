@@ -99,8 +99,6 @@
   "docs.needTheInstallationSteps": "Need the installation steps?",
   "docs.pickTheDesktopAppOrASelfHostedVault": "Pick the desktop app or a self-hosted vault.",
   "docs.goToDownloads": "Go to downloads",
-  "download.builtForAppleSiliconMacs": "Built for Apple silicon Macs.",
-  "download.installABuildMadeForWindowsOnAWindowsMachine": "Install a build made for Windows on a Windows machine.",
   "download.terminal": "Terminal",
   "download.copied": "Copied",
   "download.copyCommands": "Copy commands",
@@ -359,5 +357,10 @@
   "report.security": "Do not post security or privacy vulnerabilities in public issues. Follow SECURITY.md and use GitHub Security → Report a vulnerability. If private reporting is unavailable, wait rather than publishing the details.",
   "report.securityLink": "Report a vulnerability privately",
   "report.policyLink": "Read SECURITY.md",
-  "report.securityGated": "Private security reporting opens with the public repository. Do not substitute a public bug report."
+  "report.securityGated": "Private security reporting opens with the public repository. Do not substitute a public bug report.",
+  "download.macRequirements": "Requires macOS 13 Ventura or later on an Apple silicon Mac (M1 or newer). Intel Macs aren't supported.",
+  "download.macInstallers": "Open the DMG and drag Paintwarden to Applications. A ZIP is also available.",
+  "download.windowsRequirements": "Requires Windows 10 or later (64-bit).",
+  "download.windowsInstallers": "One-click installer for your user account; no administrator rights needed.",
+  "download.linuxRequirements": "Linux: there's no desktop download yet. Use the self-hosted web version (Docker) instead."
 }

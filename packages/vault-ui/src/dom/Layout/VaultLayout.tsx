@@ -26,6 +26,26 @@ export function VaultLayout({
   const [navOpen, setNavOpen] = useState(false);
   const shell = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLElement>(null);
+  const sidebar = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    // Native chrome follows the actual sidebar, including responsive display:none.
+    // Measuring its border box keeps the title area divider aligned without
+    // duplicating the sidebar's width or breakpoint in the desktop renderer.
+    const root = document.documentElement;
+    const measure = () => {
+      root.style.setProperty(
+        "--desktop-sidebar-width",
+        `${sidebar.current?.getBoundingClientRect().width ?? 0}px`,
+      );
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    if (sidebar.current) observer.observe(sidebar.current);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--desktop-sidebar-width");
+    };
+  }, []);
   useLayoutEffect(() => {
     // Include wrapped install notices and safe-area padding, not just the title row.
     // These variables affect sticky/scroll clearance only, never normal-flow geometry.
@@ -57,12 +77,15 @@ export function VaultLayout({
     >
       <Box
         component="aside"
+        data-app-sidebar=""
+        ref={sidebar}
         // The panel scrolls when the window is shorter than it, so its bottom section stays reachable.
         sx={[
           {
             boxSizing: "border-box",
             position: "fixed",
-            top: "var(--desktop-titlebar-height, 0px)",
+            top: 0,
+            paddingTop: "var(--desktop-titlebar-height, 0px)",
             bottom: 0,
             left: 0,
             zIndex: 40,

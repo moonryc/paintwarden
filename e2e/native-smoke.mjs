@@ -281,7 +281,7 @@ try {
   const { runTitleBarFlow } = await import("./native-titlebar-flow.mjs");
   results.titleBar = await runTitleBarFlow(application, page, evidence);
   record(
-    "Theme-matched title strip pixels, native controls position, focus/fullscreen IPC and no overflow at desktop/phone widths",
+    "Seam-free sidebar/content native chrome pixels, retained controls/title metadata, scrollbar clearance, focus/fullscreen IPC and no overflow at desktop/phone widths",
   );
 
   const { runStickyToolbarFlow } = await import("./sticky-toolbar-flow.mjs");

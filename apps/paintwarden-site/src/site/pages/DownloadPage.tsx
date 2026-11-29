@@ -29,12 +29,14 @@ const platforms = () => [
   {
     platform: "macOS",
     icon: <Apple />,
-    detail: t("download.builtForAppleSiliconMacs"),
+    requirements: t("download.macRequirements"),
+    installers: t("download.macInstallers"),
   },
   {
     platform: "Windows",
     icon: <Microsoft />,
-    detail: t("download.installABuildMadeForWindowsOnAWindowsMachine"),
+    requirements: t("download.windowsRequirements"),
+    installers: t("download.windowsInstallers"),
   },
 ];
 
@@ -202,7 +204,10 @@ function DesktopPanel() {
             >
               {item.platform}
             </Typography>
-            <Typography sx={{ color: "var(--ink-soft)", lineHeight: 1.7, mb: 3 }}>{item.detail}</Typography>
+            <Typography sx={{ color: "var(--ink)", lineHeight: 1.7, mb: 1 }}>{item.requirements}</Typography>
+            <Typography sx={{ color: "var(--ink-soft)", lineHeight: 1.7, mb: 3 }}>
+              {item.installers}
+            </Typography>
             <Button
               href={releases}
               target="_blank"
@@ -217,6 +222,9 @@ function DesktopPanel() {
           </Surface>
         ))}
       </Box>
+      <Alert severity="info" sx={{ mt: 2 }}>
+        {t("download.linuxRequirements")}
+      </Alert>
       <Surface
         sx={{
           mt: 2,

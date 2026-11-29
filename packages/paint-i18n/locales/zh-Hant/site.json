@@ -99,8 +99,6 @@
   "docs.needTheInstallationSteps": "需要安裝步驟嗎？",
   "docs.pickTheDesktopAppOrASelfHostedVault": "選擇桌面版應用程式，或自行架設資料庫。",
   "docs.goToDownloads": "前往下載",
-  "download.builtForAppleSiliconMacs": "專為配備 Apple 晶片的 Mac 打造。",
-  "download.installABuildMadeForWindowsOnAWindowsMachine": "請在 Windows 電腦上安裝適用於 Windows 的版本。",
   "download.terminal": "終端機",
   "download.copied": "已複製",
   "download.copyCommands": "複製指令",
@@ -359,5 +357,10 @@
   "report.security": "不要在公開問題中發佈安全或隱私漏洞。請遵循 SECURITY.md，使用 GitHub 的 Security → Report a vulnerability。若暫時無法私下回報，請等待，不要公開細節。",
   "report.securityLink": "私下回報漏洞",
   "report.policyLink": "閱讀 SECURITY.md",
-  "report.securityGated": "儲存庫公開後將開放私密安全回報。不要改用公開問題回報。"
+  "report.securityGated": "儲存庫公開後將開放私密安全回報。不要改用公開問題回報。",
+  "download.macRequirements": "需要搭載 Apple 晶片（M1 或更新型號）的 Mac，並執行 macOS 13 Ventura 或更新版本。不支援 Intel Mac。",
+  "download.macInstallers": "開啟 DMG，將 Paintwarden 拖到「應用程式」資料夾。也可下載 ZIP。",
+  "download.windowsRequirements": "需要 Windows 10 或更新版本（64 位元）。",
+  "download.windowsInstallers": "一鍵安裝到你的使用者帳號，無需管理員權限。",
+  "download.linuxRequirements": "Linux：尚未提供桌面版下載。請改用自行託管的網頁版（Docker）。"
 }

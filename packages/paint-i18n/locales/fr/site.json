@@ -99,8 +99,6 @@
   "docs.needTheInstallationSteps": "Besoin des étapes d’installation ?",
   "docs.pickTheDesktopAppOrASelfHostedVault": "Choisissez l’application de bureau ou un coffre auto-hébergé.",
   "docs.goToDownloads": "Accéder aux téléchargements",
-  "download.builtForAppleSiliconMacs": "Conçu pour les Mac Apple silicon.",
-  "download.installABuildMadeForWindowsOnAWindowsMachine": "Installez une version pour Windows sur un ordinateur Windows.",
   "download.terminal": "Terminal",
   "download.copied": "Copié",
   "download.copyCommands": "Copier les commandes",
@@ -359,5 +357,10 @@
   "report.security": "Ne publiez pas de vulnérabilités de sécurité ou de confidentialité dans les tickets publics. Suivez SECURITY.md et utilisez GitHub Security → Report a vulnerability. Si le signalement privé n’est pas disponible, attendez plutôt que de publier les détails.",
   "report.securityLink": "Signaler une vulnérabilité en privé",
   "report.policyLink": "Lire SECURITY.md",
-  "report.securityGated": "Le signalement privé de vulnérabilités sera ouvert avec le dépôt public. Ne le remplacez pas par un signalement de bug public."
+  "report.securityGated": "Le signalement privé de vulnérabilités sera ouvert avec le dépôt public. Ne le remplacez pas par un signalement de bug public.",
+  "download.macRequirements": "Nécessite macOS 13 Ventura ou une version ultérieure sur un Mac avec puce Apple (M1 ou plus récente). Les Mac Intel ne sont pas pris en charge.",
+  "download.macInstallers": "Ouvrez le DMG et faites glisser Paintwarden dans Applications. Un ZIP est également disponible.",
+  "download.windowsRequirements": "Nécessite Windows 10 ou une version ultérieure (64 bits).",
+  "download.windowsInstallers": "Installation en un clic pour votre compte utilisateur ; aucun droit administrateur requis.",
+  "download.linuxRequirements": "Linux : aucun téléchargement de l’application de bureau n’est encore disponible. Utilisez la version web auto-hébergée (Docker)."
 }

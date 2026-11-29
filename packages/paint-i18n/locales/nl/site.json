@@ -99,8 +99,6 @@
   "docs.needTheInstallationSteps": "Zoek je de installatiestappen?",
   "docs.pickTheDesktopAppOrASelfHostedVault": "Kies de desktop-app of een zelfgehoste kluis.",
   "docs.goToDownloads": "Naar downloads",
-  "download.builtForAppleSiliconMacs": "Gemaakt voor Macs met Apple silicon.",
-  "download.installABuildMadeForWindowsOnAWindowsMachine": "Installeer op een Windows-computer een build die voor Windows is gemaakt.",
   "download.terminal": "Terminal",
   "download.copied": "Gekopieerd",
   "download.copyCommands": "Commando's kopiëren",
@@ -359,5 +357,10 @@
   "report.security": "Plaats beveiligings- of privacykwetsbaarheden niet in openbare issues. Volg SECURITY.md en gebruik GitHub Security → Report a vulnerability. Als privé melden niet beschikbaar is, wacht dan in plaats van de details te publiceren.",
   "report.securityLink": "Een kwetsbaarheid privé melden",
   "report.policyLink": "SECURITY.md lezen",
-  "report.securityGated": "Privé melden van beveiligingsproblemen is mogelijk zodra de repository openbaar is. Gebruik geen openbare bugmelding als alternatief."
+  "report.securityGated": "Privé melden van beveiligingsproblemen is mogelijk zodra de repository openbaar is. Gebruik geen openbare bugmelding als alternatief.",
+  "download.macRequirements": "Vereist macOS 13 Ventura of nieuwer op een Mac met Apple silicon (M1 of nieuwer). Intel-Macs worden niet ondersteund.",
+  "download.macInstallers": "Open het DMG-bestand en sleep Paintwarden naar Apps. Er is ook een ZIP-bestand beschikbaar.",
+  "download.windowsRequirements": "Vereist Windows 10 of nieuwer (64-bits).",
+  "download.windowsInstallers": "Installatie met één klik voor je gebruikersaccount; geen beheerdersrechten nodig.",
+  "download.linuxRequirements": "Linux: er is nog geen desktopdownload. Gebruik in plaats daarvan de zelfgehoste webversie (Docker)."
 }

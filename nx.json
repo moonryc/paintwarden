@@ -13,7 +13,13 @@
     "build": {
       "cache": true,
       "dependsOn": ["^build"],
-      "inputs": ["production", "^production", "{workspaceRoot}/package-lock.json", "legal"],
+      "inputs": [
+        "production",
+        "^production",
+        "{workspaceRoot}/package-lock.json",
+        "legal",
+        { "env": "PUBLIC_RELEASES_AVAILABLE" }
+      ],
       "outputs": ["{projectRoot}/dist"]
     },
     "test": {

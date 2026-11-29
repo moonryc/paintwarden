@@ -99,8 +99,6 @@
   "docs.needTheInstallationSteps": "インストール手順をお探しですか？",
   "docs.pickTheDesktopAppOrASelfHostedVault": "デスクトップアプリかセルフホストの保管庫を選びましょう。",
   "docs.goToDownloads": "ダウンロードへ",
-  "download.builtForAppleSiliconMacs": "Appleシリコン搭載Mac向けです。",
-  "download.installABuildMadeForWindowsOnAWindowsMachine": "Windows用のビルドはWindowsのコンピューターにインストールしてください。",
   "download.terminal": "ターミナル",
   "download.copied": "コピーしました",
   "download.copyCommands": "コマンドをコピー",
@@ -359,5 +357,10 @@
   "report.security": "セキュリティやプライバシーの脆弱性を公開 Issue に投稿しないでください。SECURITY.md に従い、GitHub の「Security → Report a vulnerability」を使ってください。非公開での報告が利用できない場合は、詳細を公開せずにお待ちください。",
   "report.securityLink": "脆弱性を非公開で報告",
   "report.policyLink": "SECURITY.md を読む",
-  "report.securityGated": "非公開のセキュリティ報告は、リポジトリの一般公開とともに受け付けます。代わりに公開の不具合報告を使わないでください。"
+  "report.securityGated": "非公開のセキュリティ報告は、リポジトリの一般公開とともに受け付けます。代わりに公開の不具合報告を使わないでください。",
+  "download.macRequirements": "Appleシリコン搭載Mac（M1以降）とmacOS 13 Ventura以降が必要です。Intel搭載Macには対応していません。",
+  "download.macInstallers": "DMGを開き、Paintwardenを「アプリケーション」にドラッグしてください。ZIPも用意しています。",
+  "download.windowsRequirements": "Windows 10以降（64ビット）が必要です。",
+  "download.windowsInstallers": "ユーザーアカウントにワンクリックでインストールできます。管理者権限は不要です。",
+  "download.linuxRequirements": "Linux：デスクトップ版のダウンロードはまだありません。セルフホストのウェブ版（Docker）をご利用ください。"
 }

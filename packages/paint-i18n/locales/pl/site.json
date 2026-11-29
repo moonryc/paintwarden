@@ -99,8 +99,6 @@
   "docs.needTheInstallationSteps": "Potrzebujesz instrukcji instalacji?",
   "docs.pickTheDesktopAppOrASelfHostedVault": "Wybierz aplikację komputerową lub skarbiec na własnym serwerze.",
   "docs.goToDownloads": "Przejdź do pobierania",
-  "download.builtForAppleSiliconMacs": "Dla komputerów Mac z układami Apple silicon.",
-  "download.installABuildMadeForWindowsOnAWindowsMachine": "Na komputerze z Windows zainstaluj wersję dla Windows.",
   "download.terminal": "Terminal",
   "download.copied": "Skopiowano",
   "download.copyCommands": "Kopiuj polecenia",
@@ -359,5 +357,10 @@
   "report.security": "Nie publikuj luk w zabezpieczeniach ani prywatności w publicznych zgłoszeniach. Postępuj zgodnie z SECURITY.md i użyj GitHub Security → Report a vulnerability. Jeśli prywatne zgłaszanie jest niedostępne, poczekaj zamiast publikować szczegóły.",
   "report.securityLink": "Zgłoś lukę prywatnie",
   "report.policyLink": "Przeczytaj SECURITY.md",
-  "report.securityGated": "Prywatne zgłaszanie problemów z bezpieczeństwem będzie dostępne po upublicznieniu repozytorium. Nie zastępuj go publicznym zgłoszeniem błędu."
+  "report.securityGated": "Prywatne zgłaszanie problemów z bezpieczeństwem będzie dostępne po upublicznieniu repozytorium. Nie zastępuj go publicznym zgłoszeniem błędu.",
+  "download.macRequirements": "Wymaga macOS 13 Ventura lub nowszego na Macu z układem Apple (M1 lub nowszym). Maki z procesorem Intel nie są obsługiwane.",
+  "download.macInstallers": "Otwórz DMG i przeciągnij Paintwarden do folderu Aplikacje. Dostępny jest też ZIP.",
+  "download.windowsRequirements": "Wymaga Windows 10 lub nowszego (64-bitowego).",
+  "download.windowsInstallers": "Instalacja jednym kliknięciem na Twoim koncie użytkownika; uprawnienia administratora nie są potrzebne.",
+  "download.linuxRequirements": "Linux: wersja desktopowa nie jest jeszcze dostępna do pobrania. Skorzystaj z wersji internetowej na własnym serwerze (Docker)."
 }

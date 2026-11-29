@@ -99,8 +99,6 @@
   "docs.needTheInstallationSteps": "설치 방법이 필요한가요?",
   "docs.pickTheDesktopAppOrASelfHostedVault": "데스크톱 앱 또는 직접 호스팅하는 보관함을 선택하세요.",
   "docs.goToDownloads": "다운로드로 이동",
-  "download.builtForAppleSiliconMacs": "Apple Silicon Mac용입니다.",
-  "download.installABuildMadeForWindowsOnAWindowsMachine": "Windows 컴퓨터에는 Windows용 빌드를 설치하세요.",
   "download.terminal": "터미널",
   "download.copied": "복사됨",
   "download.copyCommands": "명령 복사",
@@ -359,5 +357,10 @@
   "report.security": "보안 또는 개인정보 보호 취약점을 공개 이슈에 게시하지 마세요. SECURITY.md에 따라 GitHub의 Security → Report a vulnerability를 이용하세요. 비공개 신고를 이용할 수 없다면 세부 내용을 공개하지 말고 기다리세요.",
   "report.securityLink": "취약점 비공개 신고",
   "report.policyLink": "SECURITY.md 읽기",
-  "report.securityGated": "저장소 공개와 함께 비공개 보안 신고를 받습니다. 공개 버그 신고로 대신하지 마세요."
+  "report.securityGated": "저장소 공개와 함께 비공개 보안 신고를 받습니다. 공개 버그 신고로 대신하지 마세요.",
+  "download.macRequirements": "Apple Silicon Mac(M1 이상)과 macOS 13 Ventura 이상이 필요합니다. Intel Mac은 지원하지 않습니다.",
+  "download.macInstallers": "DMG를 열고 Paintwarden을 응용 프로그램 폴더로 드래그하세요. ZIP도 제공됩니다.",
+  "download.windowsRequirements": "Windows 10 이상(64비트)이 필요합니다.",
+  "download.windowsInstallers": "클릭 한 번으로 사용자 계정에 설치됩니다. 관리자 권한은 필요하지 않습니다.",
+  "download.linuxRequirements": "Linux: 아직 데스크톱 다운로드는 제공되지 않습니다. 대신 셀프 호스팅 웹 버전(Docker)을 사용하세요."
 }

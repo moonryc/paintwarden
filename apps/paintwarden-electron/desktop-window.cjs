@@ -7,10 +7,12 @@ function windowOptions(platform, resources) {
   );
   return {
     backgroundColor: colors.canvas,
-    titleBarStyle: "hidden",
+    // hiddenInset keeps native traffic lights over the transparent title area;
+    // the renderer supplies the same opaque canvas as the rest of the app.
+    titleBarStyle: platform === "darwin" ? "hiddenInset" : "hidden",
     ...(platform === "darwin"
-      ? { trafficLightPosition: { x: 7, y: 7 }, vibrancy: undefined }
-      : { titleBarOverlay: { color: colors.surface, symbolColor: colors.inkSoft, height: 28 } }),
+      ? { trafficLightPosition: { x: 12, y: 12 }, vibrancy: undefined }
+      : { titleBarOverlay: { color: colors.canvas, symbolColor: colors.inkSoft, height: 28 } }),
   };
 }
 

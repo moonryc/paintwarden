@@ -99,8 +99,6 @@
   "docs.needTheInstallationSteps": "¿Necesitas los pasos de instalación?",
   "docs.pickTheDesktopAppOrASelfHostedVault": "Elige la aplicación de escritorio o un almacén en tu propio servidor.",
   "docs.goToDownloads": "Ir a descargas",
-  "download.builtForAppleSiliconMacs": "Diseñado para Mac con chip de Apple.",
-  "download.installABuildMadeForWindowsOnAWindowsMachine": "Instala una compilación para Windows en un equipo con Windows.",
   "download.terminal": "Terminal",
   "download.copied": "Copiado",
   "download.copyCommands": "Copiar comandos",
@@ -359,5 +357,10 @@
   "report.security": "No publiques vulnerabilidades de seguridad o privacidad en incidencias públicas. Sigue SECURITY.md y usa GitHub Security → Report a vulnerability. Si los informes privados no están disponibles, espera en lugar de publicar los detalles.",
   "report.securityLink": "Informar de una vulnerabilidad en privado",
   "report.policyLink": "Leer SECURITY.md",
-  "report.securityGated": "Los informes privados de seguridad se habilitarán cuando el repositorio sea público. No los sustituyas por un informe de error público."
+  "report.securityGated": "Los informes privados de seguridad se habilitarán cuando el repositorio sea público. No los sustituyas por un informe de error público.",
+  "download.macRequirements": "Requiere macOS 13 Ventura o posterior en un Mac con chip de Apple (M1 o posterior). Los Mac con Intel no son compatibles.",
+  "download.macInstallers": "Abre el DMG y arrastra Paintwarden a Aplicaciones. También hay un ZIP disponible.",
+  "download.windowsRequirements": "Requiere Windows 10 o posterior (64 bits).",
+  "download.windowsInstallers": "Instalador de un clic para tu cuenta de usuario; no requiere permisos de administrador.",
+  "download.linuxRequirements": "Linux: aún no hay una descarga de escritorio. Usa la versión web autoalojada (Docker)."
 }
