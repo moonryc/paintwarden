@@ -170,7 +170,13 @@ function observeStream() {
                   .find((line) => line.startsWith("data:"))
                   ?.slice(5)
                   .trim();
-                if (data) window.__browserE2E.events.push(JSON.parse(data));
+                if (data) {
+                  const event = JSON.parse(data);
+                  // Existing flow assertions inspect invalidations, not transport
+                  // envelopes. The browser now receives the combined live root.
+                  if (event.data?.vaultLive) event.data.vaultChanges = event.data.vaultLive.changes;
+                  window.__browserE2E.events.push(event);
+                }
               }
             }
           }
