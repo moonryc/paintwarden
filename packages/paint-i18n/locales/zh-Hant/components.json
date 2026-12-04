@@ -502,5 +502,14 @@
   "scanPinNumber": "取樣點 {{number}} → 顏料",
   "searchResultCount": "找到 {{count}} 個結果。",
   "searchResults": "搜尋結果",
-  "usedInProjects_other": "用於 {{count, number}} 個專案"
+  "usedInProjects_other": "用於 {{count, number}} 個專案",
+  "textShareFallbackInstructions": "你的瀏覽器無法在此處自動複製。請選取文字並複製，或將其下載為檔案。",
+  "textShareSelectText": "選取文字",
+  "textShareDownload": "下載清單",
+  "textShareShoppingListTitle": "分享購物清單",
+  "textShareAddressTitle": "複製位址",
+  "textShareCommandTitle": "複製指令",
+  "textShareAddressInstructions": "請選取位址並複製。",
+  "textShareCommandInstructions": "請選取指令並複製。",
+  "textShareSelectedHint": "已選取。按 ⌘C / Ctrl+C，或在手機上長按並選擇「複製」。"
 }

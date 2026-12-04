@@ -502,5 +502,14 @@
   "scanPinNumber": "핀 {{number}} → 도료",
   "searchResultCount": "검색 결과 {{count}}개.",
   "searchResults": "검색 결과",
-  "usedInProjects_other": "프로젝트 {{count, number}}개에서 사용"
+  "usedInProjects_other": "프로젝트 {{count, number}}개에서 사용",
+  "textShareFallbackInstructions": "여기서는 브라우저가 자동으로 복사할 수 없습니다. 텍스트를 선택하여 복사하거나 파일로 다운로드하세요.",
+  "textShareSelectText": "텍스트 선택",
+  "textShareDownload": "목록 다운로드",
+  "textShareShoppingListTitle": "쇼핑 목록 공유",
+  "textShareAddressTitle": "주소 복사",
+  "textShareCommandTitle": "명령어 복사",
+  "textShareAddressInstructions": "주소를 선택하여 복사하세요.",
+  "textShareCommandInstructions": "명령어를 선택하여 복사하세요.",
+  "textShareSelectedHint": "선택됨. ⌘C / Ctrl+C를 누르거나 휴대폰에서 길게 누른 후 복사를 선택하세요."
 }

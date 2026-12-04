@@ -379,3 +379,41 @@ export const LongNamesGroupedIssuesAndProjectsNoOverflow: Story = {
     await userEvent.keyboard("{Escape}");
   },
 };
+
+export const ShareListWithoutBrowserApis: Story = {
+  play: async ({ canvasElement }) => {
+    const clipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+    const share = Object.getOwnPropertyDescriptor(navigator, "share");
+    const execCommand = Object.getOwnPropertyDescriptor(document, "execCommand");
+    Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined });
+    Object.defineProperty(navigator, "share", { configurable: true, value: undefined });
+    Object.defineProperty(document, "execCommand", { configurable: true, value: () => false });
+    try {
+      const button = await within(canvasElement).findByRole("button", { name: "Share list" });
+      await waitFor(() => expect(button).toBeEnabled());
+      await userEvent.click(button);
+      const dialog = await within(document.body).findByRole("dialog", { name: "Share shopping list" });
+      const controls = within(dialog);
+      const download = controls.getByRole("link", { name: "Download list" });
+      const exported = decodeURIComponent(download.getAttribute("href")!.split(",")[1]);
+      await expect(exported).toContain(catalog[0].name);
+      await expect(exported).toContain(finalPaint.name);
+      await userEvent.click(controls.getByRole("button", { name: "Select text" }));
+      await expect(window.getSelection()?.toString()).toBe(exported);
+      await waitFor(() =>
+        expect(
+          controls.getByText("Selected. Press ⌘C / Ctrl+C, or long-press and choose Copy on a phone."),
+        ).toBeVisible(),
+      );
+      await expect(dialog.scrollWidth).toBeLessThanOrEqual(dialog.clientWidth);
+      await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+    } finally {
+      if (clipboard) Object.defineProperty(navigator, "clipboard", clipboard);
+      else Reflect.deleteProperty(navigator, "clipboard");
+      if (share) Object.defineProperty(navigator, "share", share);
+      else Reflect.deleteProperty(navigator, "share");
+      if (execCommand) Object.defineProperty(document, "execCommand", execCommand);
+      else Reflect.deleteProperty(document, "execCommand");
+    }
+  },
+};

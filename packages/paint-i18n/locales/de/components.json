@@ -523,5 +523,14 @@
   "searchResultCount": "{{count}} Ergebnisse verfügbar.",
   "searchResults": "Suchergebnisse",
   "usedInProjects_one": "In {{count, number}} Projekt verwendet",
-  "usedInProjects_other": "In {{count, number}} Projekten verwendet"
+  "usedInProjects_other": "In {{count, number}} Projekten verwendet",
+  "textShareFallbackInstructions": "Dein Browser kann dies hier nicht automatisch kopieren. Wähle den Text aus und kopiere ihn oder lade ihn als Datei herunter.",
+  "textShareSelectText": "Text auswählen",
+  "textShareDownload": "Liste herunterladen",
+  "textShareShoppingListTitle": "Einkaufsliste teilen",
+  "textShareAddressTitle": "Adresse kopieren",
+  "textShareCommandTitle": "Befehl kopieren",
+  "textShareAddressInstructions": "Wähle die Adresse aus und kopiere sie.",
+  "textShareCommandInstructions": "Wähle den Befehl aus und kopiere ihn.",
+  "textShareSelectedHint": "Ausgewählt. Drücke ⌘C / Strg+C oder drücke auf dem Handy lange und wähle „Kopieren“."
 }

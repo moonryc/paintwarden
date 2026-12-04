@@ -565,5 +565,14 @@
   "usedInProjects_one": "Используется в {{count, number}} проекте",
   "usedInProjects_few": "Используется в {{count, number}} проектах",
   "usedInProjects_many": "Используется в {{count, number}} проектах",
-  "usedInProjects_other": "Используется в {{count, number}} проекта"
+  "usedInProjects_other": "Используется в {{count, number}} проекта",
+  "textShareFallbackInstructions": "Ваш браузер не может скопировать это автоматически здесь. Выделите текст и скопируйте его или скачайте как файл.",
+  "textShareSelectText": "Выделить текст",
+  "textShareDownload": "Скачать список",
+  "textShareShoppingListTitle": "Поделиться списком покупок",
+  "textShareAddressTitle": "Скопировать адрес",
+  "textShareCommandTitle": "Скопировать команду",
+  "textShareAddressInstructions": "Выделите адрес и скопируйте его.",
+  "textShareCommandInstructions": "Выделите команду и скопируйте её.",
+  "textShareSelectedHint": "Выделено. Нажмите ⌘C / Ctrl+C или на телефоне нажмите и удерживайте, затем выберите «Копировать»."
 }

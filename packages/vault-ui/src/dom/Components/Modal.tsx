@@ -49,6 +49,7 @@ export function Modal({
   fillBody = false,
   loading = false,
   bodyHeight,
+  compactOnPhone = false,
 }: {
   title: string;
   subtitle: string;
@@ -62,6 +63,8 @@ export function Modal({
   loading?: boolean;
   /** Stable data-drawer viewport: changes scroll inside it, never recenter the shell. */
   bodyHeight?: string;
+  /** Short copy-only prompts do not need a full-height phone form. */
+  compactOnPhone?: boolean;
 }) {
   const bodyLayout = fillBody ? ({ display: "flex", flexDirection: "column" } as const) : {};
   const phone = useMediaQuery((theme: Theme) => theme.breakpoints.down("sm"), { noSsr: true });
@@ -97,7 +100,7 @@ export function Modal({
     return (
       <Dialog
         open
-        fullScreen
+        fullScreen={!compactOnPhone}
         transitionDuration={transitionDuration}
         disableAutoFocus={slot?.instant}
         // Phone forms ignore backdrop taps, but retain keyboard dismissal.
@@ -109,9 +112,10 @@ export function Modal({
           paper: {
             sx: {
               boxSizing: "border-box",
-              height: "100dvh",
-              maxHeight: "100dvh",
-              borderRadius: "0",
+              height: compactOnPhone ? "auto" : "100dvh",
+              maxHeight: compactOnPhone ? "calc(100dvh - 32px)" : "100dvh",
+              ...(compactOnPhone ? { m: 2, width: "calc(100% - 32px)" } : {}),
+              borderRadius: compactOnPhone ? "16px" : "0",
               bgcolor: "var(--surface)",
               ...paperLayout,
             },

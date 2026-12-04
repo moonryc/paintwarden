@@ -502,5 +502,14 @@
   "scanPinNumber": "ピン {{number}} → 塗料",
   "searchResultCount": "検索結果：{{count}}件。",
   "searchResults": "検索結果",
-  "usedInProjects_other": "{{count, number}}件のプロジェクトで使用"
+  "usedInProjects_other": "{{count, number}}件のプロジェクトで使用",
+  "textShareFallbackInstructions": "ここではブラウザーで自動コピーできません。テキストを選択してコピーするか、ファイルとしてダウンロードしてください。",
+  "textShareSelectText": "テキストを選択",
+  "textShareDownload": "リストをダウンロード",
+  "textShareShoppingListTitle": "買い物リストを共有",
+  "textShareAddressTitle": "アドレスをコピー",
+  "textShareCommandTitle": "コマンドをコピー",
+  "textShareAddressInstructions": "アドレスを選択してコピーしてください。",
+  "textShareCommandInstructions": "コマンドを選択してコピーしてください。",
+  "textShareSelectedHint": "選択済み。⌘C / Ctrl+C を押すか、スマートフォンでは長押しして「コピー」を選んでください。"
 }

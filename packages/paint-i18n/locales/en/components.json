@@ -523,5 +523,14 @@
   "searchResultCount": "{{count}} results available.",
   "searchResults": "Search results",
   "usedInProjects_one": "Used in {{count, number}} project",
-  "usedInProjects_other": "Used in {{count, number}} projects"
+  "usedInProjects_other": "Used in {{count, number}} projects",
+  "textShareFallbackInstructions": "Your browser can’t copy this automatically here. Select the text and copy it, or download it as a file.",
+  "textShareSelectText": "Select text",
+  "textShareDownload": "Download list",
+  "textShareShoppingListTitle": "Share shopping list",
+  "textShareAddressTitle": "Copy address",
+  "textShareCommandTitle": "Copy command",
+  "textShareAddressInstructions": "Select the address and copy it.",
+  "textShareCommandInstructions": "Select the command and copy it.",
+  "textShareSelectedHint": "Selected. Press ⌘C / Ctrl+C, or long-press and choose Copy on a phone."
 }

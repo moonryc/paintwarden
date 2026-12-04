@@ -10,6 +10,7 @@ import { Modal } from "../Components/Modal";
 import { PageHeader } from "../Components/PageHeader";
 import { QueryErrorNotice } from "../Components/QueryErrorNotice";
 import { StableAutocomplete } from "../Components/StableAutocomplete";
+import { TextShareFallback } from "../Components/TextShareFallback";
 import { WishlistPaintList } from "../Components/WishlistPaintList";
 import { WishlistPaintRow } from "../Components/WishlistPaintRow";
 import { PaintStockFragmentDoc } from "../graphql/generated/graphql";
@@ -29,6 +30,7 @@ import { PaintDetailsOverlay } from "../Modals/PaintDetailsOverlay";
 import { SubstitutionDialog } from "../Modals/SubstitutionDialog";
 import { useVaultStore } from "../store/hooks";
 import type { Paint } from "../types";
+import { shareText } from "../utils/share-text";
 import { owns } from "../utils/vault-data";
 
 import { useInitialPageLoading } from "./useInitialPageLoading";
@@ -52,6 +54,7 @@ export function WishlistPage({ onBrowsePaints }: { onBrowsePaints?: () => void }
   const [fixPaint, setFixPaint] = useState<Paint | null>(null);
   const [retained, setRetained] = useState<Map<string, RetainedRow>>(new Map());
   const [sharing, setSharing] = useState(false);
+  const [shareFallback, setShareFallback] = useState<string | null>(null);
   const [retainedMembership, setRetainedMembership] = useState<Record<string, boolean>>({});
   const list = useWishlist(selectedMini?.id ?? null);
   const initialLoading = useInitialPageLoading(list.loading, Boolean(list.error));
@@ -128,11 +131,9 @@ export function WishlistPage({ onBrowsePaints }: { onBrowsePaints?: () => void }
     try {
       // The server exports the complete filtered list, never just the loaded window.
       const { title, text } = await list.exportList();
-      if (navigator.share) await navigator.share({ title, text });
-      else {
-        await navigator.clipboard.writeText(text);
-        notify(t("wishlistShoppingListCopied"));
-      }
+      const result = await shareText({ title, text });
+      if (result === "copied") notify(t("wishlistShoppingListCopied"));
+      if (result === "fallback") setShareFallback(text);
     } catch (error) {
       if ((error as Error).name !== "AbortError") notify(t("wishlistCouldnTShareTheList"), "error");
     } finally {
@@ -161,6 +162,9 @@ export function WishlistPage({ onBrowsePaints }: { onBrowsePaints?: () => void }
   const [projectsPaint, setProjectsPaint] = useState<Paint | null>(null);
   return (
     <Box sx={{ minWidth: 0, width: "100%", maxWidth: "100%", overflowWrap: "anywhere" }}>
+      {shareFallback !== null && (
+        <TextShareFallback text={shareFallback} kind="shopping-list" onClose={() => setShareFallback(null)} />
+      )}
       <PageHeader
         eyebrow={t("wishlistSupplyRun")}
         title={t("wishlistWishlist")}

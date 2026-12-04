@@ -502,5 +502,14 @@
   "scanPinNumber": "取样点 {{number}} → 颜料",
   "searchResultCount": "找到 {{count}} 个结果。",
   "searchResults": "搜索结果",
-  "usedInProjects_other": "用于 {{count, number}} 个项目"
+  "usedInProjects_other": "用于 {{count, number}} 个项目",
+  "textShareFallbackInstructions": "你的浏览器无法在此处自动复制。请选择文本并复制，或将其下载为文件。",
+  "textShareSelectText": "选择文本",
+  "textShareDownload": "下载清单",
+  "textShareShoppingListTitle": "分享购物清单",
+  "textShareAddressTitle": "复制地址",
+  "textShareCommandTitle": "复制命令",
+  "textShareAddressInstructions": "请选择地址并复制。",
+  "textShareCommandInstructions": "请选择命令并复制。",
+  "textShareSelectedHint": "已选择。按 ⌘C / Ctrl+C，或在手机上长按并选择“复制”。"
 }

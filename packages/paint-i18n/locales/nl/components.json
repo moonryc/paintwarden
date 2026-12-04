@@ -523,5 +523,14 @@
   "searchResultCount": "{{count}} resultaten beschikbaar.",
   "searchResults": "Zoekresultaten",
   "usedInProjects_one": "Gebruikt in {{count, number}} project",
-  "usedInProjects_other": "Gebruikt in {{count, number}} projecten"
+  "usedInProjects_other": "Gebruikt in {{count, number}} projecten",
+  "textShareFallbackInstructions": "Je browser kan dit hier niet automatisch kopiëren. Selecteer de tekst en kopieer deze, of download deze als bestand.",
+  "textShareSelectText": "Tekst selecteren",
+  "textShareDownload": "Lijst downloaden",
+  "textShareShoppingListTitle": "Boodschappenlijst delen",
+  "textShareAddressTitle": "Adres kopiëren",
+  "textShareCommandTitle": "Opdracht kopiëren",
+  "textShareAddressInstructions": "Selecteer het adres en kopieer het.",
+  "textShareCommandInstructions": "Selecteer de opdracht en kopieer deze.",
+  "textShareSelectedHint": "Geselecteerd. Druk op ⌘C / Ctrl+C, of houd op je telefoon ingedrukt en kies Kopiëren."
 }

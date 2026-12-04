@@ -161,6 +161,8 @@ export const ClipboardUnavailable: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("img")).toBeVisible();
     const clipboard = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+    const execCommand = Object.getOwnPropertyDescriptor(document, "execCommand");
+    Object.defineProperty(document, "execCommand", { configurable: true, value: () => false });
     Object.defineProperty(navigator, "clipboard", {
       configurable: true,
       value: {
@@ -174,7 +176,12 @@ export const ClipboardUnavailable: Story = {
       await expect(
         await canvas.findByText("Could not copy. Select the address or command and copy it manually."),
       ).toBeVisible();
+      const dialog = await within(document.body).findByRole("dialog", { name: "Copy address" });
+      await waitFor(() => expect(within(dialog).getByText(on.addresses[0], { exact: true })).toBeVisible());
+      await expect(within(dialog).queryByRole("link", { name: "Download list" })).toBeNull();
     } finally {
+      if (execCommand) Object.defineProperty(document, "execCommand", execCommand);
+      else Reflect.deleteProperty(document, "execCommand");
       if (clipboard) Object.defineProperty(navigator, "clipboard", clipboard);
       else Reflect.deleteProperty(navigator, "clipboard");
     }

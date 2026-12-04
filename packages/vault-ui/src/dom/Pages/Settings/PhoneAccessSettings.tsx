@@ -15,7 +15,9 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { usePageLoading } from "../../Components/PageLoadingStatus";
+import { TextShareFallback } from "../../Components/TextShareFallback";
 import type { PhoneAccessState } from "../../types";
+import { shareText } from "../../utils/share-text";
 
 import { SettingsRow } from "./SettingsSection";
 
@@ -29,6 +31,9 @@ export function PhoneAccessSettings() {
   const [selected, setSelected] = useState("");
   const [qr, setQr] = useState("");
   const [qrFailed, setQrFailed] = useState(false);
+  const [shareFallback, setShareFallback] = useState<{ text: string; kind: "address" | "command" } | null>(
+    null,
+  );
   const [copyStatus, setCopyStatus] = useState<"" | "copied" | "failed">("");
   const address = state?.enabled
     ? state.addresses.includes(selected)
@@ -96,13 +101,10 @@ export function PhoneAccessSettings() {
     }
   }
 
-  async function copy(value: string) {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("failed");
-    }
+  async function copy(value: string, kind: "address" | "command" = "address") {
+    const result = await shareText({ title: t("phoneAccess.title"), text: value }, false);
+    setCopyStatus(result === "copied" ? "copied" : "failed");
+    if (result === "fallback") setShareFallback({ text: value, kind });
   }
 
   usePageLoading(Boolean(bridge && state?.available !== false && (busy || (address && !qr && !qrFailed))));
@@ -122,6 +124,9 @@ export function PhoneAccessSettings() {
         />
       }
     >
+      {shareFallback !== null && (
+        <TextShareFallback {...shareFallback} onClose={() => setShareFallback(null)} />
+      )}
       <Stack
         spacing={2}
         aria-busy={busy || Boolean(address && !qr && !qrFailed)}
@@ -251,7 +256,7 @@ export function PhoneAccessSettings() {
               >
                 {command}
               </Box>
-              <Button size="small" sx={{ mt: 1 }} onClick={() => void copy(command)}>
+              <Button size="small" sx={{ mt: 1 }} onClick={() => void copy(command, "command")}>
                 {t("phoneAccess.copyCommand")}
               </Button>
             </Box>

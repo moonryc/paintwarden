@@ -565,5 +565,14 @@
   "usedInProjects_one": "Używana w {{count, number}} projekcie",
   "usedInProjects_few": "Używana w {{count, number}} projektach",
   "usedInProjects_many": "Używana w {{count, number}} projektach",
-  "usedInProjects_other": "Używana w {{count, number}} projektu"
+  "usedInProjects_other": "Używana w {{count, number}} projektu",
+  "textShareFallbackInstructions": "Twoja przeglądarka nie może tutaj skopiować tego automatycznie. Zaznacz tekst i skopiuj go lub pobierz jako plik.",
+  "textShareSelectText": "Zaznacz tekst",
+  "textShareDownload": "Pobierz listę",
+  "textShareShoppingListTitle": "Udostępnij listę zakupów",
+  "textShareAddressTitle": "Kopiuj adres",
+  "textShareCommandTitle": "Kopiuj polecenie",
+  "textShareAddressInstructions": "Zaznacz adres i skopiuj go.",
+  "textShareCommandInstructions": "Zaznacz polecenie i skopiuj je.",
+  "textShareSelectedHint": "Zaznaczono. Naciśnij ⌘C / Ctrl+C lub na telefonie przytrzymaj i wybierz Kopiuj."
 }

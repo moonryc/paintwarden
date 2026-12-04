@@ -544,5 +544,14 @@
   "searchResults": "Risultati di ricerca",
   "usedInProjects_one": "Usato in {{count, number}} progetto",
   "usedInProjects_many": "Usato in {{count, number}} progetti",
-  "usedInProjects_other": "Usato in {{count, number}} progetti"
+  "usedInProjects_other": "Usato in {{count, number}} progetti",
+  "textShareFallbackInstructions": "Il browser non può copiare automaticamente questo contenuto qui. Seleziona il testo e copialo oppure scaricalo come file.",
+  "textShareSelectText": "Seleziona testo",
+  "textShareDownload": "Scarica lista",
+  "textShareShoppingListTitle": "Condividi lista della spesa",
+  "textShareAddressTitle": "Copia indirizzo",
+  "textShareCommandTitle": "Copia comando",
+  "textShareAddressInstructions": "Seleziona l’indirizzo e copialo.",
+  "textShareCommandInstructions": "Seleziona il comando e copialo.",
+  "textShareSelectedHint": "Selezionato. Premi ⌘C / Ctrl+C oppure, sul telefono, tieni premuto e scegli Copia."
 }
