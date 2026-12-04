@@ -366,7 +366,7 @@ export const LiveUpdatesDisconnected: Story = {
   },
 };
 
-let denyReconciliation = true;
+let denyReconciliation = false;
 const deniedReconciliation = fn((name: string) =>
   name === "VaultInvalidation" && denyReconciliation
     ? Response.json(
@@ -379,8 +379,9 @@ export const AccessDenialUnmountsPrivateWindows: Story = {
   decorators: [mockApi({}, { query: deniedReconciliation, disconnectStream: true })],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    denyReconciliation = true;
+    denyReconciliation = false;
     await canvas.findByRole("heading", { level: 2, name: /Workbench/ });
+    denyReconciliation = true;
     window.dispatchEvent(new Event("focus"));
     const warning = await canvas.findByRole("alert");
     await expect(warning).toHaveTextContent("Vault access expired. Sign in again.");

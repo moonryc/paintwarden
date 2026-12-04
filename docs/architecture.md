@@ -35,6 +35,17 @@ those keys into affected query families and a decimal-string `{epoch, seq}` curs
 Reconnect catches up from retained log state; restart, retention gaps or invalid
 cursors reset the client scope. Source bookkeeping has its own invalidation key.
 
+The web client multiplexes invalidations and plugin-install progress through one
+`vaultLive` POST SSE per vault/auth scope. Same-origin tabs share it using a Web
+Locks leader and BroadcastChannel; plain-HTTP LAN origins (without Web Locks) use
+a SharedWorker that owns the fetch. Unsupported browsers and Electron fall back
+to one multiplexed stream per tab/window. A joining or resumed follower reconciles
+its own durable cursor over ordinary HTTP while buffering live events; replaying
+only the leader's last delta would lose invalidations. Leader closure transfers
+the lock, while closing a SharedWorker's creating tab does not stop other tabs'
+stream. Neither transport replays mutations. Old subscription roots remain
+available for compatibility with existing clients.
+
 Each mounted hook reads bounded pages privately with `no-cache`, validates the
 invalidation ticket/generation/revision, then publishes a complete loaded window
 atomically. Invalidations mark projections dirty without evicting accepted roots;

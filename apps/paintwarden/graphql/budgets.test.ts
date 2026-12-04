@@ -357,6 +357,24 @@ test("library cursor length allows 8192 characters but not 8193", () => {
   );
 });
 
+test("combined stream document and revision cursor retain the same budget constraints", () => {
+  const query = readFileSync(
+    new URL("../../../packages/vault-ui/src/dom/graphql/live.graphql", import.meta.url),
+    "utf8",
+  );
+  assert.doesNotThrow(() => check(query, { epoch: "", since: "0" }, schema, true));
+  assert.doesNotThrow(() =>
+    check(query, { epoch: "e".repeat(128), since: "9007199254740991" }, schema, true),
+  );
+  budgetError(
+    () => check(query, { epoch: "e".repeat(129), since: "0" }, schema, true),
+    /Invalid revision cursor/,
+  );
+  for (const since of ["-1", "01", "1.5", "9007199254740992", 0, null])
+    assert.throws(() => check(query, { epoch: "e", since }, schema, true), /Variable/);
+  assert.throws(() => check(query, { epoch: "e", since: "0" }), /accepts queries only/);
+});
+
 test("stream revision cursors enforce epoch length and canonical safe decimal sequence", () => {
   for (const variables of [
     { epoch: "e", since: "0" },

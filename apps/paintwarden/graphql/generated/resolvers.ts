@@ -1097,9 +1097,16 @@ export type Subscription = {
   pluginInstallProgress?: Maybe<PluginInstallJob>;
   /** Resume family invalidations using the last received epoch/seq. */
   vaultChanges: VaultInvalidation;
+  /** Resume durable family invalidations and receive the current install snapshot on one stream. */
+  vaultLive: VaultLive;
 };
 
 export type SubscriptionVaultChangesArgs = {
+  epoch: Scalars["String"]["input"];
+  since: Scalars["Sequence"]["input"];
+};
+
+export type SubscriptionVaultLiveArgs = {
   epoch: Scalars["String"]["input"];
   since: Scalars["Sequence"]["input"];
 };
@@ -1276,6 +1283,13 @@ export type VaultInvalidation = {
   /** Epoch/pruning/overflow/source reset: discard the previous revision baseline. */
   reset: Scalars["Boolean"]["output"];
   seq: Scalars["Sequence"]["output"];
+};
+
+export type VaultLive = {
+  __typename?: "VaultLive";
+  /** Null for install-only updates; otherwise advance the durable invalidation cursor. */
+  changes?: Maybe<VaultInvalidation>;
+  pluginInstallProgress?: Maybe<PluginInstallJob>;
 };
 
 export type VaultRevision = {
@@ -1576,6 +1590,7 @@ export type ResolversTypes = {
   TemplatesView: ResolverTypeWrapper<TemplatesView>;
   VaultFamily: VaultFamily;
   VaultInvalidation: ResolverTypeWrapper<VaultInvalidation>;
+  VaultLive: ResolverTypeWrapper<VaultLive>;
   VaultRevision: ResolverTypeWrapper<VaultRevision>;
   WishlistConnection: ResolverTypeWrapper<WishlistConnection>;
   WishlistCounts: ResolverTypeWrapper<WishlistCounts>;
@@ -1702,6 +1717,7 @@ export type ResolversParentTypes = {
   TemplateSummary: TemplateSummary;
   TemplatesView: TemplatesView;
   VaultInvalidation: VaultInvalidation;
+  VaultLive: VaultLive;
   VaultRevision: VaultRevision;
   WishlistConnection: WishlistConnection;
   WishlistCounts: WishlistCounts;
@@ -2820,6 +2836,13 @@ export type SubscriptionResolvers<
     ContextType,
     RequireFields<SubscriptionVaultChangesArgs, "epoch" | "since">
   >;
+  vaultLive?: SubscriptionResolver<
+    ResolversTypes["VaultLive"],
+    "vaultLive",
+    ParentType,
+    ContextType,
+    RequireFields<SubscriptionVaultLiveArgs, "epoch" | "since">
+  >;
 };
 
 export type SubstitutionResolvers<
@@ -2998,6 +3021,14 @@ export type VaultInvalidationResolvers<
   families?: Resolver<Array<ResolversTypes["VaultFamily"]>, ParentType, ContextType>;
   reset?: Resolver<ResolversTypes["Boolean"], ParentType, ContextType>;
   seq?: Resolver<ResolversTypes["Sequence"], ParentType, ContextType>;
+};
+
+export type VaultLiveResolvers<
+  ContextType = GraphQLContext,
+  ParentType extends ResolversParentTypes["VaultLive"] = ResolversParentTypes["VaultLive"],
+> = {
+  changes?: Resolver<Maybe<ResolversTypes["VaultInvalidation"]>, ParentType, ContextType>;
+  pluginInstallProgress?: Resolver<Maybe<ResolversTypes["PluginInstallJob"]>, ParentType, ContextType>;
 };
 
 export type VaultRevisionResolvers<
@@ -3192,6 +3223,7 @@ export type Resolvers<ContextType = GraphQLContext> = {
   TemplateSummary?: TemplateSummaryResolvers<ContextType>;
   TemplatesView?: TemplatesViewResolvers<ContextType>;
   VaultInvalidation?: VaultInvalidationResolvers<ContextType>;
+  VaultLive?: VaultLiveResolvers<ContextType>;
   VaultRevision?: VaultRevisionResolvers<ContextType>;
   WishlistConnection?: WishlistConnectionResolvers<ContextType>;
   WishlistCounts?: WishlistCountsResolvers<ContextType>;

@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "Das Speichern der Miniatur hat kein Ergebnis zurückgegeben",
   "miniatureCreatedButItsImageCouldNotBeSaved": "Die Miniatur wurde erstellt, aber ihr Bild konnte nicht gespeichert werden. Öffne „Bearbeiten“ erneut, um das Bild noch einmal zu speichern.",
   "miniatureActionsRequireTheGraphqlProvider": "Miniaturen-Aktionen benötigen den GraphQL-Provider",
-  "graphqlStreamFailed": "GraphQL-Datenstrom fehlgeschlagen ({{value1}})",
   "schemesResponseWasEmpty": "Die Antwort zu den Farbschemata war leer",
   "schemesReturnedAnInvalidPageCursor": "Die Farbschemata haben einen ungültigen Seitencursor zurückgegeben",
   "schemesChangedWhileRefreshingTryAgain": "Die Farbschemata wurden während der Aktualisierung geändert. Versuch es erneut.",

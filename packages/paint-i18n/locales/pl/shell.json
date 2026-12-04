@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "Zapis figurki nie zwrócił wyniku",
   "miniatureCreatedButItsImageCouldNotBeSaved": "Utworzono figurkę, ale nie udało się zapisać jej obrazu. Otwórz ponownie edycję, aby spróbować zapisać obraz.",
   "miniatureActionsRequireTheGraphqlProvider": "Działania na figurkach wymagają dostawcy GraphQL",
-  "graphqlStreamFailed": "Strumień GraphQL nie powiódł się ({{value1}})",
   "schemesResponseWasEmpty": "Schematy zwróciły pustą odpowiedź",
   "schemesReturnedAnInvalidPageCursor": "Schematy zwróciły nieprawidłowy kursor strony",
   "schemesChangedWhileRefreshingTryAgain": "Schematy zmieniły się podczas odświeżania. Spróbuj ponownie.",

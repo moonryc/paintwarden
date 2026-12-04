@@ -394,7 +394,7 @@ function vaultChangesStream(signal?: AbortSignal | null, disconnect = false) {
     start(controller) {
       controller.enqueue(
         new TextEncoder().encode(
-          'event: next\ndata: {"data":{"vaultChanges":{"epoch":"story","seq":"0","reset":false,"families":[]}}}\n\n',
+          'event: next\ndata: {"data":{"vaultLive":{"changes":{"epoch":"story","seq":"0","reset":false,"families":[]},"pluginInstallProgress":null}}}\n\n',
         ),
       );
       if (disconnect) {

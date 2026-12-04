@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "L’enregistrement de la figurine n’a renvoyé aucun résultat",
   "miniatureCreatedButItsImageCouldNotBeSaved": "La figurine a été créée, mais son image n’a pas pu être enregistrée. Rouvrez l’édition pour réessayer d’ajouter l’image.",
   "miniatureActionsRequireTheGraphqlProvider": "Les actions sur les figurines nécessitent le fournisseur GraphQL",
-  "graphqlStreamFailed": "Échec du flux GraphQL ({{value1}})",
   "schemesResponseWasEmpty": "Les schémas de couleurs ont renvoyé une réponse vide",
   "schemesReturnedAnInvalidPageCursor": "Les schémas de couleurs ont renvoyé un curseur de page non valide",
   "schemesChangedWhileRefreshingTryAgain": "Les schémas de couleurs ont changé pendant l’actualisation. Réessayez.",

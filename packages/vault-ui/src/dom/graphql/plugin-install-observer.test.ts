@@ -210,7 +210,7 @@ void test("distinct Apollo scopes cannot deliver an old account's late stream in
 });
 
 void test(
-  "real HTTP and generic SSE carry job stages across retry without vault revision variables",
+  "combined SSE carries job stages and the durable cursor across retry",
   { timeout: 5000 },
   async (t) => {
     const first = deferred<void>();
@@ -233,9 +233,13 @@ void test(
         requests.push({ ...request, auth: new Headers(init?.headers).get("authorization") });
         assert.equal(init?.method, "POST");
         assert.equal(init?.credentials, "same-origin");
-        assert.deepEqual(request.variables, {}, "job streams must not acquire epoch/since on reconnect");
+        assert.deepEqual(
+          request.variables,
+          connections === 0 ? { epoch: "", since: "0" } : { epoch: "vault", since: "12" },
+          "combined stream resumes from the last durable invalidation",
+        );
         assert.equal(url, "/api/graphql/stream");
-        assert.equal(request.operationName, "PluginInstallProgress");
+        assert.equal(request.operationName, "VaultLive");
         connections += 1;
         const connection = connections;
         const stream = new ReadableStream<Uint8Array>({
@@ -243,7 +247,7 @@ void test(
             controller = current;
             current.enqueue(
               encoder.encode(
-                `event: next\ndata: ${JSON.stringify({ data: { pluginInstallProgress: job(connection === 1 ? "READING" : "SUCCEEDED") } })}\n\n`,
+                `event: next\ndata: ${JSON.stringify({ data: { vaultLive: { changes: { epoch: "vault", seq: connection === 1 ? "12" : "13", reset: false, families: [] }, pluginInstallProgress: job(connection === 1 ? "READING" : "SUCCEEDED") } } })}\n\n`,
               ),
             );
             init?.signal?.addEventListener(
@@ -285,12 +289,11 @@ void test(
     assert.equal(connections, 2);
     assert.equal(disconnects, 0, "a recovered transport failure must not disconnect the observer");
     assert.deepEqual(
-      requests
-        .filter((request) => request.operationName === "PluginInstallProgress")
-        .map((request) => request.auth),
+      requests.filter((request) => request.operationName === "VaultLive").map((request) => request.auth),
       ["first-account", "refreshed-account-token"],
     );
     observation.dispose();
+    scope.dispose();
     await aborted.promise;
     assert.deepEqual(scope.client.cache.extract(), {});
   },

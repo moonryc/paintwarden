@@ -48,6 +48,7 @@ import { readOwnedPaintOptions, readPaintRanking } from "./paint-tools.ts";
 import { acquireOperation } from "./rate-limit.ts";
 import { readSchemes, readSchemePaintOptions, schemeMutations } from "./schemes.ts";
 import { subscribePluginInstall } from "./install-jobs";
+import { subscribeLive } from "./live.ts";
 import { Sequence } from "./sequence.ts";
 import { readSources, readSourceVersions, readSourceRemoval, readSourceShareable } from "./sources.ts";
 import { templateQueries, templateMutations, templateViewResolvers } from "./templates.ts";
@@ -161,6 +162,7 @@ const resolvers: Resolvers<GraphQLContext> = {
     },
   },
   Subscription: {
+    vaultLive: { subscribe: (_root, args, context) => subscribeLive(context.request, args) },
     pluginInstallProgress: { subscribe: (_root, _args, context) => subscribePluginInstall(context.request) },
     vaultChanges: { subscribe: (_root, args, context) => subscribeChanges(context.request, args) },
   },

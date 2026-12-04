@@ -3,14 +3,13 @@ import { CombinedGraphQLErrors, ServerError } from "@apollo/client/errors";
 import { SetContextLink } from "@apollo/client/link/context";
 import { ErrorLink } from "@apollo/client/link/error";
 import { getMainDefinition } from "@apollo/client/utilities";
-import { i18n, translateServerError } from "@paintwarden/i18n/runtime";
-import { print } from "graphql";
-import { createClient } from "graphql-sse";
+import { translateServerError } from "@paintwarden/i18n/runtime";
 import { Observable, catchError, map, throwError } from "rxjs";
 
 import { createVaultCache } from "./cache";
+import { createVaultSSELink } from "./live-link";
+export { createVaultSSELink } from "./live-link";
 
-type Revision = { epoch: string; seq: string };
 export type VaultGraphQLError = { message: string; accessDenied: boolean; connectionLost?: boolean };
 type Options = {
   authHeaders: () => Record<string, string>;
@@ -44,89 +43,6 @@ export function isVaultConnectionLost(error: unknown): boolean {
       /failed to fetch|fetch failed|network ?error|network request failed|ECONNREFUSED|ECONNRESET/i.test(
         error.message,
       ))
-  );
-}
-
-function revisionFromResult(data: unknown): Revision | null {
-  if (!data || typeof data !== "object" || !("vaultChanges" in data)) return null;
-  const event = data.vaultChanges;
-  if (!event || typeof event !== "object" || !("epoch" in event) || !("seq" in event)) return null;
-  return typeof event.epoch === "string" &&
-    typeof event.seq === "string" &&
-    /^(0|[1-9][0-9]*)$/.test(event.seq)
-    ? { epoch: event.epoch, seq: event.seq }
-    : null;
-}
-
-// One POST stream per subscription. graphql-sse retries the request; rebuild its variables
-// from the last delivered event, not the original query revision, to catch up without gaps.
-export function createVaultSSELink(options: Options) {
-  return new ApolloLink(
-    (operation) =>
-      new Observable((observer) => {
-        let cursor = { epoch: operation.variables.epoch as string, seq: operation.variables.since as string };
-        const request = {
-          query: print(operation.query),
-          operationName: operation.operationName,
-          variables: operation.variables,
-        };
-        const stream = createClient({
-          url: "/api/graphql/stream",
-          singleConnection: false,
-          credentials: "same-origin",
-          headers: options.authHeaders,
-          retryAttempts: 5,
-          on: {
-            connecting: (reconnecting) => {
-              if (reconnecting) options.onDisconnect?.();
-            },
-          },
-          retry: options.sseRetry,
-          fetchFn: async (input: RequestInfo | URL, init?: RequestInit) => {
-            const response = await (options.fetch ?? fetch)(input, {
-              ...init,
-              body: JSON.stringify({
-                ...request,
-                variables: { ...request.variables, epoch: cursor.epoch, since: cursor.seq },
-              }),
-            });
-            // Permanent access/validation/server bugs must not enter the network retry loop.
-            // Surface them as GraphQL errors so the shared error link handles both transports.
-            if (response.status >= 400 && ![502, 503, 504].includes(response.status)) {
-              const code =
-                response.status === 429
-                  ? "RATE_LIMITED"
-                  : response.status === 401
-                    ? "UNAUTHENTICATED"
-                    : response.status === 403 || response.status === 428
-                      ? "FORBIDDEN"
-                      : response.status >= 500
-                        ? "INTERNAL_SERVER_ERROR"
-                        : "BAD_REQUEST";
-              return new Response(
-                `event: next\ndata: ${JSON.stringify({ errors: [{ message: i18n.t("shell:graphqlStreamFailed", { value1: response.status }), extensions: { code } }] })}\n\nevent: complete\ndata: {}\n\n`,
-                {
-                  headers: { "content-type": "text/event-stream" },
-                },
-              );
-            }
-            return response;
-          },
-        });
-        const unsubscribe = stream.subscribe(request, {
-          next: (result) => {
-            const revision = revisionFromResult(result.data);
-            if (revision) cursor = revision;
-            observer.next({ data: result.data, errors: result.errors });
-          },
-          error: (error: unknown) => observer.error(error),
-          complete: () => observer.complete(),
-        });
-        return () => {
-          unsubscribe();
-          stream.dispose();
-        };
-      }),
   );
 }
 
@@ -179,12 +95,13 @@ export function createVaultGraphQLClient(options: Options) {
     });
   });
   const auth = new SetContextLink(() => ({ headers: options.authHeaders() }));
+  const live = createVaultSSELink(options);
   const transport = ApolloLink.split(
     ({ query }) => {
       const definition = getMainDefinition(query);
       return definition.kind === "OperationDefinition" && definition.operation === "subscription";
     },
-    createVaultSSELink(options),
+    live,
     new HttpLink({
       uri: "/api/graphql",
       credentials: "same-origin",
@@ -243,6 +160,7 @@ export function createVaultGraphQLClient(options: Options) {
   dispose = () => {
     if (disposed) return;
     disposed = true;
+    live.dispose();
     client.stop();
     for (const stop of [...active]) stop();
     client.cache.restore({});

@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "No se ha obtenido ningún resultado al guardar la miniatura",
   "miniatureCreatedButItsImageCouldNotBeSaved": "Se ha creado la miniatura, pero no se ha podido guardar su imagen. Vuelve a abrir Editar para reintentar guardar la imagen.",
   "miniatureActionsRequireTheGraphqlProvider": "Las acciones de miniaturas requieren el proveedor de GraphQL",
-  "graphqlStreamFailed": "El flujo de GraphQL ha fallado ({{value1}})",
   "schemesResponseWasEmpty": "La respuesta de esquemas estaba vacía",
   "schemesReturnedAnInvalidPageCursor": "Los esquemas han devuelto un cursor de página no válido",
   "schemesChangedWhileRefreshingTryAgain": "Los esquemas han cambiado durante la actualización. Inténtalo de nuevo.",

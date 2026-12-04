@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test, type TestContext } from "node:test";
 
+import { ApolloClient, ApolloLink, InMemoryCache } from "@apollo/client";
 import { ServerError, CombinedGraphQLErrors } from "@apollo/client/errors";
 import { i18n, translateServerError } from "@paintwarden/i18n/runtime";
 
@@ -8,11 +9,17 @@ import { createVaultStore } from "../store/vault-store";
 
 import {
   createVaultGraphQLClient,
+  createVaultSSELink,
   isVaultConnectionLost,
   isVaultRateLimited,
   type VaultGraphQLError,
 } from "./client";
-import { LibraryPageDocument, VaultChangesDocument } from "./generated/graphql";
+import {
+  LibraryPageDocument,
+  PluginInstallProgressDocument,
+  VaultChangesDocument,
+  type VaultChangesSubscription,
+} from "./generated/graphql";
 import { readLibraryWindow } from "./library-loader";
 
 function page(name = "Paint", seq = 1, hasNextPage = false) {
@@ -180,10 +187,14 @@ void test("SSE uses POST and reconnects from the last delivered cursor; disposal
             encoder.encode(
               `event: next\ndata: ${JSON.stringify({
                 data: {
-                  vaultChanges: {
-                    epoch: "vault",
-                    seq: requests.length === 1 ? "2147483648" : "2147483650",
-                    reset: false,
+                  vaultLive: {
+                    changes: {
+                      epoch: "vault",
+                      seq: requests.length === 1 ? "2147483648" : "2147483650",
+                      reset: false,
+                      families: [],
+                    },
+                    pluginInstallProgress: null,
                   },
                 },
               })}\n\n`,
@@ -215,6 +226,8 @@ void test("SSE uses POST and reconnects from the last delivered cursor; disposal
   await first.promise;
   controller.error(new Error("network disconnected"));
   await second.promise;
+  assert.equal(requests[0].operationName, "VaultLive");
+  assert.equal(requests[1].operationName, "VaultLive");
   assert.equal(requests[0].variables.since, "2147483647");
   assert.equal(requests[1].variables.since, "2147483648");
   scope.dispose();
@@ -550,3 +563,232 @@ void test("SSE genuine HTTP 500 stays an operation error, not an endlessly recon
     scope.dispose();
   }
 });
+
+function multiplexHarness(t: TestContext) {
+  const streams: {
+    controller: ReadableStreamDefaultController<Uint8Array>;
+    signal?: AbortSignal | null;
+    request: ReturnType<typeof body>;
+  }[] = [];
+  const catchups: {
+    response: ReturnType<typeof deferred<Response>>;
+    signal?: AbortSignal | null;
+    request: ReturnType<typeof body>;
+  }[] = [];
+  const link = createVaultSSELink({
+    authHeaders: () => ({ authorization: "session" }),
+    sseRetry: () => Promise.reject(new Error("retry exhausted")),
+    fetch: async (url, init) => {
+      assert.equal(new Headers(init?.headers).get("authorization"), "session");
+      assert.equal(init?.method, "POST");
+      const request = body(init);
+      if (url === "/api/graphql") {
+        assert.equal(request.operationName, "VaultInvalidation");
+        const response = deferred<Response>();
+        catchups.push({ response, signal: init?.signal, request });
+        return response.promise;
+      }
+      assert.equal(url, "/api/graphql/stream");
+      assert.equal(request.operationName, "VaultLive");
+      return new Response(
+        new ReadableStream<Uint8Array>({
+          start(controller) {
+            streams.push({ controller, signal: init?.signal, request });
+          },
+        }),
+        { headers: { "content-type": "text/event-stream" } },
+      );
+    },
+  });
+  const client = new ApolloClient({ cache: new InMemoryCache(), link });
+  t.after(() => {
+    link.dispose();
+    client.stop();
+  });
+  return {
+    link,
+    streams,
+    catchups,
+    changes(since = "0") {
+      return ApolloLink.execute(
+        link,
+        { query: VaultChangesDocument, variables: { epoch: "vault", since } },
+        { client },
+      );
+    },
+    plugins() {
+      return ApolloLink.execute(link, { query: PluginInstallProgressDocument }, { client });
+    },
+    emit(index: number, seq: string, progress: unknown = null) {
+      const data = {
+        vaultLive: {
+          changes: { epoch: "vault", seq, reset: false, families: [] },
+          pluginInstallProgress: progress,
+        },
+      };
+      streams[index].controller.enqueue(
+        new TextEncoder().encode(`event: next\ndata: ${JSON.stringify({ data })}\n\n`),
+      );
+    },
+  };
+}
+
+async function flushLive() {
+  // Fetch/SSE parsing spans promise and ReadableStream task queues.
+  for (let i = 0; i < 3; i++) await new Promise<void>((resolve) => setImmediate(resolve));
+}
+
+const changeSequence = (result: ApolloLink.Result) =>
+  (result.data as VaultChangesSubscription | null | undefined)?.vaultChanges.seq;
+
+void test(
+  "changes and plugin subscribers multiplex one source and late plugins get a snapshot",
+  { timeout: 3000 },
+  async (t) => {
+    const h = multiplexHarness(t);
+    const changes: (string | undefined)[] = [];
+    const plugins: unknown[] = [];
+    const first = h.changes().subscribe({ next: (result) => changes.push(changeSequence(result)) });
+    const second = h.plugins().subscribe({ next: (result) => plugins.push(result.data) });
+    await flushLive();
+    assert.equal(h.streams.length, 1);
+    const progress = { id: "install", stage: "DOWNLOADING", done: 1, total: 2, percent: 50 };
+    h.emit(0, "1", progress);
+    await flushLive();
+    assert.deepEqual(changes, ["1"]);
+    assert.deepEqual(plugins, [{ pluginInstallProgress: progress }]);
+    const late: unknown[] = [];
+    const third = h.plugins().subscribe({ next: (result) => late.push(result.data) });
+    assert.deepEqual(late, [{ pluginInstallProgress: progress }]);
+    assert.equal(h.streams.length, 1);
+    assert.equal(h.catchups.length, 0);
+    first.unsubscribe();
+    second.unsubscribe();
+    third.unsubscribe();
+  },
+);
+
+void test(
+  "late changes subscriber catches up durably before buffered live deltas",
+  { timeout: 3000 },
+  async (t) => {
+    const h = multiplexHarness(t);
+    const firstValues: (string | undefined)[] = [];
+    const lateValues: (string | undefined)[] = [];
+    const first = h.changes("1").subscribe({ next: (result) => firstValues.push(changeSequence(result)) });
+    await flushLive();
+    h.emit(0, "5");
+    await flushLive();
+    const late = h.changes("2").subscribe({ next: (result) => lateValues.push(changeSequence(result)) });
+    assert.equal(h.catchups.length, 1);
+    assert.deepEqual(h.catchups[0].request.variables, { epoch: "vault", since: "2" });
+    h.emit(0, "7");
+    await flushLive();
+    assert.deepEqual(firstValues, ["5", "7"]);
+    assert.deepEqual(lateValues, [], "live values wait until the older baseline is covered");
+    h.catchups[0].response.resolve(
+      json({ vaultInvalidation: { epoch: "vault", seq: "6", reset: false, families: ["PAINT"] } }),
+    );
+    await flushLive();
+    assert.deepEqual(lateValues, ["6", "7"]);
+    assert.equal(h.streams.length, 1);
+    first.unsubscribe();
+    late.unsubscribe();
+  },
+);
+
+void test(
+  "disposing during durable catch-up aborts and ignores a late response",
+  { timeout: 3000 },
+  async (t) => {
+    const h = multiplexHarness(t);
+    const first = h.plugins().subscribe({});
+    await flushLive();
+    const values: unknown[] = [];
+    const errors: unknown[] = [];
+    const late = h
+      .changes()
+      .subscribe({ next: (result) => values.push(result), error: (error: unknown) => errors.push(error) });
+    assert.equal(h.catchups.length, 1);
+    h.emit(0, "2");
+    await flushLive();
+    h.link.dispose();
+    assert.equal(h.catchups[0].signal?.aborted, true);
+    assert.equal(h.streams[0].signal?.aborted, true);
+    // Deliberately emulate a fetch implementation that ignores AbortSignal.
+    h.catchups[0].response.resolve(
+      json({ vaultInvalidation: { epoch: "vault", seq: "1", reset: false, families: [] } }),
+    );
+    await flushLive();
+    assert.deepEqual(values, []);
+    assert.deepEqual(errors, []);
+    first.unsubscribe();
+    late.unsubscribe();
+  },
+);
+
+void test(
+  "both subscriptions can resubscribe inside final error callbacks without replacing the newer source",
+  { timeout: 3000 },
+  async (t) => {
+    const h = multiplexHarness(t);
+    const restoredChanges: (string | undefined)[] = [];
+    const restoredPlugins: unknown[] = [];
+    let errors = 0;
+    const replacements: { unsubscribe: () => void }[] = [];
+    const first = h.changes().subscribe({
+      error: () => {
+        errors++;
+        replacements.push(
+          h.changes().subscribe({ next: (result) => restoredChanges.push(changeSequence(result)) }),
+        );
+      },
+    });
+    const second = h.plugins().subscribe({
+      error: () => {
+        errors++;
+        replacements.push(h.plugins().subscribe({ next: (result) => restoredPlugins.push(result.data) }));
+      },
+    });
+    await flushLive();
+    h.streams[0].controller.error(new Error("network disconnected"));
+    await flushLive();
+    assert.equal(errors, 2);
+    assert.equal(h.streams.length, 2, "both replacements share the new source");
+    assert.equal(h.streams[1].signal?.aborted, false, "old terminal cleanup must not stop its replacement");
+    h.emit(1, "3");
+    await flushLive();
+    assert.deepEqual(restoredChanges, ["3"]);
+    assert.deepEqual(restoredPlugins, [{ pluginInstallProgress: null }]);
+    assert.equal(h.catchups.length, 0);
+    first.unsubscribe();
+    second.unsubscribe();
+    for (const replacement of replacements) replacement.unsubscribe();
+  },
+);
+
+void test(
+  "plugin-first stream EOF reports an outage before a screen attaches changes",
+  { timeout: 3000 },
+  async (t) => {
+    const disconnected = deferred<void>();
+    let calls = 0;
+    const scope = createVaultGraphQLClient({
+      authHeaders: () => ({}),
+      onDisconnect: () => {
+        calls += 1;
+        disconnected.resolve();
+      },
+      fetch: async (url) => {
+        assert.equal(url, "/api/graphql/stream");
+        return new Response("event: complete\ndata: null\n\n", {
+          headers: { "content-type": "text/event-stream" },
+        });
+      },
+    });
+    t.after(() => scope.dispose());
+    scope.client.subscribe({ query: PluginInstallProgressDocument }).subscribe({});
+    await disconnected.promise;
+    assert.equal(calls, 1);
+  },
+);

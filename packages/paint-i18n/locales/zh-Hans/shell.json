@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "保存微缩模型未返回结果",
   "miniatureCreatedButItsImageCouldNotBeSaved": "微缩模型已创建，但无法保存图片。请重新打开“编辑”，重试图片保存。",
   "miniatureActionsRequireTheGraphqlProvider": "微缩模型操作需要 GraphQL 提供程序",
-  "graphqlStreamFailed": "GraphQL 流失败（{{value1}}）",
   "schemesResponseWasEmpty": "配色方案响应为空",
   "schemesReturnedAnInvalidPageCursor": "配色方案返回了无效的分页游标",
   "schemesChangedWhileRefreshingTryAgain": "刷新期间配色方案已变更，请重试。",

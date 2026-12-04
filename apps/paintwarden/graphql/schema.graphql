@@ -252,11 +252,22 @@ type VaultRevision {
   seq: Sequence!
 }
 type Subscription {
+  """
+  Resume durable family invalidations and receive the current install snapshot on one stream.
+  """
+  vaultLive(epoch: String!, since: Sequence!): VaultLive!
   pluginInstallProgress: PluginInstallJob
   """
   Resume family invalidations using the last received epoch/seq.
   """
   vaultChanges(epoch: String!, since: Sequence!): VaultInvalidation!
+}
+type VaultLive {
+  """
+  Null for install-only updates; otherwise advance the durable invalidation cursor.
+  """
+  changes: VaultInvalidation
+  pluginInstallProgress: PluginInstallJob
 }
 type VaultInvalidation {
   epoch: String!

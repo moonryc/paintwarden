@@ -1,0 +1,24 @@
+subscription VaultLive($epoch: String!, $since: Sequence!) {
+  vaultLive(epoch: $epoch, since: $since) {
+    changes {
+      epoch
+      seq
+      reset
+      families
+    }
+    pluginInstallProgress {
+      id
+      stage
+      done
+      total
+      percent
+      cancellable
+      error
+      errorCode
+      errorParameters {
+        name
+        value
+      }
+    }
+  }
+}

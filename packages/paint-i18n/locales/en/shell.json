@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "Miniature save returned no result",
   "miniatureCreatedButItsImageCouldNotBeSaved": "Miniature created, but its image could not be saved. Reopen Edit to retry the image.",
   "miniatureActionsRequireTheGraphqlProvider": "Miniature actions require the GraphQL provider",
-  "graphqlStreamFailed": "GraphQL stream failed ({{value1}})",
   "schemesResponseWasEmpty": "Schemes response was empty",
   "schemesReturnedAnInvalidPageCursor": "Schemes returned an invalid page cursor",
   "schemesChangedWhileRefreshingTryAgain": "Schemes changed while refreshing. Try again.",

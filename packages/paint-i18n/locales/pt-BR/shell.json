@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "O salvamento da miniatura não retornou resultado",
   "miniatureCreatedButItsImageCouldNotBeSaved": "A miniatura foi criada, mas não foi possível salvar sua imagem. Reabra Editar para tentar salvar a imagem novamente.",
   "miniatureActionsRequireTheGraphqlProvider": "As ações de miniaturas exigem o provedor GraphQL",
-  "graphqlStreamFailed": "Falha no fluxo GraphQL ({{value1}})",
   "schemesResponseWasEmpty": "A resposta de esquemas de cores estava vazia",
   "schemesReturnedAnInvalidPageCursor": "Os esquemas de cores retornaram um cursor de página inválido",
   "schemesChangedWhileRefreshingTryAgain": "Os esquemas de cores mudaram durante a atualização. Tente novamente.",

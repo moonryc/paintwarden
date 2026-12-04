@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "미니어처 저장 결과가 반환되지 않았습니다",
   "miniatureCreatedButItsImageCouldNotBeSaved": "미니어처를 만들었지만 이미지를 저장하지 못했습니다. 편집을 다시 열어 이미지를 다시 시도하세요.",
   "miniatureActionsRequireTheGraphqlProvider": "미니어처 작업에는 GraphQL 공급자가 필요합니다",
-  "graphqlStreamFailed": "GraphQL 스트림에 오류가 발생했습니다 ({{value1}})",
   "schemesResponseWasEmpty": "색상 구성 응답이 비어 있습니다",
   "schemesReturnedAnInvalidPageCursor": "색상 구성에서 잘못된 페이지 커서를 반환했습니다",
   "schemesChangedWhileRefreshingTryAgain": "새로고침 중 색상 구성이 변경되었습니다. 다시 시도하세요.",

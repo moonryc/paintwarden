@@ -177,7 +177,7 @@ function checkExpandedBudget(
           )
             reject("Invalid quantity");
           if (
-            ["vaultChanges", "vaultInvalidation"].includes(node.name.value) &&
+            ["vaultLive", "vaultChanges", "vaultInvalidation"].includes(node.name.value) &&
             (typeof args.epoch !== "string" ||
               args.epoch.length > 128 ||
               typeof args.since !== "number" ||

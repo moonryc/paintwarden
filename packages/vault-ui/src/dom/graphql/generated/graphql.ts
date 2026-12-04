@@ -457,6 +457,28 @@ export type VaultRevisionQueryVariables = Exact<{ [key: string]: never }>;
 
 export type VaultRevisionQuery = { vaultRevision: { epoch: string; seq: string } };
 
+export type VaultLiveSubscriptionVariables = Exact<{
+  epoch: string;
+  since: string;
+}>;
+
+export type VaultLiveSubscription = {
+  vaultLive: {
+    changes: { epoch: string; seq: string; reset: boolean; families: Array<VaultFamily> } | null;
+    pluginInstallProgress: {
+      id: string;
+      stage: PluginInstallStage;
+      done: number;
+      total: number;
+      percent: number;
+      cancellable: boolean;
+      error: string | null;
+      errorCode: string | null;
+      errorParameters: Array<{ name: string; value: string }>;
+    } | null;
+  };
+};
+
 export type ProjectMiniatureDetailsQueryVariables = Exact<{
   id: string | number;
   recipeAfter?: string | null | undefined;
@@ -3753,6 +3775,98 @@ export const VaultRevisionDocument = {
     },
   ],
 } as unknown as DocumentNode<VaultRevisionQuery, VaultRevisionQueryVariables>;
+export const VaultLiveDocument = {
+  kind: "Document",
+  definitions: [
+    {
+      kind: "OperationDefinition",
+      operation: "subscription",
+      name: { kind: "Name", value: "VaultLive" },
+      variableDefinitions: [
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "epoch" } },
+          type: { kind: "NonNullType", type: { kind: "NamedType", name: { kind: "Name", value: "String" } } },
+        },
+        {
+          kind: "VariableDefinition",
+          variable: { kind: "Variable", name: { kind: "Name", value: "since" } },
+          type: {
+            kind: "NonNullType",
+            type: { kind: "NamedType", name: { kind: "Name", value: "Sequence" } },
+          },
+        },
+      ],
+      selectionSet: {
+        kind: "SelectionSet",
+        selections: [
+          {
+            kind: "Field",
+            name: { kind: "Name", value: "vaultLive" },
+            arguments: [
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "epoch" },
+                value: { kind: "Variable", name: { kind: "Name", value: "epoch" } },
+              },
+              {
+                kind: "Argument",
+                name: { kind: "Name", value: "since" },
+                value: { kind: "Variable", name: { kind: "Name", value: "since" } },
+              },
+            ],
+            selectionSet: {
+              kind: "SelectionSet",
+              selections: [
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "changes" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      { kind: "Field", name: { kind: "Name", value: "epoch" } },
+                      { kind: "Field", name: { kind: "Name", value: "seq" } },
+                      { kind: "Field", name: { kind: "Name", value: "reset" } },
+                      { kind: "Field", name: { kind: "Name", value: "families" } },
+                    ],
+                  },
+                },
+                {
+                  kind: "Field",
+                  name: { kind: "Name", value: "pluginInstallProgress" },
+                  selectionSet: {
+                    kind: "SelectionSet",
+                    selections: [
+                      { kind: "Field", name: { kind: "Name", value: "id" } },
+                      { kind: "Field", name: { kind: "Name", value: "stage" } },
+                      { kind: "Field", name: { kind: "Name", value: "done" } },
+                      { kind: "Field", name: { kind: "Name", value: "total" } },
+                      { kind: "Field", name: { kind: "Name", value: "percent" } },
+                      { kind: "Field", name: { kind: "Name", value: "cancellable" } },
+                      { kind: "Field", name: { kind: "Name", value: "error" } },
+                      { kind: "Field", name: { kind: "Name", value: "errorCode" } },
+                      {
+                        kind: "Field",
+                        name: { kind: "Name", value: "errorParameters" },
+                        selectionSet: {
+                          kind: "SelectionSet",
+                          selections: [
+                            { kind: "Field", name: { kind: "Name", value: "name" } },
+                            { kind: "Field", name: { kind: "Name", value: "value" } },
+                          ],
+                        },
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          },
+        ],
+      },
+    },
+  ],
+} as unknown as DocumentNode<VaultLiveSubscription, VaultLiveSubscriptionVariables>;
 export const ProjectMiniatureDetailsDocument = {
   kind: "Document",
   definitions: [

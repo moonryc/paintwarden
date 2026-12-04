@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "ミニチュアの保存結果が返されませんでした",
   "miniatureCreatedButItsImageCouldNotBeSaved": "ミニチュアを作成しましたが、画像を保存できませんでした。「編集」を開き直して画像を再設定してください。",
   "miniatureActionsRequireTheGraphqlProvider": "ミニチュアの操作にはGraphQLプロバイダーが必要です",
-  "graphqlStreamFailed": "GraphQLストリームに失敗しました（{{value1}}）",
   "schemesResponseWasEmpty": "カラースキームの応答が空でした",
   "schemesReturnedAnInvalidPageCursor": "カラースキームから無効なページカーソルが返されました",
   "schemesChangedWhileRefreshingTryAgain": "更新中にカラースキームが変更されました。もう一度お試しください。",

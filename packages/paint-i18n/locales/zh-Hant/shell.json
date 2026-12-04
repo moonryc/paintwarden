@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "儲存微縮模型未傳回結果",
   "miniatureCreatedButItsImageCouldNotBeSaved": "已建立微縮模型，但無法儲存圖片。請重新開啟「編輯」以重試圖片。",
   "miniatureActionsRequireTheGraphqlProvider": "微縮模型操作需要 GraphQL 提供者",
-  "graphqlStreamFailed": "GraphQL 串流失敗（{{value1}}）",
   "schemesResponseWasEmpty": "配色方案回應為空",
   "schemesReturnedAnInvalidPageCursor": "配色方案傳回無效的分頁游標",
   "schemesChangedWhileRefreshingTryAgain": "重新整理時配色方案多次變更，請再試一次。",

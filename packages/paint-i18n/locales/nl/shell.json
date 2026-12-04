@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "Het opslaan van de miniatuur gaf geen resultaat",
   "miniatureCreatedButItsImageCouldNotBeSaved": "De miniatuur is aangemaakt, maar de afbeelding kon niet worden opgeslagen. Open Bewerken opnieuw om het nog eens te proberen.",
   "miniatureActionsRequireTheGraphqlProvider": "Acties voor miniaturen vereisen de GraphQL-provider",
-  "graphqlStreamFailed": "GraphQL-stream mislukt ({{value1}})",
   "schemesResponseWasEmpty": "Het antwoord voor de kleurenschema's was leeg",
   "schemesReturnedAnInvalidPageCursor": "De kleurenschema's gaven een ongeldige paginacursor terug",
   "schemesChangedWhileRefreshingTryAgain": "De kleurenschema's zijn gewijzigd tijdens het vernieuwen. Probeer het opnieuw.",

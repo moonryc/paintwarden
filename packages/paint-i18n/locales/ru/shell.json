@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "Сохранение миниатюры не вернуло результат",
   "miniatureCreatedButItsImageCouldNotBeSaved": "Миниатюра создана, но изображение не удалось сохранить. Снова откройте редактирование, чтобы повторить попытку.",
   "miniatureActionsRequireTheGraphqlProvider": "Для действий с миниатюрами требуется провайдер GraphQL",
-  "graphqlStreamFailed": "Ошибка потока GraphQL ({{value1}})",
   "schemesResponseWasEmpty": "Пустой ответ со схемами",
   "schemesReturnedAnInvalidPageCursor": "Список схем вернул некорректный курсор страницы",
   "schemesChangedWhileRefreshingTryAgain": "Схемы изменились во время обновления. Попробуйте ещё раз.",

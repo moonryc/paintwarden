@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -378,6 +378,62 @@ test("protected Yoga routes, bounded real SQLite Library and resumable SSE", asy
         String(currentChangeSeq(sqlite)),
       );
       await resumed.cancel();
+    });
+
+    await t.test("combined POST SSE catches up, reconnects and expires idle authorization", async () => {
+      const query = readFileSync(
+        new URL("../../../packages/vault-ui/src/dom/graphql/live.graphql", import.meta.url),
+        "utf8",
+      );
+      const body = (since = String(currentChangeSeq(sqlite))) => ({
+        query,
+        variables: { epoch: changeLogEpoch, since },
+      });
+      const data = (frame: string) => {
+        const line = frame.split("\n").find((line) => line.startsWith("data: "));
+        assert.ok(line, frame);
+        return JSON.parse(line.slice(6)) as {
+          data: {
+            vaultLive: {
+              changes: Omit<Invalidation, "seq"> & { seq: string };
+              pluginInstallProgress: null;
+            };
+          };
+        };
+      };
+      const baseline = String(currentChangeSeq(sqlite));
+      addPaint(paintId(110));
+      const response = await post(body(baseline), { accept: "text/event-stream" }, "/api/graphql/stream");
+      assert.equal(response.status, 200);
+      const reader = response.body!.getReader();
+      let latest: string;
+      try {
+        const initial = data(await nextFrame(reader)).data.vaultLive;
+        assert.equal(initial.pluginInstallProgress, null);
+        assert.equal(initial.changes.seq, String(currentChangeSeq(sqlite)));
+        assert.equal(initial.changes.reset, false);
+        addPaint(paintId(111));
+        const update = data(await nextFrame(reader)).data.vaultLive;
+        assert.equal(update.pluginInstallProgress, null);
+        assert.ok(BigInt(update.changes.seq) > BigInt(initial.changes.seq));
+        latest = update.changes.seq;
+      } finally {
+        await reader.cancel();
+      }
+      addPaint(paintId(112));
+      const resumed = await post(body(latest), { accept: "text/event-stream" }, "/api/graphql/stream");
+      const reconnected = resumed.body!.getReader();
+      try {
+        assert.equal(
+          data(await nextFrame(reconnected)).data.vaultLive.changes.seq,
+          String(currentChangeSeq(sqlite)),
+        );
+        sqlite.prepare("UPDATE vault_sessions SET expires_at=0 WHERE token_hash=?").run(tokenHash);
+        assert.match(await nextFrame(reconnected), /UNAUTHENTICATED/);
+      } finally {
+        await reconnected.cancel();
+        owner();
+      }
     });
 
     await t.test("epoch/future/overflow/pruned cursors reset without snapshot materialization", () => {

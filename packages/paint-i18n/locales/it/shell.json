@@ -100,7 +100,6 @@
   "miniatureSaveReturnedNoResult": "Il salvataggio della miniatura non ha restituito risultati",
   "miniatureCreatedButItsImageCouldNotBeSaved": "Miniatura creata, ma non è stato possibile salvare l'immagine. Riapri Modifica per riprovare con l'immagine.",
   "miniatureActionsRequireTheGraphqlProvider": "Le azioni sulle miniature richiedono il provider GraphQL",
-  "graphqlStreamFailed": "Flusso GraphQL non riuscito ({{value1}})",
   "schemesResponseWasEmpty": "La risposta degli schemi di colore era vuota",
   "schemesReturnedAnInvalidPageCursor": "Gli schemi di colore hanno restituito un cursore di pagina non valido",
   "schemesChangedWhileRefreshingTryAgain": "Gli schemi di colore sono cambiati durante l'aggiornamento. Riprova.",
