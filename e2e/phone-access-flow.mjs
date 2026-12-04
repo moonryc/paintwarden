@@ -99,20 +99,26 @@ export async function runPhoneAccessFlow({ application, page, artifacts, record 
         sandbox: true,
       },
     });
+    // A SharedWorker owns the HTTP LAN stream now, so page response events
+    // cannot observe it. Inspect headers across the isolated phone partition.
+    phone.__phoneSmokeStreams = [];
+    phone.webContents.session.webRequest.onHeadersReceived((details, callback) => {
+      if (new URL(details.url).pathname === "/api/graphql/stream")
+        phone.__phoneSmokeStreams.push(details.statusCode);
+      callback({});
+    });
     void phone.loadURL(url);
   }, address);
   const phone = await opening;
   phone.setDefaultTimeout(15000);
   const errors = [];
   phone.on("pageerror", (error) => errors.push(error.message));
-  const streams = [];
   phone.on("requestfailed", (request) =>
     console.error("Phone request failed:", new URL(request.url()).pathname, request.failure()),
   );
   phone.on("response", (response) => {
     if (response.status() >= 400)
       console.error("Phone HTTP failure:", new URL(response.url()).pathname, response.status());
-    if (response.url().includes("/api/graphql/stream")) streams.push(response.status());
   });
   try {
     await phone.setViewportSize({ width: 390, height: 844 });
@@ -146,7 +152,13 @@ export async function runPhoneAccessFlow({ application, page, artifacts, record 
       return response.json();
     }, title);
     await expect(phone.getByText(title, { exact: true })).toBeVisible();
-    assert.ok(streams.includes(200), "Phone opens the same-origin SSE subscription");
+    const streams = await application.evaluate(({ BrowserWindow }) => {
+      const phone = BrowserWindow.getAllWindows().find((window) =>
+        window.webContents.getURL().startsWith("http://"),
+      );
+      return phone?.__phoneSmokeStreams ?? [];
+    });
+    assert.ok(streams.includes(200), "Phone partition opens the same-origin SSE subscription");
     record("Desktop mutation appears live in the phone's existing view via same-origin SSE");
 
     const photo = await sharp({ create: { width: 200, height: 200, channels: 3, background: "#427ea8" } })

@@ -43,8 +43,10 @@ export function observePluginStreams() {
               .trim();
             if (!json) continue;
             const item = JSON.parse(json);
-            if (item.data?.pluginInstallProgress) state.jobs.push(item.data.pluginInstallProgress);
-            if (item.data?.vaultChanges) state.changes.push(item.data.vaultChanges);
+            const live = item.data?.vaultLive ?? item.data;
+            if (live?.pluginInstallProgress) state.jobs.push(live.pluginInstallProgress);
+            const changes = live?.changes ?? live?.vaultChanges;
+            if (changes) state.changes.push(changes);
             if (item.errors) state.errors.push(...item.errors);
           }
         }
