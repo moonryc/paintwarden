@@ -6,6 +6,35 @@ import { averageLab, hexToLab, labToHex } from "../packages/paint-core/color-mat
 
 const expect = playwrightExpect.configure({ timeout: 12_000 });
 
+async function samplePhoto(dialog, photo, fraction) {
+  await expect(dialog.getByRole("button", { name: "Sample at crosshair" })).toBeEnabled();
+  const pins = dialog.getByRole("list", { name: "Sample pins" }).getByRole("button");
+  const count = await pins.count();
+  const box = await photo.boundingBox();
+  assert.ok(box);
+  // The img has pointer-events:none. Its fitted wrapper receives pointer events
+  // through the sampling stage, and locator.click waits for stable geometry.
+  await photo.locator("..").click({ position: { x: box.width * fraction, y: box.height / 2 } });
+  await expect(pins).toHaveCount(count + 1);
+}
+
+async function resizeScan(page, dialog, photo, width) {
+  await expect(dialog.getByRole("button", { name: "Sample at crosshair" })).toBeEnabled();
+  const previous = await photo.elementHandle();
+  assert.ok(previous);
+  try {
+    await page.setViewportSize({ width, height: 1050 });
+    // ProjectDrawerFrame deliberately changes modal hosts across this breakpoint.
+    // Zero pins / an enabled sample button alone can still describe the OLD scan.
+    await expect.poll(() => previous.evaluate((image) => image.isConnected)).toBe(false);
+    await expect(photo).toBeVisible();
+    await expect(dialog.getByRole("button", { name: "Sample at crosshair" })).toBeEnabled();
+    await expect(dialog.getByRole("list", { name: "Sample pins" }).getByRole("button")).toHaveCount(0);
+  } finally {
+    await previous.dispose();
+  }
+}
+
 /** Continue the real two-color photo fixture, without mocking any index or mutation. */
 export async function checkScanAggregate({
   page,
@@ -58,13 +87,7 @@ export async function checkScanAggregate({
   const schemeList = dialog.getByRole("list", { name: "Closest scheme matches" });
   const all = () => dialog.getByRole("button", { name: "All pins (2)", exact: true });
   const thisPin = () => dialog.getByRole("button", { name: "This pin", exact: true });
-  const sampleAt = async (fraction) => {
-    await expect(dialog.getByRole("button", { name: "Sample at crosshair" })).toBeEnabled();
-    await photo.scrollIntoViewIfNeeded();
-    const box = await photo.boundingBox();
-    assert.ok(box);
-    await page.mouse.click(box.x + box.width * fraction, box.y + box.height / 2);
-  };
+  const sampleAt = (fraction) => samplePhoto(dialog, photo, fraction);
   const shot = async (name, width, result) => {
     if (width === 390) await result.scrollIntoViewIfNeeded();
     assert.equal(await dialog.evaluate((el) => el.scrollWidth <= el.clientWidth), true);
@@ -75,8 +98,7 @@ export async function checkScanAggregate({
   };
   // Start at desktop, because the preceding selected-pin flow ends at phone width.
   for (const width of [1440, 390]) {
-    await page.setViewportSize({ width, height: 1050 });
-    await expect(pins.getByRole("button")).toHaveCount(0);
+    await resizeScan(page, dialog, photo, width);
     await sampleAt(0.25);
     await expect(thisPin()).toBeDisabled();
     await sampleAt(0.75);
@@ -191,6 +213,7 @@ export async function checkScanAggregate({
   }
   // Scope is session storage, not tied to an open scan or its transient pins.
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
   const editRecipe = page.getByRole("button", { name: "Edit recipe", exact: true });
   if (await editRecipe.isVisible()) await editRecipe.click();
   await page.getByRole("button", { name: /Swatch Scan.*Beta/ }).click();
@@ -219,16 +242,14 @@ export async function checkScanAggregateFixture({ page, miniatureId, title, arti
   await scanEntry.click();
   const dialog = page.getByRole("dialog", { name: "Swatch Scan", exact: true });
   const photo = dialog.getByRole("img", { name: title, exact: true });
-  await expect(dialog.getByRole("button", { name: "Sample at crosshair" })).toBeEnabled();
-  const box = await photo.boundingBox();
-  assert.ok(box);
   const samples = [];
   for (const fraction of [0.25, 0.75]) {
-    await page.mouse.click(box.x + box.width * fraction, box.y + box.height / 2);
+    await samplePhoto(dialog, photo, fraction);
     const label = await dialog.getByRole("heading", { name: /^Sampled color:/ }).innerText();
     samples.push(label.match(/#[\da-f]{6}/i)[0]);
   }
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
+  await expect(dialog).toHaveCount(0);
   const near = (hex) =>
     `#${(parseInt(hex.slice(1, 3), 16) + 8).toString(16).padStart(2, "0")}${hex.slice(3)}`;
   const paints = [
@@ -307,10 +328,20 @@ export async function checkScanAggregateFixture({ page, miniatureId, title, arti
     `,
     { id: miniatureId, paint: ids.get("Standalone nearest blue"), schemes: [blueId, existingId] },
   );
-  await page.getByRole("button", { name: "Edit recipe", exact: true }).click();
+  // Direct API mutations finish before SSE invalidation publishes the drawer's
+  // aggregate. Wait for the seeded UI, not the old empty recipe: the new summary
+  // and scheme cards can otherwise move Edit recipe while its click is in flight.
+  const project = page.getByRole("dialog", { name: title, exact: true });
+  const recipe = project.getByRole("region", { name: "Paint recipe", exact: true });
+  await expect(recipe.getByText("Blue ranked scheme", { exact: true })).toBeVisible();
+  await expect(recipe.getByText("Existing attached scheme", { exact: true })).toBeVisible();
+  await expect(recipe.getByText("Standalone nearest blue", { exact: true })).toBeVisible();
+  await recipe.getByRole("button", { name: "Edit recipe", exact: true }).click();
+  await expect(recipe.getByRole("button", { name: "Done", exact: true })).toBeVisible();
   await scanEntry.click();
+  // Await the opened scan before changing hosts; click completion is not modal readiness.
   // Force the same remount boundary used between screenshot sizes in the flow.
-  await page.setViewportSize({ width: 390, height: 1050 });
+  await resizeScan(page, dialog, photo, 390);
   await checkScanAggregate({
     page,
     dialog,

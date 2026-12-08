@@ -1,6 +1,7 @@
 // Production browser gate. First: npm ci && npx playwright install --with-deps chromium && npm run build
 // Then: node e2e/browser-smoke.mjs (optional E2E_ARTIFACTS_DIR, absolute or relative to cwd).
 // Additional isolated gates: --sticky-toolbar, --scheme-ranking and --no-refetch-loading.
+// Set E2E_CPU_THROTTLE_RATE=4 to stress real browser scheduling on a slower runner.
 // Requires Node >=22.13. Never connects to an existing server or uses a personal vault/catalog.
 import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
@@ -229,6 +230,13 @@ try {
     context.setDefaultNavigationTimeout(25_000);
     await context.addInitScript(observeStream);
     const page = await context.newPage();
+    // Exercise real browser scheduling on slower runners without delaying test actions.
+    if (process.env.E2E_CPU_THROTTLE_RATE) {
+      const rate = Number(process.env.E2E_CPU_THROTTLE_RATE);
+      assert.ok(Number.isFinite(rate) && rate >= 1, "E2E_CPU_THROTTLE_RATE must be at least 1");
+      const session = await context.newCDPSession(page);
+      await session.send("Emulation.setCPUThrottlingRate", { rate });
+    }
     let documentGeneration = 0;
     const requestGenerations = new WeakMap();
     page.on("framenavigated", (frame) => {
