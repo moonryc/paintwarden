@@ -28,3 +28,20 @@ test("only discarded response bodies are ignorable; live failures remain fatal",
   assert.equal(isDiscardedResponseBody(new Error("GraphQL error"), { documentChanged: true }), false);
   assert.equal(isDiscardedResponseBody(new Error("HTTP 500"), { documentChanged: true }), false);
 });
+
+test("only a test-owned server stop explains a truncated discarded body", () => {
+  const requestFailure = "net::ERR_INCOMPLETE_CHUNKED_ENCODING";
+  assert.equal(isDiscardedResponseBody(discarded, { serverInterrupted: true, requestFailure }), true);
+  assert.equal(isDiscardedResponseBody(discarded, { serverInterrupted: false, requestFailure }), false);
+  assert.equal(isDiscardedResponseBody(discarded, { requestFailure }), false);
+  assert.equal(isDiscardedResponseBody(discarded, { serverInterrupted: true }), false);
+  assert.equal(
+    isDiscardedResponseBody(discarded, {
+      serverInterrupted: true,
+      requestFailure: "net::ERR_CONNECTION_RESET",
+    }),
+    false,
+  );
+  for (const error of [new SyntaxError("Invalid JSON"), new Error("GraphQL error"), new Error("HTTP 500")])
+    assert.equal(isDiscardedResponseBody(error, { serverInterrupted: true, requestFailure }), false);
+});

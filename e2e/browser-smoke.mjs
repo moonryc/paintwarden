@@ -59,6 +59,7 @@ let child,
   overallTimer;
 const pages = [];
 const pendingResponses = new Set();
+let serverInterruption = 0;
 let interruptedSignal;
 function interrupt(signal) {
   interruptedSignal = signal;
@@ -193,6 +194,8 @@ function observeStream() {
 async function stopServer() {
   if (!child || child.exitCode !== null || child.signalCode !== null) return;
   const exited = once(child, "exit");
+  // Recovery tests intentionally cut off requests belonging to this server process.
+  serverInterruption++;
   child.kill("SIGTERM");
   let timer;
   await Promise.race([
@@ -239,6 +242,7 @@ try {
     }
     let documentGeneration = 0;
     const requestGenerations = new WeakMap();
+    const requestInterruptions = new WeakMap();
     page.on("framenavigated", (frame) => {
       if (frame === page.mainFrame()) documentGeneration++;
     });
@@ -246,6 +250,7 @@ try {
     page.on("pageerror", (error) => results.errors.push(error.message));
     page.on("request", (request) => {
       requestGenerations.set(request, documentGeneration);
+      requestInterruptions.set(request, serverInterruption);
       if (["/api/state", "/api/changes"].includes(new URL(request.url()).pathname))
         results.errors.push("Removed snapshot/polling API was requested");
     });
@@ -260,6 +265,7 @@ try {
       )
         return;
       const responseGeneration = requestGenerations.get(response.request()) ?? documentGeneration;
+      const interruption = requestInterruptions.get(response.request()) ?? serverInterruption;
       const task = (async () => {
         if (response.status() >= 400)
           results.errors.push(`HTTP ${response.status()} ${new URL(response.url()).pathname}`);
@@ -268,12 +274,13 @@ try {
           if (body.errors?.length) results.errors.push(JSON.stringify(body.errors));
         }
       })().catch((error) => {
-        // Chromium discards response bodies on navigation or an explicit request abort.
+        // Chromium discards response bodies on navigation, abort or our deliberate server stop.
         // The smoke deliberately reloads pages; that diagnostic race is not an API
         // failure. Still fail HTTP/GraphQL/JSON errors and errors in the live document.
         if (
           isDiscardedResponseBody(error, {
             documentChanged: responseGeneration !== documentGeneration,
+            serverInterrupted: interruption !== serverInterruption,
             requestFailure: response.request().failure()?.errorText,
           })
         )
@@ -281,6 +288,7 @@ try {
         console.error("Response diagnostic context:", {
           responseGeneration,
           documentGeneration,
+          serverInterrupted: interruption !== serverInterruption,
           url: response.url(),
           worker: response.fromServiceWorker(),
           failure: response.request().failure(),
