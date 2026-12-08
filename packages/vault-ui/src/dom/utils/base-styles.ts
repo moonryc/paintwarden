@@ -8,6 +8,8 @@ export function installBaseStyles() {
   }
   Object.assign(document.documentElement.style, {
     colorScheme: "dark",
+    // No rubber-band or overscroll bounce on the page in either direction.
+    overscrollBehavior: "none",
     scrollbarGutter: "stable",
     overflowWrap: "anywhere",
     lineHeight: "1.5",
@@ -21,7 +23,7 @@ export function installBaseStyles() {
     fontFeatureSettings: '"cv11", "ss01"',
     margin: "0",
     minHeight: "100%",
-    overscrollBehaviorY: "none",
+    overscrollBehavior: "none",
     WebkitTapHighlightColor: "transparent",
     WebkitTextSizeAdjust: "100%",
     width: "100%",

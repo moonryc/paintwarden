@@ -84,7 +84,7 @@ export function PaintSimilarityList({ ranked }: { ranked: RankedPaint<Paint>[] }
         sx={{
           height: Math.min(VIEW_HEIGHT, listWindow.totalHeight),
           overflowY: "auto",
-          overscrollBehavior: "contain",
+          overscrollBehavior: "none",
           border: "1px solid",
           borderColor: "divider",
           borderRadius: 2,

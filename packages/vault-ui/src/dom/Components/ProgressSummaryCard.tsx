@@ -150,7 +150,7 @@ export function ProgressSummaryCard({
                   gap: 0.5,
                   maxHeight: 360,
                   overflowY: "auto",
-                  overscrollBehavior: "contain",
+                  overscrollBehavior: "none",
                 }}
               >
                 {children}

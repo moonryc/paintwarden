@@ -223,7 +223,7 @@ function MissingPaintChecklist({
         p: 1,
         maxHeight: 360,
         overflowY: "auto",
-        overscrollBehavior: "contain",
+        overscrollBehavior: "none",
         ...(items.some(({ reasons }) => reasons?.includes("brokenSubstitution"))
           ? { "& > li[data-checklist-index]": { minHeight: 104 } }
           : {}),

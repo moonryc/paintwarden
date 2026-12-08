@@ -99,7 +99,7 @@ export function VaultLayout({
               display: "flex",
             },
           },
-          { overflowY: "auto", overscrollBehavior: "contain" },
+          { overflowY: "auto", overscrollBehavior: "none" },
         ]}
       >
         {navigation()}

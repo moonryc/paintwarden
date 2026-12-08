@@ -293,7 +293,7 @@ export function SchemePickerDialogView({
           border: "1px solid var(--line)",
           borderRadius: "16px",
           overflowY: "auto",
-          overscrollBehavior: "contain",
+          overscrollBehavior: "none",
           // On phones the list fills the full-screen sheet and scrolls on its own.
           flex: { xs: "1 1 auto", sm: "none" },
           minHeight: { xs: 0, sm: "max(calc(min(52dvh, 460px) - 171px), 120px)" },

@@ -480,7 +480,7 @@ export function PluginsModal({ onClose }: { onClose(): void }) {
           minWidth: 0,
           height: "24rem",
           overflowY: "auto",
-          overscrollBehavior: "contain",
+          overscrollBehavior: "none",
           overflowWrap: "anywhere",
         }}
       >

@@ -25,7 +25,7 @@ const scrollingBody = {
   flex: "1 1 auto",
   minHeight: 0,
   overflowY: "auto",
-  overscrollBehavior: "contain",
+  overscrollBehavior: "none",
 } as const;
 // Footer actions sit outside the scrolling body, pinned to the bottom edge of the modal.
 const footerLayout = {
