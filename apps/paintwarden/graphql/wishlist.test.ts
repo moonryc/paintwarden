@@ -270,7 +270,7 @@ void test("model filtering narrows shopping only; all global counts and missing 
   );
   assert.equal(readWishlistExport({ miniatureId: second }).totalCount, 1);
 });
-void test("shopping order groups canonical normalized brands then projectCount descending/name/id; custom under Custom", () => {
+void test("shopping order groups canonical normalized brands then name/id alphabetically, ignoring project count; custom under Custom", () => {
   const a = paint("Zeta", "acme", uuid(901)),
     b = paint("Alpha", "Acme", uuid(902)),
     tieZ = paint("Équal", "Acme", uuid(904)),
@@ -282,7 +282,7 @@ void test("shopping order groups canonical normalized brands then projectCount d
   requirement(miniature("Second"), a);
   requirement(miniature("Third"), b);
   const all = readWishlist({ first: 100 }).shopping.nodes;
-  assert.deepEqual(ids(all), [a, b, tieA, tieZ, custom, last]);
+  assert.deepEqual(ids(all), [b, tieA, tieZ, a, custom, last]);
   assert.equal(all.find((r) => r.id === custom)!.brandGroup, "Custom");
   let cursor: string | null | undefined;
   const collected: string[] = [];

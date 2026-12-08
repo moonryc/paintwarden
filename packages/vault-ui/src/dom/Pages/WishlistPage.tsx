@@ -75,7 +75,6 @@ export function WishlistPage({ onBrowsePaints }: { onBrowsePaints?: () => void }
     return [...list.rows, ...extra].sort(
       (a, b) =>
         compare(normalized(a.brandGroup), normalized(b.brandGroup)) ||
-        b.projectCount - a.projectCount ||
         compare(normalized(a.paint.name), normalized(b.paint.name)) ||
         compare(a.paint.id, b.paint.id),
     );

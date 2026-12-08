@@ -39,8 +39,11 @@ const byNeed = (a: Row, b: Row) =>
   b.projectCount - a.projectCount ||
   compare(normalized(a.paint.name), normalized(b.paint.name)) ||
   compare(a.id, b.id);
+// Shopping is alphabetical: brand group, then paint name, then ID as a stable tie-break.
 const byShopping = (a: Row, b: Row) =>
-  compare(normalized(a.brandGroup), normalized(b.brandGroup)) || byNeed(a, b);
+  compare(normalized(a.brandGroup), normalized(b.brandGroup)) ||
+  compare(normalized(a.paint.name), normalized(b.paint.name)) ||
+  compare(a.id, b.id);
 
 type Aggregate = ReturnType<typeof build>;
 let cached: Aggregate | undefined;
