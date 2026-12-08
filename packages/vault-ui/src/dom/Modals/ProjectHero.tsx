@@ -107,8 +107,8 @@ export function ProjectHero({
           component="span"
           sx={{
             position: "absolute",
-            top: "1rem",
-            left: "1rem",
+            top: "calc(1rem + env(safe-area-inset-top))",
+            left: "calc(1rem + env(safe-area-inset-left))",
             display: "grid",
             height: "2.25rem",
             width: "2.25rem",

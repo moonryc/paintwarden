@@ -31,8 +31,9 @@ export function ProjectDrawerFrame({
           sx={{
             boxSizing: "border-box",
             position: "absolute",
-            top: "0.75rem",
-            right: "0.75rem",
+            // Stay below the iOS status bar (the app draws under it with viewport-fit=cover).
+            top: "calc(0.75rem + env(safe-area-inset-top))",
+            right: "calc(0.75rem + env(safe-area-inset-right))",
             height: "2.5rem",
             width: "2.5rem",
             borderRadius: "calc(infinity * 1px)",
@@ -43,7 +44,10 @@ export function ProjectDrawerFrame({
               bgcolor: "color-mix(in oklab, var(--scrim) 45%, transparent)",
               "@media (hover: hover)": { bgcolor: "color-mix(in oklab, var(--scrim) 60%, transparent)" },
             },
-            [up.md]: { top: "1rem", right: "1rem" },
+            [up.md]: {
+              top: "calc(1rem + env(safe-area-inset-top))",
+              right: "calc(1rem + env(safe-area-inset-right))",
+            },
           }}
         >
           <X size={18} />
