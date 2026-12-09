@@ -74,6 +74,7 @@ export function ProjectDrawerFrame({
             height: "100dvh",
             maxHeight: "100dvh",
             overflowY: "auto",
+            overscrollBehavior: "none",
             borderRadius: "0",
             bgcolor: "var(--canvas)",
           },

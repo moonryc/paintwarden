@@ -83,6 +83,7 @@ export function CrashScreen({ error }: { error: Error }) {
             overflowWrap: "anywhere",
             maxHeight: 160,
             overflow: "auto",
+            overscrollBehavior: "none",
           }}
         >
           {error.message || String(error)}
@@ -106,6 +107,7 @@ export function CrashScreen({ error }: { error: Error }) {
               overflowWrap: "anywhere",
               maxHeight: 240,
               overflow: "auto",
+              overscrollBehavior: "none",
             }}
           >
             {error.stack || error.message || String(error)}

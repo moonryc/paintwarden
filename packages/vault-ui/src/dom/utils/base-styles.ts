@@ -1,6 +1,17 @@
 import { themeVars } from "../theme-tokens";
 
 const NO_OVERSCROLL_STYLE_ID = "paintwarden-no-overscroll";
+const NO_OVERSCROLL_SURFACES = [
+  ".MuiPopover-paper",
+  ".MuiMenu-paper",
+  ".MuiAutocomplete-listbox",
+  ".MuiAutocomplete-paper",
+  ".MuiDialog-paper",
+  ".MuiDialog-container",
+  ".MuiDialogContent-root",
+  ".MuiDrawer-paper",
+  ".MuiTableContainer-root",
+];
 
 // Puts the palette variables and the page's base typography on the document, as the web app,
 // the desktop app and Storybook all expect.
@@ -30,12 +41,14 @@ export function installBaseStyles() {
     WebkitTextSizeAdjust: "100%",
     width: "100%",
   });
-  // No overscroll bounce, glow or scroll chaining anywhere in the app: every scroll container,
-  // including MUI menus, popovers, drawers and lists, stops at its edge in both directions.
+  // No overscroll bounce, glow or scroll chaining in MUI's scrolling surfaces (menus, popovers,
+  // autocomplete lists, dialogs, drawers, tables); app scroll areas set it in their own sx.
+  // Never apply it to every element: Chromium then lets an overflow:hidden element (a clipped
+  // card or option) capture the mouse wheel, so the page or list under the cursor stops scrolling.
   if (!document.getElementById(NO_OVERSCROLL_STYLE_ID)) {
     const style = document.createElement("style");
     style.id = NO_OVERSCROLL_STYLE_ID;
-    style.textContent = "*, *::before, *::after { overscroll-behavior: none; }";
+    style.textContent = `${NO_OVERSCROLL_SURFACES.join(", ")} { overscroll-behavior: none; }`;
     document.head.append(style);
   }
   const root = document.getElementById("root");

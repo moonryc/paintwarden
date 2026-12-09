@@ -65,7 +65,15 @@ export function BulkDeleteDialog({
           component="ul"
           aria-label={label}
           tabIndex={0}
-          sx={{ m: 0, pl: 3, pr: 1, maxHeight: "40dvh", overflowY: "auto", overflowWrap: "anywhere" }}
+          sx={{
+            m: 0,
+            pl: 3,
+            pr: 1,
+            maxHeight: "40dvh",
+            overflowY: "auto",
+            overscrollBehavior: "none",
+            overflowWrap: "anywhere",
+          }}
         >
           {items.map((item) => (
             <li key={item.id}>{item.name}</li>

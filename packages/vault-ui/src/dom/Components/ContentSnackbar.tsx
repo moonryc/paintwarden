@@ -33,6 +33,7 @@ export function ContentSnackbar({ children, ...props }: Omit<SnackbarProps, "sx"
             overflowWrap: "anywhere",
             maxHeight: "calc(100dvh - 10rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))",
             overflowY: "auto",
+            overscrollBehavior: "none",
             "& .MuiAlert-root": { width: "100%", boxSizing: "border-box", minWidth: 0 },
             "& .MuiAlert-message": { minWidth: 0 },
             "& .MuiAlert-action": { flexWrap: "wrap", alignItems: "center", justifyContent: "flex-end" },

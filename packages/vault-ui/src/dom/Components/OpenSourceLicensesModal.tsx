@@ -49,6 +49,7 @@ export function OpenSourceLicensesModal({ onClose }: { onClose: () => void }) {
             flex: 1,
             minHeight: 0,
             overflowY: "auto",
+            overscrollBehavior: "none",
             whiteSpace: "pre-wrap",
             overflowWrap: "anywhere",
             fontSize: 13,

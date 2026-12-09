@@ -18,7 +18,13 @@ function ReleaseNotes({ notes }: { notes?: string }) {
       <Typography
         component="div"
         variant="body2"
-        sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere", maxHeight: 200, overflowY: "auto" }}
+        sx={{
+          whiteSpace: "pre-wrap",
+          overflowWrap: "anywhere",
+          maxHeight: 200,
+          overflowY: "auto",
+          overscrollBehavior: "none",
+        }}
       >
         {notes}
       </Typography>

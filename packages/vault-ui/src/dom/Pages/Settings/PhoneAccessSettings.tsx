@@ -133,7 +133,13 @@ export function PhoneAccessSettings() {
         role="region"
         aria-label={t("phoneAccess.title")}
         tabIndex={0}
-        sx={{ height: "24rem", overflowY: "auto", scrollbarGutter: "stable", pr: 1 }}
+        sx={{
+          height: "24rem",
+          overflowY: "auto",
+          overscrollBehavior: "none",
+          scrollbarGutter: "stable",
+          pr: 1,
+        }}
       >
         <Box
           aria-hidden="true"
