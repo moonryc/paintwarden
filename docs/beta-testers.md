@@ -1,6 +1,6 @@
 # Paintwarden beta: start here
 
-This **1.0.0-beta.1 friends-and-family beta** is a preview, not a finished release.
+This **1.0.0-beta.1 public beta** is a preview, not a finished release.
 Expect rough edges; please use test data or keep independent backups of anything
 important. Paintwarden is source-available under [PolyForm Noncommercial 1.0.0](../LICENSE),
 not an unrestricted open-source license. Personal, non-commercial testing is welcome.

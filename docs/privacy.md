@@ -94,7 +94,11 @@ and [private security reporting](../SECURITY.md).
 ## Product website
 
 The product website is separate from your vault. We keep aggregate visit counts
-for the website and delete raw access logs within 7 days. The website stores your
+for the website and delete raw access logs within 7 days. Outbound download,
+repository and release links use same-origin `/go/` redirects; their aggregate
+request counts measure clicks, not completed downloads or unique people. This
+uses no analytics cookies, JavaScript trackers or third-party analytics service.
+The website stores your
 chosen language in browser local storage. This website policy does not set the
 retention of your own server logs, app/OS logs or third-party service logs.
 

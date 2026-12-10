@@ -21,19 +21,29 @@ import { useState, type ReactNode } from "react";
 
 import { CtaBand, IconTile, PageIntro, Surface, serif } from "../components/primitives";
 import { siteT as t } from "../i18n";
-import { betaTesterGuide, releases, releasesAvailable, repository } from "../links";
+import {
+  betaTesterGuide,
+  desktopDownloads,
+  githubRedirect,
+  releasesAvailable,
+  releasesRedirect,
+} from "../links";
 
 type Choice = "desktop" | "server";
 
 const platforms = () => [
   {
     platform: "macOS",
+    download: desktopDownloads.mac,
+    downloadLabel: t("download.macDownload"),
     icon: <Apple />,
     requirements: t("download.macRequirements"),
     installers: t("download.macInstallers"),
   },
   {
     platform: "Windows",
+    download: desktopDownloads.windows,
+    downloadLabel: t("download.windowsDownload"),
     icon: <Microsoft />,
     requirements: t("download.windowsRequirements"),
     installers: t("download.windowsInstallers"),
@@ -209,7 +219,7 @@ function DesktopPanel() {
               {item.installers}
             </Typography>
             <Button
-              href={releases}
+              href={item.download}
               target="_blank"
               rel="noreferrer"
               variant="contained"
@@ -217,11 +227,20 @@ function DesktopPanel() {
               endIcon={<OpenInNewIcon />}
               sx={{ alignSelf: "start", mt: "auto" }}
             >
-              {t("download.viewReleases")}
+              {item.downloadLabel}
             </Button>
           </Surface>
         ))}
       </Box>
+      <Button
+        href={releasesRedirect}
+        target="_blank"
+        rel="noreferrer"
+        endIcon={<OpenInNewIcon />}
+        sx={{ mt: 2 }}
+      >
+        {t("download.viewReleases")}
+      </Button>
       <Alert severity="info" sx={{ mt: 2 }}>
         {t("download.linuxRequirements")}
       </Alert>
@@ -332,7 +351,7 @@ function ServerPanel() {
           ]}
         />
         <Button
-          href={`${repository}#docker-compose-setup`}
+          href={`${githubRedirect}#docker-compose-setup`}
           target="_blank"
           rel="noreferrer"
           variant="outlined"

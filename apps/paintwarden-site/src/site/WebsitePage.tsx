@@ -19,7 +19,15 @@ import { useEffect, useState } from "react";
 
 import { Wordmark } from "./components/primitives";
 import { siteT as t, useSiteLanguage, languages } from "./i18n";
-import { betaTesterGuide, koFi, releases, releasesAvailable, repository, securityReport } from "./links";
+import {
+  betaTesterGuide,
+  githubRedirect,
+  koFi,
+  releasesAvailable,
+  releasesRedirect,
+  repository,
+  securityReport,
+} from "./links";
 import { DocsPage } from "./pages/DocsPage";
 import { DownloadPage } from "./pages/DownloadPage";
 import { FaqPage } from "./pages/FaqPage";
@@ -79,12 +87,39 @@ function Header({
         }}
       >
         <Box
-          component="a"
-          href="/"
-          aria-label={t("website.paintwardenHome")}
-          sx={{ textDecoration: "none", borderRadius: "12px", mr: "auto", ...focusRing }}
+          sx={{ display: "flex", alignItems: "center", minWidth: 0, gap: { xs: 0.75, sm: 1.5 }, mr: "auto" }}
         >
-          <Wordmark />
+          <Box
+            component="a"
+            href="/"
+            aria-label={t("website.paintwardenHome")}
+            sx={{ textDecoration: "none", borderRadius: "12px", flexShrink: 0, ...focusRing }}
+          >
+            <Box sx={{ display: { xs: "block", sm: "none" } }}>
+              <Wordmark size="sm" />
+            </Box>
+            <Box sx={{ display: { xs: "none", sm: "block" } }}>
+              <Wordmark />
+            </Box>
+          </Box>
+          <Box
+            component="span"
+            sx={{
+              px: 1,
+              py: 0.3,
+              borderRadius: 999,
+              border: "1px solid var(--gold)",
+              color: "var(--gold-text)",
+              bgcolor: "var(--gold-soft)",
+              fontSize: 11,
+              fontWeight: 700,
+              lineHeight: 1.2,
+              textAlign: "center",
+              overflowWrap: "anywhere",
+            }}
+          >
+            {t("website.betaLabel")}
+          </Box>
         </Box>
         <Box
           component="nav"
@@ -318,12 +353,12 @@ function Footer() {
             {releasesAvailable && (
               <>
                 <li>
-                  <Box component="a" href={repository} target="_blank" rel="noreferrer" sx={footerLink}>
+                  <Box component="a" href={githubRedirect} target="_blank" rel="noreferrer" sx={footerLink}>
                     <GitHub sx={{ fontSize: 17 }} /> {t("website.sourceCode")}
                   </Box>
                 </li>
                 <li>
-                  <Box component="a" href={releases} target="_blank" rel="noreferrer" sx={footerLink}>
+                  <Box component="a" href={releasesRedirect} target="_blank" rel="noreferrer" sx={footerLink}>
                     <OpenInNewIcon sx={{ fontSize: 17 }} /> {t("website.releases")}
                   </Box>
                 </li>

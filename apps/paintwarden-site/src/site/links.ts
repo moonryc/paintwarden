@@ -2,7 +2,10 @@
 export const releasesAvailable = import.meta.env.PUBLIC_RELEASES_AVAILABLE === "true";
 
 export const repository = "https://github.com/moonryc/paintwarden";
-export const releases = `${repository}/releases`;
+// Same-origin routes count outbound clicks without JavaScript; nginx owns the beta tag and asset URLs.
+export const githubRedirect = "/go/github";
+export const releasesRedirect = "/go/releases";
+export const desktopDownloads = { mac: "/go/download/mac", windows: "/go/download/windows" };
 export const koFi = "https://ko-fi.com/moonryc";
 
 export const betaTesterGuide = `${repository}/blob/main/docs/beta-testers.md`;

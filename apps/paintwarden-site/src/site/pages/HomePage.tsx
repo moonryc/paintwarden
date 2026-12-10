@@ -185,6 +185,7 @@ function Hero() {
                 color: "var(--gold-text)",
                 fontSize: 11,
                 fontWeight: 700,
+                flexShrink: 0,
               }}
             >
               {t("home.new")}
@@ -218,6 +219,9 @@ function Hero() {
             }}
           >
             {t("home.paintwardenKeepsYourPaintsMiniaturesAndColorRecipesTogether")}
+          </Typography>
+          <Typography sx={{ color: "var(--gold-text)", fontSize: 14, lineHeight: 1.5, mb: 2.5 }}>
+            {t("home.betaNote")}
           </Typography>
           <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.5 }}>
             <Button

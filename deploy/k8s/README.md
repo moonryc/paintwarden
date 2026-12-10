@@ -78,3 +78,20 @@ default private mode plus restored public mode, all 13 notice translations).
 Rollback a later site release: `kubectl -n websites rollout undo deployment/paintwarden-site`.
 Remove only this site: `kubectl delete -f /root/REPOS/infrastructure/k3s/paintwarden-site/manifest.yaml`.
 Never run a cluster-wide/image/volume prune on this shared server.
+
+## Cookie-free outbound click counts
+
+The public build uses same-origin nginx redirects so the existing aggregate
+access-log counter can count outbound clicks without cookies, browser trackers,
+or another analytics service. Each exact route returns **302** with
+`Cache-Control: no-store` and the normal site security headers:
+
+- `/go/download/mac`: current release's Apple silicon DMG
+- `/go/download/windows`: current release's Windows x64 EXE
+- `/go/github`: repository root (client-side README anchors are preserved)
+- `/go/releases`: releases list, including prereleases
+
+All redirect targets live in `nginx.conf`; change `$release_version` for the next
+release. Direct repository file, issue and security links remain untracked.
+These paths count redirect requests, not completed downloads or unique people.
+Only publish the release-enabled site after both installer targets exist.

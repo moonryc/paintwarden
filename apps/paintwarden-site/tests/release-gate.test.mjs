@@ -13,7 +13,7 @@ const site = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const root = resolve(site, "../..");
 const astroCli = join(dirname(createRequire(import.meta.url).resolve("astro/package.json")), "bin/astro.mjs");
 const repository = "https://github.com/moonryc/paintwarden";
-const notice = "Downloads coming soon: Paintwarden is in a private beta";
+const notice = "Paintwarden public beta: downloads will appear here when the release is published.";
 
 test("Nx build caching distinguishes private and public release gates", () => {
   const config = JSON.parse(readFileSync(join(root, "nx.json"), "utf8"));
@@ -71,8 +71,12 @@ test("built default site hides private links and setup; opt-in restores them", {
     const hidden = build(join(temporary, "private"));
     for (const page of ["", "download", "docs", "faq", "licenses", "phone", "report-a-bug"]) {
       assert.ok(!/demo[- ]plugin|demo ZIP|starter plugin/i.test(hidden(page)), `${page}: demo promotion`);
+      assert.ok(hidden(page).includes(">Beta</span>"), `${page}: beta label`);
       const links = hrefs(hidden(page));
-      assert.ok(!links.some((href) => href.startsWith(repository)), `${page}: private link`);
+      assert.ok(
+        !links.some((href) => href.startsWith(repository) || href.startsWith("/go/")),
+        `${page}: gated link`,
+      );
       assert.ok(links.includes("/licenses/"), `${page}: local notices`);
       assert.ok(links.includes("/LICENSE"), `${page}: local license`);
     }
@@ -95,6 +99,7 @@ test("built default site hides private links and setup; opt-in restores them", {
       assert.ok(report.includes(text), `bug guide missing ${text}`);
     assert.ok(hrefs(report).includes("/privacy.md"));
     const homepage = hidden("");
+    assert.ok(homepage.includes("Public beta 1.0.0-beta.1"));
     assert.ok(homepage.includes("Use Paintwarden on your phone"));
     assert.ok(homepage.includes("The Paintwarden app doesn’t collect your data."));
     assert.ok(homepage.includes("/phone/"));
@@ -160,9 +165,11 @@ test("built default site hides private links and setup; opt-in restores them", {
     assert.ok(publicDownload.includes("docker compose up -d --build"));
     assert.ok(publicDownload.includes('id="desktop-panel"'));
     assert.ok(publicDownload.includes('id="server-panel"'));
-    assert.ok(hrefs(publicDownload).includes(`${repository}/releases`));
+    for (const href of ["/go/download/mac", "/go/download/windows"])
+      assert.ok(hrefs(publicDownload).includes(href), `download missing tracked link ${href}`);
     for (const href of [
-      repository,
+      "/go/github",
+      "/go/releases",
       `${repository}/blob/main/LICENSE`,
       `${repository}/blob/main/docs/beta-testers.md`,
       "/privacy.md",
@@ -170,10 +177,7 @@ test("built default site hides private links and setup; opt-in restores them", {
     ]) {
       assert.ok(hrefs(publicSite("")).includes(href), `public footer missing ${href}`);
     }
-    for (const href of [
-      `${repository}/blob/main/docs/source-format.md`,
-      `${repository}#storage-and-backups`,
-    ]) {
+    for (const href of [`${repository}/blob/main/docs/source-format.md`, "/go/github#storage-and-backups"]) {
       assert.ok(hrefs(publicSite("docs")).includes(href), `public docs missing ${href}`);
     }
   } finally {

@@ -13,7 +13,7 @@ import type { ComponentType, ReactNode } from "react";
 
 import { CtaBand, IconTile, PageIntro, Screenshot, Surface, serif } from "../components/primitives";
 import { siteT as t } from "../i18n";
-import { releasesAvailable, repository } from "../links";
+import { githubRedirect, releasesAvailable, repository } from "../links";
 
 const steps = () => [
   {
@@ -205,7 +205,7 @@ const sections = (): Section[] => [
         <p>
           {strong(t("docs.restoreFromABackup"))} {t("docs.showsWhatTheFileContainsThenEitherMergesItInto")}{" "}
           <a
-            href={releasesAvailable ? `${repository}#storage-and-backups` : undefined}
+            href={releasesAvailable ? `${githubRedirect}#storage-and-backups` : undefined}
             target="_blank"
             rel="noreferrer"
           >
