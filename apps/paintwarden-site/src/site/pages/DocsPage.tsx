@@ -168,6 +168,7 @@ const sections = (): Section[] => [
     },
     body: (
       <>
+        <p>{t("docs.betaToolsNote")}</p>
         <p>
           {strong(t("docs.paintCompare"))} {t("docs.ranksCatalogPaintsByScreenColorSimilarityWithNotesOn")}
         </p>

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, mkdtemp, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, writeFile } from "node:fs/promises";
 import net from "node:net";
 import os from "node:os";
 import path from "node:path";
@@ -220,6 +220,12 @@ try {
   await page.locator('input[autocomplete="new-password"]').fill("Fictional-vault-only-2026!");
   await page.getByRole("button", { name: "Create account", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Workbench", exact: true, level: 1 })).toBeVisible();
+  // Public screenshots include opt-in beta tools; leave the production default off.
+  const optIn = await page.request.post("/api/auth/beta-features", {
+    data: { betaFeatures: true },
+  });
+  assert.equal(optIn.status(), 200, await optIn.text());
+  await page.reload();
   const gql = async (query, variables = {}) => {
     const r = await page.request.post("/api/graphql", { data: { query, variables } });
     const b = await r.json();
@@ -383,12 +389,15 @@ try {
     storageState: storage,
     viewport: { width: 1440, height: 1050 },
   });
-  await illustration.addInitScript(() => {
+  const desktopVersion = JSON.parse(
+    await readFile(path.join(repo, "apps/paintwarden-electron/package.json"), "utf8"),
+  ).version;
+  await illustration.addInitScript((currentVersion) => {
     window.paintwardenDesktop = {
       getConnection: async () => ({ mode: "local" }),
       getLanguage: async () => "en",
       setLanguage: async (language) => language,
-      getUpdateState: async () => ({ status: "disabled", currentVersion: "1.0.0", version: null }),
+      getUpdateState: async () => ({ status: "disabled", currentVersion, version: null }),
       onUpdateState: () => () => {},
       getPhoneAccess: async () => ({
         available: true,
@@ -398,7 +407,7 @@ try {
         tailscale: true,
       }),
     };
-  });
+  }, desktopVersion);
   const settings = await illustration.newPage();
   settings.on("pageerror", (error) => errors.push(String(error)));
   await settings.goto("/");
@@ -407,6 +416,21 @@ try {
   const qr = settings.getByRole("img", { name: "QR code for http://192.0.2.10:48177", exact: true });
   await expect(qr).toBeVisible();
   await qr.scrollIntoViewIfNeeded();
+  // The phone-access region scrolls internally: leave the QR fully visible without
+  // cutting through the preceding network-hint line at the top of that region.
+  await qr.evaluate((image) => {
+    const region = image.closest('[role="region"]');
+    const hint = [...region.querySelectorAll("p")].find((paragraph) =>
+      paragraph.textContent?.startsWith("Connect your phone to the same Wi-Fi"),
+    );
+    if (!hint) throw Error("Phone-access network hint not found");
+    region.scrollTop +=
+      Math.ceil(hint.getBoundingClientRect().bottom - region.getBoundingClientRect().top) + 2;
+    const imageBox = image.getBoundingClientRect();
+    const regionBox = region.getBoundingClientRect();
+    if (imageBox.top < regionBox.top || imageBox.bottom > regionBox.bottom)
+      throw Error("Phone-access QR no longer fully visible");
+  });
   await settings.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
@@ -420,7 +444,9 @@ try {
   await sharp(qrImage)
     .webp({ quality: 88, effort: 6 })
     .toFile(path.join(repo, "apps/paintwarden-site/public/images/phone-access-settings.webp"));
-  checks.push("Settings QR illustration: real UI with documentation-only sample addresses/bridge");
+  checks.push(
+    `Settings QR illustration: real UI with documentation-only sample addresses/bridge; desktop ${desktopVersion}`,
+  );
   await illustration.close();
   assert.deepEqual(errors, []);
 } finally {
