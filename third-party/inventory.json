@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lockSha256": "4e5b245212c847fb4266102bbb6dfd5d16b631fe05c967df85dec53240f709a9",
+  "lockSha256": "ddbf6d88f62e5003d0ab93364d3da5fc27e6c522b7cfe5c5993730a5da39d531",
   "scope": "All non-dev locked npm locations (including site build tools and all OS/CPU options), plus tools physically copied by server staging. Not every listed component ships on every platform. WASM options are inventoried but deliberately excluded from native desktop/Docker artifacts.",
   "packages": [
     {
@@ -4272,13 +4272,13 @@
     {
       "location": "node_modules/css-what",
       "name": "css-what",
-      "version": "7.0.0",
-      "integrity": "sha512-wD5oz5xibMOPHzy13CyGmogB3phdvcDaB5t0W/Nr5Z2O/agcB8YwOz6e2Lsp10pNDzBoDO9nVa3RGs/2BttpHQ==",
-      "resolved": "https://registry.npmjs.org/css-what/-/css-what-7.0.0.tgz",
+      "version": "8.1.0",
+      "integrity": "sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ==",
+      "resolved": "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz",
       "license": "BSD-2-Clause",
       "classification": "permissive",
       "files": [
-        "npm/css-what@7.0.0/LICENSE"
+        "npm/css-what@8.1.0/LICENSE"
       ]
     },
     {
@@ -9263,7 +9263,7 @@
     "npm/css-select@6.0.0/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
     "npm/css-tree@2.2.1/LICENSE": "be1fdbf86bfd2c72d8bce3b46fb28b24dd5e147b7d299c810c599509ddc0a66e",
     "npm/css-tree@3.2.1/LICENSE": "719a251ceca49c057ea90a1152af6546b767ec88e6d573bb6324454267b32c22",
-    "npm/css-what@7.0.0/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "npm/css-what@8.1.0/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
     "npm/csso@5.0.5/LICENSE": "911677be838162004a194bc653a2d6854ae5f55ea18270a456e841aa34caae56",
     "npm/csstype@3.2.3/LICENSE": "11d55bd4541c75ee7879547ac49089c489163dae49551389713c3d026cab383e",
     "npm/debug@4.4.3/LICENSE": "3a61c6c96caf5c1d9b623fb9b04c822b783dfcb78aa7e49c76a3f643e6ed7f95",

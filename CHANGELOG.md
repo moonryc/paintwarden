@@ -24,6 +24,7 @@ Welcome to the first public Paintwarden beta! It helps you keep your painting pl
 
 ### Changed
 
+- Updated SVG selector parsing and WebSocket dependencies to address published security advisories.
 - First-owner setup no longer requires a setup code by default: the first visitor can create the owner with a username and password of at least 12 characters. Restrict access until setup is complete so someone else cannot claim the vault first. Set `PAINTWARDEN_REQUIRE_SETUP_CODE=1` to restore the log-code requirement for non-loopback servers; local-only servers remain exempt.
 
 ### Known limitations

@@ -19431,11 +19431,11 @@ THE SOFTWARE.
 
 
 ========================================================================
-css-what 7.0.0
+css-what 8.1.0
 License: BSD-2-Clause
-Source: https://registry.npmjs.org/css-what/-/css-what-7.0.0.tgz
+Source: https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz
 
---- npm/css-what@7.0.0/LICENSE ---
+--- npm/css-what@8.1.0/LICENSE ---
 Copyright (c) Felix Böhm
 All rights reserved.
 
