@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lockSha256": "ddbf6d88f62e5003d0ab93364d3da5fc27e6c522b7cfe5c5993730a5da39d531",
+  "lockSha256": "b988b12d0776234a8f7573e158d57b09f4d700acf2e6bf17e2af0615397a1793",
   "scope": "All non-dev locked npm locations (including site build tools and all OS/CPU options), plus tools physically copied by server staging. Not every listed component ships on every platform. WASM options are inventoried but deliberately excluded from native desktop/Docker artifacts.",
   "packages": [
     {
@@ -1132,15 +1132,39 @@
       ]
     },
     {
-      "location": "node_modules/@astrojs/react/node_modules/vite",
-      "name": "vite",
-      "version": "8.3.5",
-      "integrity": "sha512-z1YpjieJ9g0ebTmQpLBv/oq9E3F9EIlOe+7LahW8SrE3LTiG3udBRUXQOlYXP9b+IC2q2phHeVxj9xGlw34OEQ==",
-      "resolved": "https://registry.npmjs.org/vite/-/vite-8.3.5.tgz",
+      "location": "node_modules/@astrojs/react/node_modules/postcss",
+      "name": "postcss",
+      "version": "8.5.34",
+      "integrity": "sha512-P1Qzj0XXZjMda74C7qiVnBG90UKNbyNUAOeQRBW8X63RsIMV57gevRqjnkELdwtZ/S2/uQFksJhmwuN8xShLPw==",
+      "resolved": "https://registry.npmjs.org/postcss/-/postcss-8.5.34.tgz",
       "license": "MIT",
       "classification": "permissive",
       "files": [
-        "npm/vite@8.3.5/LICENSE.md"
+        "npm/postcss@8.5.34/LICENSE"
+      ]
+    },
+    {
+      "location": "node_modules/@astrojs/react/node_modules/vite",
+      "name": "vite",
+      "version": "8.4.0",
+      "integrity": "sha512-X2nUJg+9cutlz3hzqyO6p+WTwk9H257DjwAEf9EQYUFrQbDItmetadi9gYmb+l7VDy4r3VXLUnmLTwuPmzejDw==",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-8.4.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/vite@8.4.0/LICENSE.md"
+      ]
+    },
+    {
+      "location": "node_modules/@astrojs/react/node_modules/vite/node_modules/rolldown",
+      "name": "rolldown",
+      "version": "1.3.4",
+      "integrity": "sha512-p2rq4bfBmF0M6yaR8+A89fbkBQynZI2fxUW4G07eq9kpctAkpo7q5BZ4X4Mo4XZ7HHROu33cX9PeopUFN6u+2Q==",
+      "resolved": "https://registry.npmjs.org/rolldown/-/rolldown-1.3.4.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/rolldown@1.3.4/LICENSE"
       ]
     },
     {
@@ -4512,13 +4536,61 @@
     {
       "location": "node_modules/domutils",
       "name": "domutils",
-      "version": "3.2.2",
-      "integrity": "sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==",
-      "resolved": "https://registry.npmjs.org/domutils/-/domutils-3.2.2.tgz",
+      "version": "4.1.2",
+      "integrity": "sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==",
+      "resolved": "https://registry.npmjs.org/domutils/-/domutils-4.1.2.tgz",
       "license": "BSD-2-Clause",
       "classification": "permissive",
       "files": [
-        "npm/domutils@3.2.2/LICENSE"
+        "npm/domutils@4.1.2/LICENSE"
+      ]
+    },
+    {
+      "location": "node_modules/domutils/node_modules/dom-serializer",
+      "name": "dom-serializer",
+      "version": "3.2.0",
+      "integrity": "sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==",
+      "resolved": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz",
+      "license": "MIT",
+      "classification": "permissive",
+      "files": [
+        "npm/dom-serializer@3.2.0/LICENSE"
+      ]
+    },
+    {
+      "location": "node_modules/domutils/node_modules/dom-serializer/node_modules/entities",
+      "name": "entities",
+      "version": "9.0.0",
+      "integrity": "sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==",
+      "resolved": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
+      "license": "BSD-2-Clause",
+      "classification": "permissive",
+      "files": [
+        "npm/entities@9.0.0/LICENSE"
+      ]
+    },
+    {
+      "location": "node_modules/domutils/node_modules/domelementtype",
+      "name": "domelementtype",
+      "version": "3.0.0",
+      "integrity": "sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==",
+      "resolved": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz",
+      "license": "BSD-2-Clause",
+      "classification": "permissive",
+      "files": [
+        "npm/domelementtype@3.0.0/LICENSE"
+      ]
+    },
+    {
+      "location": "node_modules/domutils/node_modules/domhandler",
+      "name": "domhandler",
+      "version": "6.0.1",
+      "integrity": "sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==",
+      "resolved": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz",
+      "license": "BSD-2-Clause",
+      "classification": "permissive",
+      "files": [
+        "npm/domhandler@6.0.1/LICENSE"
       ]
     },
     {
@@ -4920,13 +4992,13 @@
     {
       "location": "node_modules/electron-updater/node_modules/semver",
       "name": "semver",
-      "version": "7.7.4",
-      "integrity": "sha512-vFKC2IEtQnVhpT78h1Yp8wzwrf8CM+MzKMHGJZfBtzhZNycRFnXsHk6E5TxIkkMsgNS7mdX3AGB7x2QM2di4lA==",
-      "resolved": "https://registry.npmjs.org/semver/-/semver-7.7.4.tgz",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "resolved": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
       "license": "ISC",
       "classification": "permissive",
       "files": [
-        "npm/semver@7.7.4/LICENSE"
+        "npm/semver@7.8.6/LICENSE"
       ]
     },
     {
@@ -7973,13 +8045,13 @@
     {
       "location": "node_modules/vite",
       "name": "vite",
-      "version": "7.3.7",
-      "integrity": "sha512-AHEzTORMbi7/7aXp7w7KZ5+DCUdSeLsJz0grY8xHpc9DHdYb0vQu6DqJfm2tOw3gDExNgPgnJTXxM6syYFHaCA==",
-      "resolved": "https://registry.npmjs.org/vite/-/vite-7.3.7.tgz",
+      "version": "7.3.8",
+      "integrity": "sha512-3tTi78MAKhVk9h+YZVXMQ8POmneJuE97QUPAWtJghHzhH7BAyiqQOC2KZh1DWOsu/USB2cRXhznPByaabvYXfw==",
+      "resolved": "https://registry.npmjs.org/vite/-/vite-7.3.8.tgz",
       "license": "MIT",
       "classification": "permissive",
       "files": [
-        "npm/vite@7.3.7/LICENSE.md"
+        "npm/vite@7.3.8/LICENSE.md"
       ]
     },
     {
@@ -9279,9 +9351,12 @@
     "npm/dijkstrajs@1.0.3/LICENSE.md": "c46324e45a005413535a6fb7a97e9eacd3cc6bf30335b7d5c10b8ee3af9e60c2",
     "npm/dom-helpers@5.2.1/LICENSE": "1b0a9ba95a67bc484e028b13c61b83fc5aa1ca7957d1e2d43c2b0f70d9e9dd45",
     "npm/dom-serializer@2.0.0/LICENSE": "94cfe87de9b178e8fee313a19178e625129e2ce559db32e772e7bd95114ee6ff",
+    "npm/dom-serializer@3.2.0/LICENSE": "fd495b1bdd024995c6b3bd612584a4e37513250317bb5a6586f62c7756f9aff1",
     "npm/domelementtype@2.3.0/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "npm/domelementtype@3.0.0/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
     "npm/domhandler@5.0.3/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
-    "npm/domutils@3.2.2/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "npm/domhandler@6.0.1/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "npm/domutils@4.1.2/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
     "npm/drizzle-orm@0.45.2/README.md": "95713908300b712f1016419a73fa63cd908b2226fc9635e484736e2a6b6d227c",
     "npm/dset@3.1.4/license": "306fa513e39b23a6e8747520de761809d206b99800ef41907b530226574c59ae",
     "npm/dunder-proto@1.0.1/LICENSE": "2b770a704c15de238c3f622b01b0044ddd60b49ee30608ea6991ebf19db7a7a1",
@@ -9290,6 +9365,7 @@
     "npm/emoji-regex@8.0.0/LICENSE-MIT.txt": "483acb265f182907d1caf6cff9c16c96f31325ed23792832cc5d8b12d5f88c8a",
     "npm/encodeurl@2.0.0/LICENSE": "7585ea7bba616ccbbe43cb54ecb67956688c3c5641bb84f3099a652a73193afe",
     "npm/entities@4.5.0/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+    "npm/entities@9.0.0/LICENSE": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
     "npm/error-ex@1.3.4/LICENSE": "92b07a2e5b0e051d37dde85042c736d6d551cfcbc0983f39d7ef903b3986bbc1",
     "npm/es-define-property@1.0.1/LICENSE": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
     "npm/es-errors@1.3.0/LICENSE": "5e325595b4ea8cfec3802f545b1def5d7b73e4a5b8e9ba63e32a320f67732292",
@@ -9488,7 +9564,6 @@
     "npm/satteri@0.11.7/LICENSE": "902c04ca47795eb6e9b2a2f178a9d9e62f5330988a8d6e1818ee33aeb0f426c1",
     "npm/sax@1.6.1/LICENSE.md": "8a1af140fdfbf5afd3df27f7e662f989c5b963a300020dfafce42033cae9e004",
     "npm/scheduler@0.27.0/LICENSE": "da6d3703ed11cbe42bd212c725957c98da23cbff1998c05fa4b3d976d1a58e93",
-    "npm/semver@7.7.4/LICENSE": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
     "npm/semver@7.8.6/LICENSE": "4ec3d4c66cd87f5c8d8ad911b10f99bf27cb00cdfcff82621956e379186b016b",
     "npm/send@1.2.1/LICENSE": "25a328069fe771f8ed5b6f983ed4b0e6c84b3312ac0f69b28c3d52dc277962c9",
     "npm/serve-static@2.2.1/LICENSE": "63b9a188d7d43e64b0558b7115255045b9fe20a5fc3ff483421cb899e7f52bcb",
@@ -9559,8 +9634,7 @@
     "npm/verkit@0.5.0/LICENSE": "9bdd8f6bcee5d0e8ae77dc278122ee2a9c87395490fc1a2c6b132ad63be79c71",
     "npm/vfile-message@4.0.3/license": "dd1081884a92952802f4803110a6bb543acea9a814c786d58605b4c1219b5ebb",
     "npm/vfile@6.0.3/license": "05811400116ed61f1a7693b78fe8ca6598c155a12f3978e609db4df648a4cb3d",
-    "npm/vite@7.3.7/LICENSE.md": "a77a1c089806b39ad339535bdf3677f636c91d96693e8ad7b11fe733f650ea64",
-    "npm/vite@8.3.5/LICENSE.md": "a22152baa1aef74402443008e767e7c689a524c0909d19b0431d97f5ab066a13",
+    "npm/vite@7.3.8/LICENSE.md": "a77a1c089806b39ad339535bdf3677f636c91d96693e8ad7b11fe733f650ea64",
     "npm/vite@8.4.0/LICENSE.md": "2766dec1874ab68acb200d6dd68c846482250d7fa245710eced29f6348c51d44",
     "npm/vitefu@1.1.3/LICENSE": "ed0b4f44d335645e243ff856c66b5ca7b353ed58d10307e6d4dbfb35658a7814",
     "npm/which-module@2.0.1/LICENSE": "852bf81203aa93aa89afc9f881ebb035322dc7334aaceff435c557634c94a815",
