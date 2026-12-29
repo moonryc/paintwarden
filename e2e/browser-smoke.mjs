@@ -7,7 +7,6 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
 import { access, mkdir, mkdtemp, writeFile } from "node:fs/promises";
-import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -42,7 +41,9 @@ const artifacts = aggregate
       ? path.join(artifactsRoot, "autocomplete-search")
       : noRefetchLoading
         ? path.join(artifactsRoot, "no-refetch-loading")
-        : artifactsRoot;
+        : connectionRecovery
+          ? path.join(artifactsRoot, "connection-recovery")
+          : artifactsRoot;
 await mkdir(artifacts, { recursive: true });
 const dataDir = await mkdtemp(path.join(os.tmpdir(), "paintwarden-browser-data-"));
 const results = {
@@ -75,18 +76,7 @@ function checkInterrupted() {
   if (interruptedSignal) throw Error(`Browser gate interrupted by ${interruptedSignal}`);
 }
 
-async function unusedPort() {
-  const socket = net.createServer();
-  await new Promise((resolve, reject) => {
-    socket.once("error", reject);
-    socket.listen(0, "127.0.0.1", resolve);
-  });
-  const { port } = socket.address();
-  await new Promise((resolve, reject) => socket.close((error) => (error ? reject(error) : resolve())));
-  return port === 3000 || port === 3175 ? unusedPort() : port;
-}
-
-async function startServer(port) {
+async function startServer(port = 0) {
   await access(path.join(repo, "apps/paintwarden/dist/server.mjs"));
   const env = {
     ...process.env,
@@ -108,25 +98,47 @@ async function startServer(port) {
     env,
     stdio: ["ignore", "pipe", "pipe"],
   });
-  await new Promise((resolve, reject) => {
+  return new Promise((resolve, reject) => {
     let settled = false;
     const timer = setTimeout(() => finish(Error("Production server readiness timed out (30s)")), 30_000);
-    const finish = (error) => {
+    const finish = (error, boundPort) => {
       if (settled) return;
       settled = true;
       clearTimeout(timer);
       child.off("exit", exited);
       child.off("error", failed);
-      error ? reject(error) : resolve();
+      error ? reject(error) : resolve(boundPort);
     };
-    const exited = (code) => finish(Error(`Production server exited before readiness: ${code}`));
+    const exited = (code, signal) =>
+      finish(Error(`Production server exited before readiness: ${signal ?? code}`));
     const failed = (error) => finish(error);
     child.once("exit", exited);
     child.once("error", failed);
+    child.stdout.setEncoding("utf8");
     child.stdout.on("data", (bytes) => {
       logs += bytes;
-      startupLogs += bytes;
-      if (startupLogs.includes('"phase":"ready"')) finish();
+      if (settled) return;
+      const lines = (startupLogs + bytes).split("\n");
+      startupLogs = lines.pop();
+      const prefix = "PAINTWARDEN_STARTUP ";
+      for (const line of lines) {
+        if (!line.startsWith(prefix)) continue;
+        try {
+          const progress = JSON.parse(line.slice(prefix.length));
+          if (progress.phase !== "ready") continue;
+          const boundPort = port || progress.port;
+          if (!Number.isInteger(boundPort) || boundPort <= 0 || boundPort > 65535) {
+            finish(
+              Error("Production server did not report a valid bound port; rebuild it before running E2E"),
+            );
+          } else {
+            finish(null, boundPort);
+          }
+        } catch (error) {
+          finish(error);
+        }
+        if (settled) break;
+      }
     });
     child.stderr.on("data", (bytes) => {
       logs += bytes;
@@ -212,10 +224,9 @@ async function stopServer() {
 }
 
 try {
-  const port = await unusedPort();
+  const port = await startServer();
   const baseURL = `http://127.0.0.1:${port}`;
   results.origin = baseURL;
-  await startServer(port);
   checkInterrupted();
   browser = await chromium.launch({ headless: true, timeout: 30_000 });
   results.chromium = browser.version();

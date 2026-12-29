@@ -5,6 +5,7 @@ type StartupProgress = {
   phase: "starting" | ProtectedPhase | "ready" | "failed";
   status?: "started" | "completed";
   message?: string;
+  port?: number;
 };
 
 // These small lines must reach the parent before SQLite blocks the event loop. In particular,

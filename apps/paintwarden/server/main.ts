@@ -1,5 +1,6 @@
 import "../lib/fatal-crash-log";
 import "reflect-metadata";
+import type { Server } from "node:http";
 import path from "node:path";
 import { Readable } from "node:stream";
 import { pipeline } from "node:stream/promises";
@@ -106,7 +107,7 @@ class ApiController {
 class AppModule {}
 
 async function listenServer() {
-  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication<Server>>(AppModule, {
     bodyParser: false,
     abortOnError: false,
   });
@@ -150,7 +151,13 @@ export async function startServer() {
   reportStartupProgress({ phase: "starting" });
   try {
     const app = await listenServer();
-    reportStartupProgress({ phase: "ready" });
+    // PORT=0 lets the OS hold an ephemeral port from the moment of selection.
+    // Publish it for callers that cannot know the origin ahead of time.
+    const address = process.env.PORT === "0" ? app.getHttpServer().address() : null;
+    reportStartupProgress({
+      phase: "ready",
+      ...(address && typeof address === "object" && { port: address.port }),
+    });
     return app;
   } catch (error) {
     writeCrash("server", "startup", error);
