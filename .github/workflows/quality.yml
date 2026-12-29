@@ -54,8 +54,12 @@ jobs:
   macos:
     timeout-minutes: 25
     runs-on: macos-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
@@ -76,6 +80,11 @@ jobs:
       - run: npm run build
       - run: node scripts/package-desktop-server.mjs electron
       - run: npm run dist --workspace paintwarden-electron -- --dir --publish never
+      # Builder deliberately skips signing for pull requests. Sign only this
+      # unpublished CI directory, with the ad-hoc identity and no credentials.
+      - name: Ad-hoc sign PR package
+        if: github.event_name == 'pull_request'
+        run: node scripts/sign-mac-pr.mjs "$(find dist/electron -type d -name '*.app' -maxdepth 3 -print -quit)"
       - name: Verify ad-hoc macOS signature and Gatekeeper rejection (not damage)
         run: node scripts/check-mac-signature.mjs "$(find dist/electron -type d -name '*.app' -maxdepth 3 -print -quit)" --adhoc
       - name: Verify packaged macOS notices and dynamic libvips
