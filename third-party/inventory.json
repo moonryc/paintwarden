@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "lockSha256": "01ebf9ef57caeb83f39409e649ae0bdfe315b04a41f27112e434f9f5d182cee2",
+  "lockSha256": "b988b12d0776234a8f7573e158d57b09f4d700acf2e6bf17e2af0615397a1793",
   "scope": "All non-dev locked npm locations (including site build tools and all OS/CPU options), plus tools physically copied by server staging. Not every listed component ships on every platform. WASM options are inventoried but deliberately excluded from native desktop/Docker artifacts.",
   "packages": [
     {
