@@ -80,8 +80,10 @@ jobs:
       - run: npm run build
       - run: node scripts/package-desktop-server.mjs electron
       - run: npm run dist --workspace paintwarden-electron -- --dir --publish never
+        env:
+          PAINTWARDEN_DEFER_PR_MAC_SIGNATURE_CHECK: ${{ github.event_name == 'pull_request' }}
       # Builder deliberately skips signing for pull requests. Sign only this
-      # unpublished CI directory, with the ad-hoc identity and no credentials.
+      # unpublished CI directory, with no credentials, before the verification below.
       - name: Ad-hoc sign PR package
         if: github.event_name == 'pull_request'
         run: node scripts/sign-mac-pr.mjs "$(find dist/electron -type d -name '*.app' -maxdepth 3 -print -quit)"
