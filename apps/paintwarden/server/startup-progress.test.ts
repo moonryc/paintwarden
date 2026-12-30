@@ -21,7 +21,7 @@ import { build } from "esbuild";
 
 import { testStartupDelayMs } from "../lib/startup-progress.ts";
 
-type Progress = { phase: string; status?: string; message?: string };
+type Progress = { phase: string; status?: string; message?: string; port?: number };
 const { createStartupProgress, waitForServer } = createRequire(import.meta.url)(
   "../../paintwarden-electron/desktop-startup.cjs",
 ) as {
@@ -158,6 +158,16 @@ function launch(work: string, data: string, extraEnv: NodeJS.ProcessEnv = {}) {
   return { child, events, waitFor, desktopProgress };
 }
 
+async function checkReadyPort(progress: Progress | undefined) {
+  assert.equal(progress?.phase, "ready");
+  const port = progress?.port;
+  assert.ok(typeof port === "number" && Number.isInteger(port) && port > 0 && port <= 65535);
+  const response = await fetch(`http://127.0.0.1:${port}/api/auth/status`);
+  assert.equal(response.status, 200, "ready marker identifies the bound HTTP listener");
+  await response.arrayBuffer();
+  return port;
+}
+
 async function stop(child: ChildProcess) {
   if (child.exitCode !== null || child.signalCode !== null) return;
   const exited = once(child, "exit");
@@ -190,6 +200,7 @@ void test("backup and migration progress reaches the parent during synchronous s
       backup.close();
     }
     await waitFor("ready");
+    const port = await checkReadyPort(events.at(-1)?.progress);
     assert.deepEqual(
       events.map(({ progress }) => progress),
       [
@@ -198,7 +209,7 @@ void test("backup and migration progress reaches the parent during synchronous s
         { phase: "backing-up", status: "completed" },
         { phase: "migrating", status: "started" },
         { phase: "migrating", status: "completed" },
-        { phase: "ready" },
+        { phase: "ready", port },
       ],
     );
     assert.ok(events[2].time - events[1].time >= 350, "backup marker is visible during the wait");
@@ -210,9 +221,10 @@ void test("backup and migration progress reaches the parent during synchronous s
   const restarted = launch(work, data);
   try {
     await restarted.waitFor("ready");
+    const port = await checkReadyPort(restarted.events.at(-1)?.progress);
     assert.deepEqual(
       restarted.events.map(({ progress }) => progress),
-      [{ phase: "starting" }, { phase: "ready" }],
+      [{ phase: "starting" }, { phase: "ready", port }],
     );
   } finally {
     await stop(restarted.child);
